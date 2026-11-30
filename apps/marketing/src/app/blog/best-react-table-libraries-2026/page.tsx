@@ -58,7 +58,7 @@ export default function BestReactTableLibraries2026Page() {
       {/* Hero Section */}
       <section className="bg-linear-to-r from-blue-50 to-purple-50 dark:from-blue-900 dark:to-purple-900 rounded-xl p-4 md:p-8 mb-8">
         <h1 className="text-3xl md:text-4xl font-bold mb-4 text-center text-gray-900 dark:text-gray-100">
-          Best React Table Library Picks for 2026
+          Best React Table Libraries 2026 (Ranked & Compared)
         </h1>
 
         <div className="flex justify-center mb-4 gap-2 flex-wrap">
@@ -77,11 +77,10 @@ export default function BestReactTableLibraries2026Page() {
         </div>
 
         <p className="text-lg max-w-3xl mx-auto text-center text-gray-700 dark:text-gray-300">
-          Looking for the best React table library in 2026? This guide compares seven React table
-          options on license, bundle size, UI completeness, and when each fits.
+          Best React table library picks for 2026: Simple Table, TanStack Table, AG Grid, and more compared on license, bundle size, UI completeness, and fit.
         </p>
         <p className="mt-3 text-sm text-center text-gray-600 dark:text-gray-400">
-          Last updated October 28, 2026. Versions checked on npm that day: Simple Table 4.3.2,
+          Last updated November 30, 2026. Versions checked on npm that day: Simple Table 4.3.2,
           TanStack Table 9.3.1, AG Grid 36.2.0, Handsontable 18.1.2, Material React Table 3.2.1.
         </p>
       </section>
@@ -168,6 +167,213 @@ export default function BestReactTableLibraries2026Page() {
                 </span>
               </li>
             </ul>
+          </div>
+        </section>
+
+        {/* Headless vs Batteries-Included Section */}
+        <section id="headless-vs-batteries">
+          <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6 shadow-sm">
+            <h2 className="mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100 text-2xl font-semibold">
+              <FontAwesomeIcon icon={faLightbulb} className="text-amber-500" />
+              Headless vs Batteries-Included: When Each Wins
+            </h2>
+
+            <div className="prose prose-gray dark:prose-invert max-w-none">
+              <p className="mb-4 text-gray-700 dark:text-gray-300">
+                The biggest split in React table libraries is between <strong>headless</strong> solutions like TanStack Table and <strong>batteries-included</strong> grids like Simple Table, AG Grid, and MUI X Data Grid. Each approach solves different problems.
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div className="border border-blue-200 dark:border-blue-700 rounded-lg p-6 bg-blue-50 dark:bg-blue-900/20">
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
+                    <FontAwesomeIcon icon={faCode} className="text-blue-500" />
+                    Headless (TanStack Table)
+                  </h3>
+                  <p className="text-gray-700 dark:text-gray-300 mb-4 text-sm">
+                    You own the UI. TanStack gives you sorting, filtering, and pagination logic via hooks. You build every pixel: the table element, headers, rows, cells, pagination UI, everything.
+                  </p>
+                  <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-2">Pick TanStack when:</h4>
+                  <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                    <li className="flex items-start gap-2">
+                      <FontAwesomeIcon icon={faCheckCircle} className="text-blue-500 mt-1 shrink-0" />
+                      <span>Your design is completely custom and you need pixel control.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <FontAwesomeIcon icon={faCheckCircle} className="text-blue-500 mt-1 shrink-0" />
+                      <span>You are OK spending time building table UI from scratch.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <FontAwesomeIcon icon={faCheckCircle} className="text-blue-500 mt-1 shrink-0" />
+                      <span>You want the smallest possible core ({TANSTACK_TABLE_INFO.bundleSizeMinGzip}).</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <FontAwesomeIcon icon={faCheckCircle} className="text-blue-500 mt-1 shrink-0" />
+                      <span>You prefer learning hook APIs over configuring props.</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="border border-green-200 dark:border-green-700 rounded-lg p-6 bg-green-50 dark:bg-green-900/20">
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
+                    <FontAwesomeIcon icon={faTable} className="text-green-500" />
+                    Batteries-Included (Simple Table, AG Grid, MUI X)
+                  </h3>
+                  <p className="text-gray-700 dark:text-gray-300 mb-4 text-sm">
+                    The UI ships with the library. You configure columns via props and get a working data grid: headers, body, pagination, filters, the works. Customize via props and CSS.
+                  </p>
+                  <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-2">Pick batteries-included when:</h4>
+                  <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                    <li className="flex items-start gap-2">
+                      <FontAwesomeIcon icon={faCheckCircle} className="text-green-500 mt-1 shrink-0" />
+                      <span>You want a working grid in minutes, not hours.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <FontAwesomeIcon icon={faCheckCircle} className="text-green-500 mt-1 shrink-0" />
+                      <span>You need features like pinning, grouping, editing out of the box.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <FontAwesomeIcon icon={faCheckCircle} className="text-green-500 mt-1 shrink-0" />
+                      <span>Your design can work with configurable table UI (most dashboards).</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <FontAwesomeIcon icon={faCheckCircle} className="text-green-500 mt-1 shrink-0" />
+                      <span>You prefer props and CSS over building table markup.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-400 dark:border-amber-700 p-4 rounded-lg mb-6">
+                <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-2">The honest trade</h4>
+                <p className="text-sm text-gray-700 dark:text-gray-300">
+                  TanStack Table is unbeatable for custom UIs where every interaction must match your brand. But you will spend real time building the UI layer. Batteries-included grids ship faster but constrain your design to what CSS and props can customize. For most dashboards, internal tools, and CRUD apps, the speed win of a shipped UI beats pixel control. For unique marketing sites or fintech dashboards with strict brand requirements, TanStack wins.
+                </p>
+              </div>
+
+              <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-lg p-6 mb-6">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
+                  Code comparison: Same table, different approach
+                </h3>
+                <p className="text-sm text-gray-700 dark:text-gray-300 mb-4">
+                  Here is a sortable, filterable table with pagination. TanStack requires you to build the UI; Simple Table ships it.
+                </p>
+                
+                <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-2 text-sm">Simple Table (batteries-included):</h4>
+                <div className="bg-gray-900 rounded-lg p-4 mb-4 overflow-x-auto">
+                  <pre className="text-sm text-gray-100">
+                    <code>{`import { SimpleTable } from "@simple-table/react";
+import "@simple-table/react/styles.css";
+
+function ProductTable() {
+  const columns = [
+    { accessor: "name", label: "Product", width: "1fr" },
+    { accessor: "price", label: "Price", width: 100, type: "number" },
+    { accessor: "stock", label: "Stock", width: 100, type: "number" }
+  ];
+
+  const rows = [
+    { id: 1, name: "Laptop", price: 999, stock: 15 },
+    { id: 2, name: "Mouse", price: 29, stock: 150 },
+    { id: 3, name: "Keyboard", price: 79, stock: 85 }
+  ];
+
+  return (
+    <SimpleTable
+      columns={columns}
+      rows={rows}
+      enablePagination
+      rowsPerPage={10}
+      columnResizing
+      height={400}
+    />
+  );
+}`}</code>
+                  </pre>
+                </div>
+
+                <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-2 text-sm">TanStack Table (headless):</h4>
+                <div className="bg-gray-900 rounded-lg p-4 overflow-x-auto">
+                  <pre className="text-sm text-gray-100">
+                    <code>{`import { useReactTable, getCoreRowModel, getSortedRowModel,
+         getFilteredRowModel, getPaginationRowModel,
+         flexRender } from "@tanstack/react-table";
+import { useState } from "react";
+
+function ProductTable() {
+  const [data] = useState([
+    { id: 1, name: "Laptop", price: 999, stock: 15 },
+    { id: 2, name: "Mouse", price: 29, stock: 150 },
+    { id: 3, name: "Keyboard", price: 79, stock: 85 }
+  ]);
+
+  const columns = [
+    { accessorKey: "name", header: "Product" },
+    { accessorKey: "price", header: "Price" },
+    { accessorKey: "stock", header: "Stock" }
+  ];
+
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    initialState: { pagination: { pageSize: 10 } }
+  });
+
+  return (
+    <div>
+      <table style={{ width: "100%", borderCollapse: "collapse" }}>
+        <thead>
+          {table.getHeaderGroups().map(headerGroup => (
+            <tr key={headerGroup.id}>
+              {headerGroup.headers.map(header => (
+                <th key={header.id} onClick={header.column.getToggleSortingHandler()}
+                    style={{ border: "1px solid #ddd", padding: "8px", cursor: "pointer" }}>
+                  {flexRender(header.column.columnDef.header, header.getContext())}
+                  {{ asc: " ↑", desc: " ↓" }[header.column.getIsSorted()] ?? null}
+                </th>
+              ))}
+            </tr>
+          ))}
+        </thead>
+        <tbody>
+          {table.getRowModel().rows.map(row => (
+            <tr key={row.id}>
+              {row.getVisibleCells().map(cell => (
+                <td key={cell.id} style={{ border: "1px solid #ddd", padding: "8px" }}>
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div style={{ marginTop: "16px", display: "flex", gap: "8px", alignItems: "center" }}>
+        <button onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
+          Previous
+        </button>
+        <span>Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount()}</span>
+        <button onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
+          Next
+        </button>
+      </div>
+    </div>
+  );
+}`}</code>
+                  </pre>
+                </div>
+
+                <p className="text-sm text-gray-700 dark:text-gray-300 mt-4">
+                  Both work. TanStack gives you full UI control; Simple Table ships the UI so you skip the scaffolding. For custom designs, TanStack. For speed, batteries-included.
+                </p>
+              </div>
+
+              <p className="text-gray-700 dark:text-gray-300">
+                <strong>Bottom line:</strong> If you are building a data-heavy dashboard, admin tool, or CRUD interface and do not have strict custom UI requirements, a batteries-included grid (Simple Table, AG Grid Community, MUI X Data Grid) will ship faster. If you are building a fintech cockpit with pixel-perfect brand requirements or need unusual table interactions, TanStack Table gives you the control. Most React apps land in the first bucket.
+              </p>
+            </div>
           </div>
         </section>
 

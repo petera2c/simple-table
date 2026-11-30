@@ -30,7 +30,7 @@ export default function Page() {
     <CompetitorBlogLayout
       slug={simpleTableVsPrimeNgTablePost.slug}
       title={simpleTableVsPrimeNgTablePost.title}
-      subtitle="PrimeNG Table is great if you already use PrimeNG. If you're pulling in PrimeNG just for the table, Simple Table for Angular is a smaller, focused alternative—same virtualization, pinning, grouping, and editing, free for everyone (MIT)."
+      subtitle="PrimeNG Table is great if you already use PrimeNG. If you're pulling in PrimeNG just for the table, Simple Table for Angular is a smaller, focused alternative: same virtualization, pinning, grouping, and editing, free for everyone (MIT)."
       competitorName="PrimeNG Table"
       framework="angular"
       heroBadges={["Comparison", "Bundle size", "Decision Guide"]}
