@@ -28,7 +28,7 @@ const SimpleTableVsHandsontableContent = () => {
         href={SIMPLE_TABLE_INFO.bundlePhobiaUrl}
         target="_blank"
       >
-        {SIMPLE_TABLE_INFO.bundleSizeMinGzip} (minified + gzipped)
+        {SIMPLE_TABLE_INFO.bundleSizeMinGzip} (gzipped, in our React test build)
       </Link>
       , Simple Table offers core spreadsheet-like functionality without the commercial licensing
       requirements or{" "}
@@ -123,7 +123,7 @@ const SimpleTableVsHandsontableContent = () => {
           rel="noopener noreferrer"
           className="text-blue-600 dark:text-blue-400 hover:underline"
         >
-          larger bundle size ({HANDSONTABLE_INFO.bundleSizeMinGzip} minified + gzipped)
+          larger bundle size ({HANDSONTABLE_INFO.bundleSizeMinGzip} gzipped, in our React test build)
         </a>{" "}
         and require a commercial license at {getPricingString(HANDSONTABLE_INFO)} for production
         use.
@@ -178,7 +178,7 @@ const SimpleTableVsHandsontableContent = () => {
             rel="noopener noreferrer"
             className="text-blue-600 hover:underline"
           >
-            {HANDSONTABLE_INFO.bundleSizeMinGzip} (minified + gzipped)
+            {HANDSONTABLE_INFO.bundleSizeMinGzip} (gzipped, in our React test build)
           </a>
         ),
       }}

@@ -20,7 +20,7 @@ import { SEO_STRINGS } from "@/constants/strings/seo";
 import BlogLayout from "@/components/BlogLayout";
 import CallToActionCard from "@/components/CallToActionCard";
 import { SIMPLE_TABLE_FRAMEWORKS_SHORT } from "@/constants/frameworkIntegrationHub";
-import { SIMPLE_TABLE_INFO, KENDOREACT_GRID_INFO } from "@/constants/packageInfo";
+import { SIMPLE_TABLE_INFO } from "@/constants/packageInfo";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -72,7 +72,7 @@ export default function KendoReactGridVsSimpleTablePage() {
 
         <p className="text-lg max-w-3xl mx-auto text-center text-gray-700 dark:text-gray-300">
           KendoReact Grid (by Progress/Telerik) costs $649-$1,199/year with 120+ premium components
-          and a limited free tier. Simple Table is free for everyone (MIT) at 84.6 kB with zero dependencies.
+          and a limited free tier. Simple Table is free for everyone (MIT) with no third-party dependencies.
           This           comparison helps you evaluate commercial licensing vs open-source freedom.
         </p>
         <p className="text-base max-w-3xl mx-auto text-center text-gray-600 dark:text-gray-400 mt-4">
@@ -137,7 +137,7 @@ export default function KendoReactGridVsSimpleTablePage() {
               <p className="mb-4 text-gray-700 dark:text-gray-300">
                 <strong>Simple Table</strong> is free for everyone
                 (MIT licensed), with an optional Pro plan ($850/month) for support and bug fixes.
-                At 84.6 kB with zero dependencies, it provides core data grid
+                With no third-party dependencies, it provides core data grid
                 functionality—virtualization, grouping, pinning, filtering, sorting—at dramatically
                 lower costs than KendoReact. For broader comparisons,{" "}
                 <Link
@@ -730,7 +730,7 @@ export default function KendoReactGridVsSimpleTablePage() {
                     ✓ PRO: optional support at $850/month (vs $3,245-$5,995/year for KendoReact 5-dev
                     team)
                   </li>
-                  <li>✓ 84.6 kB bundle, zero dependencies</li>
+                  <li>✓ No third-party dependencies</li>
                   <li>✓ All core features (virtualization, grouping, pinning, filtering)</li>
                   <li>✓ No vendor lock-in, open-source freedom</li>
                   <li>✓ No per-developer license</li>
@@ -805,7 +805,7 @@ export default function KendoReactGridVsSimpleTablePage() {
       {/* Call to Action */}
       <CallToActionCard
         title="Get enterprise features without the subscription cost"
-        description={`Simple Table delivers virtualization, row grouping, column pinning, and more in ${SIMPLE_TABLE_INFO.bundleSizeMinGzip}. FREE for everyone, or optional support at $850/month. The library is free under the MIT license. Same core and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
+        description={`Simple Table delivers virtualization, row grouping, column pinning, and more. FREE for everyone, or optional support at $850/month. The library is free under the MIT license. Same core and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
         primaryButton={{
           text: "View Documentation",
           href: "/docs/installation",

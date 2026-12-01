@@ -83,7 +83,7 @@ export default function Page() {
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}
       ctaTitle="Add tree data to your Angular grid"
-      ctaDescription="Simple Table for Angular ships tree data, virtualization, pinning, and editing in one MIT-licensed package—free for everyone, 84.6 kB gzipped, signals-native."
+      ctaDescription="Simple Table for Angular ships tree data, virtualization, pinning, and editing in one MIT-licensed package, free for everyone."
       docsHref="/docs/nested-tables"
     />
   );

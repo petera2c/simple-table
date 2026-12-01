@@ -44,9 +44,9 @@ export default function Page() {
       comparisonRows={[
         { feature: "License", competitor: { value: "Commercial ($649+ /dev/year)", tone: "bad" }, simpleTable: { value: "MIT", tone: "good" } },
         { feature: "Annual renewal", competitor: { value: "Required", tone: "bad" }, simpleTable: { value: "None", tone: "good" } },
-        { feature: "Bundle size (gzipped)", competitor: { value: "200–400+ kB (suite)", tone: "bad" }, simpleTable: { value: "84.6 kB", tone: "good" } },
+        { feature: "Bundle size (gzipped)", competitor: { value: "Not measured", tone: "neutral" }, simpleTable: { value: "~103 kB JS (Angular CLI test build), plus ~9 kB CSS", tone: "good" } },
         { feature: "Standalone components", competitor: { value: "Yes", tone: "good" }, simpleTable: { value: "First-class", tone: "good" } },
-        { feature: "Signals support", competitor: { value: "Yes", tone: "good" }, simpleTable: { value: "Yes (idiomatic)", tone: "good" } },
+        { feature: "Signals support", competitor: { value: "Yes", tone: "good" }, simpleTable: { value: "Signal values via the template; @Input() based", tone: "neutral" } },
         { feature: "Row virtualization", competitor: { value: "Yes", tone: "good" }, simpleTable: { value: "Yes (built-in)", tone: "good" } },
         { feature: "Column pinning", competitor: { value: "Yes (locked columns)", tone: "good" }, simpleTable: { value: "Yes", tone: "good" } },
         { feature: "Row grouping with aggregations", competitor: { value: "Yes", tone: "good" }, simpleTable: { value: "Built-in", tone: "good" } },
@@ -112,7 +112,7 @@ export default function Page() {
       ]}
       conclusionParagraphs={[
         "Kendo Grid for Angular is excellent if you've made the commercial bet and use the suite broadly. If your usage is grid-centric and the annual license is showing up as a renewal you'd rather not pay, Simple Table for Angular delivers the same headline features free for everyone (MIT).",
-        "The math gets compelling fast: a 10-engineer team saves $6k+/year in licenses while shipping a smaller, signals-friendly grid. Pick the choice that fits your support and budget posture.",
+        "The math gets compelling fast: a 10-engineer team saves $6k+/year in licenses while shipping an MIT-licensed grid. Pick the choice that fits your support and budget posture.",
       ]}
       relatedLinks={[
         { href: "/blog/angular-data-grid-simple-table", label: "Pillar guide: the best free Angular data grid in 2026" },
@@ -120,7 +120,7 @@ export default function Page() {
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}
       ctaTitle="Drop the Kendo renewal, keep the data grid"
-      ctaDescription="Simple Table for Angular ships virtualization, pinning, grouping, and editing in one MIT-licensed package—free for everyone, 84.6 kB gzipped, signals-native."
+      ctaDescription="Simple Table for Angular ships virtualization, pinning, grouping, and editing in one MIT-licensed package, free for everyone."
     />
   );
 }

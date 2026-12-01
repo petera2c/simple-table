@@ -46,7 +46,7 @@ export default function Page() {
         { feature: "Standalone usage", competitor: { value: "Assumes SVAR ecosystem", tone: "neutral" }, simpleTable: { value: "Yes", tone: "good" } },
         { feature: "Svelte 5 support", competitor: { value: "Yes", tone: "good" }, simpleTable: { value: "Yes (requires Svelte 5)", tone: "good" } },
         { feature: "Svelte 5 / runes support", competitor: { value: "Mixed / evolving", tone: "neutral" }, simpleTable: { value: "Yes", tone: "good" } },
-        { feature: "Bundle size (gzipped)", competitor: { value: "100–200+ kB (suite)", tone: "neutral" }, simpleTable: { value: "84.6 kB", tone: "good" } },
+        { feature: "Bundle size (gzipped)", competitor: { value: "Not measured", tone: "neutral" }, simpleTable: { value: "~119 kB JS (our test build), plus ~9 kB CSS", tone: "neutral" } },
         { feature: "Built-in row virtualization", competitor: { value: "Yes", tone: "good" }, simpleTable: { value: "Yes", tone: "good" } },
         { feature: "Column pinning", competitor: { value: "Yes", tone: "good" }, simpleTable: { value: "Yes", tone: "good" } },
         { feature: "Row grouping + aggregations", competitor: { value: "Yes (suite-tied)", tone: "good" }, simpleTable: { value: "Built-in", tone: "good" } },
@@ -109,7 +109,7 @@ export default function Page() {
         { href: "/frameworks/svelte", label: "Svelte integration hub" },
       ]}
       ctaTitle="Want a focused Svelte data grid?"
-      ctaDescription="Simple Table for Svelte ships virtualization, pinning, grouping, and editing in one MIT-licensed package—free for everyone, runes-ready, 84.6 kB gzipped."
+      ctaDescription="Simple Table for Svelte ships virtualization, pinning, grouping, and editing in one MIT-licensed package, free for everyone, runes-ready."
     />
   );
 }

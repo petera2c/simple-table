@@ -78,7 +78,7 @@ export default function Page() {
         { href: "/frameworks/svelte", label: "Svelte integration hub" },
       ]}
       ctaTitle="Add row selection to your Svelte grid"
-      ctaDescription="Simple Table for Svelte ships single, multi, and checkbox selection in one MIT-licensed package—84.6 kB gzipped, Svelte 5 runes ready."
+      ctaDescription="Simple Table for Svelte ships single, multi, and checkbox selection in one MIT-licensed package, Svelte 5 runes ready."
       docsHref="/docs/row-selection"
     />
   );

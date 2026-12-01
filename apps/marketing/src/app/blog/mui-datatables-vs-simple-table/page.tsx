@@ -67,8 +67,8 @@ export default function MuiDatatablesVsSimpleTablePage() {
         </div>
 
         <p className="text-lg max-w-3xl mx-auto text-center text-gray-700 dark:text-gray-300">
-          MUI-Datatables is a mature Material-UI table component with 2,700+ stars—but it hasn't
-          been updated in 3 years and is stuck on Material-UI v4. Simple Table is actively
+          MUI-Datatables is a mature Material-UI table component with 2,700+ stars, but it has had
+          no release since January 2023 and its peer ranges stop at MUI v5 and React 18. Simple Table is actively
           maintained, modern, and standalone. This comparison helps you understand the risks and
           migration paths.
         </p>
@@ -97,10 +97,10 @@ export default function MuiDatatablesVsSimpleTablePage() {
                   Maintenance Status Alert
                 </h4>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
-                  <strong>MUI-Datatables last published: 3 years ago (2021).</strong> It only
-                  supports Material-UI v4, which is no longer actively developed. Material-UI v5+
-                  (now @mui/material) is the current standard. Consider this when choosing for new
-                  projects or planning migrations.
+                  <strong>MUI-Datatables last published: v4.3.0, January 2023.</strong> Its peer
+                  dependencies are @mui/material 5 and React 16.8 to 18, so MUI 6+ and React 19 are
+                  outside its supported range. Consider this when choosing for new projects or
+                  planning migrations.
                 </p>
               </div>
 
@@ -108,15 +108,16 @@ export default function MuiDatatablesVsSimpleTablePage() {
                 You're evaluating data table options for a React app.{" "}
                 <strong>MUI-Datatables</strong> appears in search results—it has 2,700+ GitHub
                 stars, 40k weekly downloads, and comprehensive features. But there's a critical
-                issue: it hasn't been updated since 2021 and only works with Material-UI v4.
+                issue: it hasn&apos;t had a release since January 2023, and its supported range
+                stops at MUI v5 and React 18.
               </p>
 
               <p className="mb-4 text-gray-700 dark:text-gray-300">
                 <strong>MUI-Datatables</strong> was once a popular choice for Material-UI
                 applications. It offers filtering, resizable/draggable columns, search, CSV export,
                 printing, selectable rows, expandable rows, pagination, and sorting. The codebase is
-                mature and well-tested. However, it's effectively unmaintained and incompatible with
-                modern Material-UI (v5+).
+                mature and well-tested. However, it has had no release in nearly four years and does not
+                officially support MUI 6+ or React 19.
               </p>
 
               <p className="mb-4 text-gray-700 dark:text-gray-300">
@@ -182,19 +183,19 @@ export default function MuiDatatablesVsSimpleTablePage() {
                       Last Updated
                     </td>
                     <td className="p-3 text-red-600 dark:text-red-400 font-bold">
-                      3 years ago (2021)
+                      January 2023 (v4.3.0)
                     </td>
                     <td className="p-3 text-green-600 dark:text-green-400">Active (2026)</td>
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
                     <td className="p-3 font-medium text-gray-900 dark:text-gray-100">
-                      Bundle Size (min+gzip)
+                      Bundle Size (gzipped JS)
                     </td>
                     <td className="p-3 text-gray-700 dark:text-gray-300">
                       {MUI_DATATABLES_INFO.bundleSizeMinGzip}*
                     </td>
                     <td className="p-3 text-gray-700 dark:text-gray-300 font-bold">
-                      {SIMPLE_TABLE_INFO.bundleSizeMinGzip}
+                      {SIMPLE_TABLE_INFO.bundleSizeMinGzip}*
                     </td>
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
@@ -202,28 +203,28 @@ export default function MuiDatatablesVsSimpleTablePage() {
                       Dependencies
                     </td>
                     <td className="p-3 text-red-600 dark:text-red-400">
-                      Requires Material-UI v4 only
+                      Requires @mui/material 5 + Emotion
                     </td>
                     <td className="p-3 text-green-600 dark:text-green-400">Zero dependencies</td>
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
                     <td className="p-3 font-medium text-gray-900 dark:text-gray-100">
-                      MUI v5 Support
+                      MUI 6+ / React 19 Support
                     </td>
-                    <td className="p-3 text-red-600 dark:text-red-400">✗ Not compatible</td>
+                    <td className="p-3 text-red-600 dark:text-red-400">✗ Outside peer range</td>
                     <td className="p-3 text-green-600 dark:text-green-400">✓ Works anywhere</td>
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
                     <td className="p-3 font-medium text-gray-900 dark:text-gray-100">
                       Security Updates
                     </td>
-                    <td className="p-3 text-red-600 dark:text-red-400">None (unmaintained)</td>
+                    <td className="p-3 text-red-600 dark:text-red-400">None since January 2023</td>
                     <td className="p-3 text-green-600 dark:text-green-400">Active</td>
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
                     <td className="p-3 font-medium text-gray-900 dark:text-gray-100">Best For</td>
                     <td className="p-3 text-gray-700 dark:text-gray-300">
-                      Legacy MUI v4 apps (not recommended)
+                      Existing MUI 5 apps
                     </td>
                     <td className="p-3 text-gray-700 dark:text-gray-300">Any modern React app</td>
                   </tr>
@@ -232,8 +233,9 @@ export default function MuiDatatablesVsSimpleTablePage() {
             </div>
 
             <div className="mt-4 text-xs text-gray-600 dark:text-gray-400">
-              *MUI-Datatables bundle size excludes Material-UI v4 core dependencies (~150KB
-              additional)
+              *Gzipped JS added to a React app in our December 2026 test build (React itself not
+              counted). The MUI-Datatables figure includes the MUI code it pulls in. Method on our
+              benchmarks page.
             </div>
           </div>
         </section>
@@ -254,7 +256,7 @@ export default function MuiDatatablesVsSimpleTablePage() {
 
               <div className="bg-linear-to-r from-red-50 to-orange-50 dark:from-red-900/30 dark:to-orange-900/30 border border-red-300 dark:border-red-700 rounded-lg p-6 mb-6">
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
-                  MUI-Datatables: Stuck in 2021
+                  MUI-Datatables: No Release Since January 2023
                 </h3>
                 <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
                   <li className="flex items-start gap-2">
@@ -263,7 +265,7 @@ export default function MuiDatatablesVsSimpleTablePage() {
                       className="text-red-500 mt-1 shrink-0"
                     />
                     <span>
-                      <strong>Last publish: 3 years ago (v4.3.0, 2021)</strong>
+                      <strong>Last publish: v4.3.0, January 2023</strong>
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
@@ -272,8 +274,8 @@ export default function MuiDatatablesVsSimpleTablePage() {
                       className="text-red-500 mt-1 shrink-0"
                     />
                     <span>
-                      <strong>Material-UI v4 only:</strong> No support for modern @mui/material
-                      (v5+)
+                      <strong>MUI 5 only:</strong> peer range is @mui/material ^5, so MUI 6+ is
+                      unsupported
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
@@ -300,8 +302,7 @@ export default function MuiDatatablesVsSimpleTablePage() {
                       className="text-red-500 mt-1 shrink-0"
                     />
                     <span>
-                      <strong>React 18+ issues:</strong> May have compatibility problems with modern
-                      React
+                      <strong>React 19:</strong> outside the peer range (React 16.8 to 18)
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
@@ -316,9 +317,8 @@ export default function MuiDatatablesVsSimpleTablePage() {
                   </li>
                 </ul>
                 <p className="text-xs text-gray-600 dark:text-gray-400 mt-4">
-                  <strong>Important:</strong> Material-UI v4 entered maintenance mode in 2021. The
-                  current version is @mui/material v6 (2024+). Using MUI-Datatables locks you into
-                  an obsolete ecosystem.
+                  <strong>Important:</strong> MUI has moved past v5 (MUI 9 is current). Using
+                  MUI-Datatables ties your table to an older MUI and React range.
                 </p>
               </div>
 
@@ -390,8 +390,8 @@ export default function MuiDatatablesVsSimpleTablePage() {
                 </h4>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
                   <strong>Starting a new project with MUI-Datatables means:</strong> You're building
-                  on a 3-year-old, unmaintained foundation that requires Material-UI v4 (also
-                  obsolete). Security vulnerabilities won't be patched. Bugs won't be fixed. You'll
+                  on a foundation with no release since January 2023 that only supports MUI 5 and
+                  React 18. Security vulnerabilities won't be patched. Bugs won't be fixed. You'll
                   eventually need to migrate anyway—why not start with an active, modern solution?
                 </p>
               </div>
@@ -593,14 +593,14 @@ export default function MuiDatatablesVsSimpleTablePage() {
                     Option 1: Switch to Simple Table (Recommended)
                   </h3>
                   <p className="text-gray-700 dark:text-gray-300 mb-4">
-                    <strong>Best for:</strong> Maximum flexibility, no Material-UI lock-in, similar
-                    package size
+                    <strong>Best for:</strong> Maximum flexibility, no Material-UI lock-in, smaller
+                    bundle than MUI-Datatables with MUI
                   </p>
                   <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
                     <li className="flex items-start gap-2">
                       <span className="font-semibold">✓ Pros:</span>
                       <span>
-                        No Material-UI dependency, similar / slightly smaller package size,
+                        No Material-UI dependency, smaller bundle (about 180 kB vs 234 kB in our test build),
                         actively maintained, works with any CSS framework
                       </span>
                     </li>
@@ -632,8 +632,8 @@ export default function MuiDatatablesVsSimpleTablePage() {
                     <li className="flex items-start gap-2">
                       <span className="font-semibold">△ Migration:</span>
                       <span>
-                        Requires upgrading Material-UI v4 → v5+ first (breaking changes), then
-                        switching table library
+                        Works on MUI 5; moving to MUI 6+ or React 19 means leaving its supported
+                        range
                       </span>
                     </li>
                   </ul>
@@ -661,7 +661,7 @@ export default function MuiDatatablesVsSimpleTablePage() {
                     <li className="flex items-start gap-2">
                       <span className="font-semibold">✗ Cons:</span>
                       <span>
-                        No security updates, no bug fixes, stuck on Material-UI v4, eventual forced
+                        No security updates, no bug fixes, MUI 5 and React 18 only, eventual forced
                         migration
                       </span>
                     </li>
@@ -696,7 +696,7 @@ export default function MuiDatatablesVsSimpleTablePage() {
                   <strong>Don't use MUI-Datatables for new projects.</strong>
                 </p>
                 <p className="text-gray-700 dark:text-gray-300">
-                  It's unmaintained, stuck on obsolete Material-UI v4, and has no security updates.
+                  It has had no release since January 2023, supports only MUI 5 and React 18, and gets no security updates.
                   Choose Simple Table (standalone, modern, actively maintained) or Material React
                   Table (for MUI v5+ apps). The only exception: legacy maintenance where migration
                   isn't budgeted.
@@ -732,7 +732,7 @@ export default function MuiDatatablesVsSimpleTablePage() {
                       className="text-green-500 mt-1 shrink-0"
                     />
                     <span>
-                      Prefer a <strong>similar / slightly smaller package</strong> (84.6 kB vs 88KB)
+                      Prefer a <strong>smaller bundle</strong> (about 180 kB vs 234 kB of gzipped JS)
                       without Material-UI
                     </span>
                   </li>
@@ -770,7 +770,7 @@ export default function MuiDatatablesVsSimpleTablePage() {
 
             <div className="prose prose-gray dark:prose-invert max-w-none">
               <p className="mb-4 text-gray-700 dark:text-gray-300">
-                MUI-Datatables was once a solid choice, but three years without updates makes it
+                MUI-Datatables was once a solid choice, but nearly four years without a release makes it
                 unsuitable for production use in 2026. The risks outweigh any perceived benefits:
               </p>
 
@@ -783,10 +783,10 @@ export default function MuiDatatablesVsSimpleTablePage() {
                     <strong>Security:</strong> Vulnerabilities won't be patched
                   </li>
                   <li>
-                    <strong>Compatibility:</strong> Stuck on Material-UI v4 (obsolete since 2021)
+                    <strong>Compatibility:</strong> MUI 5 and React 18 peer ranges only
                   </li>
                   <li>
-                    <strong>Future-proofing:</strong> No React 18+ guarantees, no modern features
+                    <strong>Future-proofing:</strong> No React 19 support, no new features
                   </li>
                   <li>
                     <strong>Migration inevitability:</strong> You'll need to migrate eventually
@@ -801,8 +801,8 @@ export default function MuiDatatablesVsSimpleTablePage() {
               <ul className="text-sm text-gray-700 dark:text-gray-300 space-y-1 mb-4">
                 <li>✓ Active maintenance and security updates</li>
                 <li>
-                  ✓ Similar / slightly smaller package ({SIMPLE_TABLE_INFO.bundleSizeMinGzip} vs
-                  88KB)
+                  ✓ Smaller bundle ({SIMPLE_TABLE_INFO.bundleSizeMinGzip} vs{" "}
+                  {MUI_DATATABLES_INFO.bundleSizeMinGzip} with MUI, in our test build)
                 </li>
                 <li>✓ Works with any React version and CSS framework</li>
                 <li>✓ Built-in virtualization, pinning, grouping</li>
@@ -870,7 +870,7 @@ export default function MuiDatatablesVsSimpleTablePage() {
       {/* Call to Action */}
       <CallToActionCard
         title="Choose actively maintained React tables"
-        description={`Simple Table delivers complete data grid functionality in just ${SIMPLE_TABLE_INFO.bundleSizeMinGzip}—similar / slightly smaller than MUI-Datatables (88KB). Get sorting, filtering, pagination, grouping, virtualization, and more with active maintenance and security updates. No Material-UI dependency; official adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
+        description={`Simple Table delivers complete data grid functionality in less JavaScript than MUI-Datatables with MUI (${SIMPLE_TABLE_INFO.bundleSizeMinGzip} vs ${MUI_DATATABLES_INFO.bundleSizeMinGzip} in our test build). Get sorting, filtering, pagination, grouping, virtualization, and more with active maintenance and security updates. No Material-UI dependency; official adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
         primaryButton={{
           text: "View Documentation",
           href: "/docs/installation",

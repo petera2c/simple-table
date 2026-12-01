@@ -30,7 +30,7 @@ export default function Page() {
     <CompetitorBlogLayout
       slug={agGridAlternativesAngularPost.slug}
       title={agGridAlternativesAngularPost.title}
-      subtitle="Hunting for free, MIT-licensed AG Grid alternatives for Angular in 2026? Compare Simple Table for Angular, ngx-datatable, PrimeNG Table, and Angular Material mat-table. Signals support, no enterprise fees, no per-developer licensing."
+      subtitle="Hunting for free, MIT-licensed AG Grid alternatives for Angular in 2026? Compare Simple Table for Angular, ngx-datatable, PrimeNG Table, and Angular Material mat-table. No enterprise fees, no per-developer licensing."
       competitorName="AG Grid (and the field)"
       framework="angular"
       heroBadges={["Roundup", "Decision Guide", "2026"]}
@@ -45,12 +45,12 @@ export default function Page() {
         { feature: "License", competitor: { value: "Mixed (MIT + commercial Enterprise)", tone: "neutral" }, simpleTable: { value: "MIT", tone: "good" } },
         { feature: "Per-developer fees", competitor: { value: "AG Enterprise: $999/dev; Kendo: $649+", tone: "bad" }, simpleTable: { value: "$0", tone: "good" } },
         { feature: "Standalone components", competitor: { value: "All viable options support it", tone: "good" }, simpleTable: { value: "First-class", tone: "good" } },
-        { feature: "Signals-native API", competitor: { value: "Mixed", tone: "neutral" }, simpleTable: { value: "Yes", tone: "good" } },
+        { feature: "Signals-native API", competitor: { value: "Mixed", tone: "neutral" }, simpleTable: { value: "No: classic @Input()s (pass signal values in the template)", tone: "neutral" } },
         { feature: "Built-in virtualization", competitor: { value: "AG / Kendo: yes; mat-table: via CDK", tone: "neutral" }, simpleTable: { value: "Yes", tone: "good" } },
         { feature: "Built-in column pinning", competitor: { value: "AG / Kendo / PrimeNG: yes; mat-table: manual", tone: "neutral" }, simpleTable: { value: "Yes", tone: "good" } },
         { feature: "Built-in grouping + aggregations", competitor: { value: "AG: Enterprise; Kendo: yes; PrimeNG/mat-table: manual", tone: "neutral" }, simpleTable: { value: "Yes (MIT)", tone: "good" } },
         { feature: "Built-in inline editing", competitor: { value: "All viable options support it", tone: "good" }, simpleTable: { value: "Yes", tone: "good" } },
-        { feature: "Bundle size (gzipped)", competitor: { value: "50–400+ kB depending on choice", tone: "neutral" }, simpleTable: { value: "84.6 kB", tone: "good" } },
+        { feature: "Bundle size (gzipped)", competitor: { value: "~43 kB (ngx-datatable) to ~275 kB (AG Grid Community) JS in our Angular CLI test build", tone: "neutral" }, simpleTable: { value: "~103 kB JS (Angular CLI test build), plus ~9 kB CSS", tone: "neutral" } },
       ]}
       whyChoose={{
         competitor: {
@@ -68,7 +68,7 @@ export default function Page() {
             "You want grouping with aggregations free for everyone (MIT).",
             "You're starting greenfield with Angular 17/18/19, standalone components, and signals.",
             "You want a single engine across React / Vue / Svelte / Solid / Vanilla.",
-            "Bundle size matters: 84.6 kB gzipped beats every commercial option.",
+            "You want grouping with aggregations, pinning, and editing without an Enterprise license.",
             "You don't want to manage license renewals.",
           ],
         },
@@ -111,9 +111,9 @@ export default function Page() {
         },
       ]}
       faqs={[
-        { question: "What's the best free Angular data grid in 2026?", answer: "For most new Angular projects, Simple Table for Angular: it's MIT-licensed (free for everyone), signals-native, 84.6 kB gzipped, and ships virtualization, pinning, grouping, and editing in one package. PrimeNG Table is the better fit if you've already adopted PrimeNG; mat-table is fine for basic features." },
+        { question: "What's the best free Angular data grid in 2026?", answer: "For most new Angular projects, Simple Table for Angular: it's MIT-licensed (free for everyone) and ships virtualization, pinning, grouping, and editing in one package. PrimeNG Table is the better fit if you've already adopted PrimeNG; mat-table is fine for basic features." },
         { question: "Is AG Grid Community enough?", answer: "It depends. AG Grid Community covers virtualization, pinning, sort, and filter, but row grouping with aggregations, pivoting, and tree data are Enterprise-only. Many teams discover the gap mid-project." },
-        { question: "Which alternative has the best signals support?", answer: "Simple Table for Angular is built around signals as a primary input pattern. PrimeNG and Kendo support signals; ngx-datatable's support is workable but not idiomatic." },
+        { question: "Which alternative has the best signals support?", answer: "None of these is fully signals-based yet. Simple Table for Angular uses classic @Input()s, so you pass signal values in the template (for example [rows]=\"rows()\"), the same as ngx-datatable and mat-table. Check each library's current docs if signal inputs matter to you." },
         { question: "Should I switch from ngx-datatable?", answer: "If you're modernizing to standalone components and signals or you've outgrown ngx-datatable's basic feature set, yes. If you're stable and your needs are basic, the migration cost may not be worth it." },
       ]}
       conclusionParagraphs={[
@@ -129,7 +129,7 @@ export default function Page() {
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}
       ctaTitle="Pick the right Angular data grid for 2026"
-      ctaDescription="Simple Table for Angular ships virtualization, pinning, grouping, and editing in one MIT-licensed package: 84.6 kB gzipped, signals-native, free for everyone."
+      ctaDescription="Simple Table for Angular ships virtualization, pinning, grouping, and editing in one MIT-licensed package, free for everyone."
     />
   );
 }

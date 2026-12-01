@@ -66,7 +66,7 @@ export const SEO_STRINGS = {
     url: "https://www.simple-table.com",
     name: "Simple Table",
     title: "Simple Table: Free MIT Data Grid for React, Vue & Angular",
-    description: `Simple Table is a free, MIT-licensed data grid for React, Vue, Angular, Svelte, Solid, and vanilla JS (${SIMPLE_TABLE_INFO.bundleSizeMinGzip}). Virtualization, pinning, grouping, and editing built in, with optional paid support.`,
+    description: `Simple Table is a free, MIT-licensed data grid for React, Vue, Angular, Svelte, Solid, and vanilla JS. Virtualization, pinning, grouping, and editing built in, with optional paid support.`,
     defaultKeywords:
       "simple-table, simple-table-core, @simple-table/react, @simple-table/vue, @simple-table/angular, @simple-table/svelte, @simple-table/solid, react data grid, vue data grid, angular data grid, svelte data grid, solidjs table, vanilla js data grid, multi-framework data grid, ag grid alternative, handsontable alternative, tanstack table alternative, free data grid, lightweight data grid",
     creator: "@simpletable",
@@ -1116,7 +1116,7 @@ export const SEO_STRINGS = {
   },
   installation: {
     title: "Install Simple Table: Data Grid Setup Guide",
-    description: `Install Simple Table in your project in minutes. A ${SIMPLE_TABLE_INFO.bundleSizeMinGzip} JavaScript data grid with npm packages for React (@simple-table/react), Vue (@simple-table/vue), Angular (@simple-table/angular), Svelte (@simple-table/svelte), Solid (@simple-table/solid), and vanilla JS or TypeScript (simple-table-core).`,
+    description: `Install Simple Table in your project in minutes. A JavaScript data grid with npm packages for React (@simple-table/react), Vue (@simple-table/vue), Angular (@simple-table/angular), Svelte (@simple-table/svelte), Solid (@simple-table/solid), and vanilla JS or TypeScript (simple-table-core).`,
     keywords:
       "simple-table, simple-table-core, @simple-table/react, @simple-table/vue, @simple-table/angular, @simple-table/svelte, @simple-table/solid, data-grid, datagrid, data table, installation, npm setup, typescript table, javascript data grid, vue 3 datagrid, nuxt table, sveltekit grid, angular data grid, solidjs table, vanilla js data grid, react data grid",
   },
@@ -1150,7 +1150,7 @@ export const SEO_STRINGS = {
   },
   quickStart: {
     title: "Data Grid Quick Start: Build Your First Table in 5 Minutes",
-    description: `Get started with Simple Table in 5 minutes. A ${SIMPLE_TABLE_INFO.bundleSizeMinGzip} JavaScript data grid for React, Vue, Angular, Svelte, Solid, and vanilla JavaScript or TypeScript using @simple-table/* packages or simple-table-core.`,
+    description: `Get started with Simple Table in 5 minutes. A JavaScript data grid for React, Vue, Angular, Svelte, Solid, and vanilla JavaScript or TypeScript using @simple-table/* packages or simple-table-core.`,
     keywords:
       "data grid quick start, table tutorial, simple-table, simple-table-core, @simple-table/react, @simple-table/vue, data-grid, datagrid, data table, quick start, typescript table, setup guide, javascript data grid, react data grid, vue data grid, angular data grid, svelte data grid, solid table, vanilla js grid",
   },
@@ -1375,44 +1375,44 @@ export const SEO_STRINGS = {
   },
   comparisons: {
     agGrid: {
-      title: "AG Grid Alternative: Simple Table vs AG Grid 2025 | Free & Pro Plans",
-      description: `Compare Simple Table (${SIMPLE_TABLE_INFO.bundleSizeMinGzip}) with AG Grid. See feature differences, performance metrics, and pricing. Simple Table supports React, Vue, Angular, Svelte, Solid, and vanilla TypeScript. Free plan available vs AG Grid's enterprise pricing.`,
+      title: "AG Grid Alternative: Simple Table vs AG Grid 2026 | Free & Pro Plans",
+      description: `Compare Simple Table with AG Grid. See feature differences, performance metrics, and pricing. Simple Table supports React, Vue, Angular, Svelte, Solid, and vanilla TypeScript. Free plan available vs AG Grid's enterprise pricing.`,
       keywords:
         "ag grid alternative, ag grid alternatives, simple-table, ag-grid, data-grid, datagrid, data table, grid comparison, free grid, enterprise grid, typescript table, performance comparison, ag grid vs simple table, javascript data grid",
     },
     tanstack: {
-      title: "TanStack Table vs Simple Table 2025: Headless vs Ready-to-Use Data Grid",
-      description: `Compare TanStack Table (${TANSTACK_TABLE_INFO.bundleSizeMinGzip}) with Simple Table (${SIMPLE_TABLE_INFO.bundleSizeMinGzip}). Both support multiple frameworks — headless flexibility vs batteries-included simplicity. See feature differences, implementation complexity, and when to use each.`,
+      title: "TanStack Table vs Simple Table 2026: Headless vs Ready-to-Use Data Grid",
+      description: `Compare TanStack Table with Simple Table. Both support multiple frameworks: headless flexibility vs batteries-included simplicity. See feature differences, implementation complexity, and when to use each.`,
       keywords:
         "tanstack table vs simple table, tanstack vs simple table, simple-table, tanstack-table, data-grid, datagrid, data table, grid comparison, headless table, ready-to-use table, typescript table, performance comparison, tanstack table alternative, javascript data grid",
     },
     handsontable: {
-      title: "Handsontable Alternative: Simple Table vs Handsontable 2025 | Free Plan",
-      description: `Compare Simple Table (${SIMPLE_TABLE_INFO.bundleSizeMinGzip}) with Handsontable (${HANDSONTABLE_INFO.bundleSizeMinGzip}). Both support multiple frameworks. See feature differences, performance metrics, and pricing. Free plan available vs Handsontable's commercial licensing.`,
+      title: "Handsontable Alternative: Simple Table vs Handsontable 2026 | Free Plan",
+      description: `Compare Simple Table with Handsontable. Both support multiple frameworks. See feature differences, performance metrics, and pricing. Free plan available vs Handsontable's commercial licensing.`,
       keywords:
         "handsontable alternative, handsontable alternatives, handsontable free alternative, simple-table, handsontable, data-grid, datagrid, data table, grid comparison, free grid, commercial grid, typescript table, performance comparison, javascript data grid",
     },
     materialReact: {
       title: "Simple Table vs Material React Table: Data Grid Comparison",
-      description: `Compare Simple Table (${SIMPLE_TABLE_INFO.bundleSizeMinGzip}) with Material React Table (${MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip}). Simple Table ships adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}; Material React Table targets the React + MUI stack. See feature differences, performance metrics, and bundle size.`,
+      description: `Compare Simple Table with Material React Table. Simple Table ships adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}; Material React Table targets the React + MUI stack. See feature differences, performance metrics, and bundle size.`,
       keywords:
         "simple-table, material-react-table, material-ui, mui-table, data-grid, datagrid, data table, grid comparison, tanstack table, typescript table, performance comparison, javascript data grid, multi-framework data grid",
     },
     antDesign: {
-      title: "Ant Design Table Alternative: Simple Table vs Ant Design 2025",
-      description: `Compare Simple Table (${SIMPLE_TABLE_INFO.bundleSizeMinGzip}) with Ant Design Table (${ANT_DESIGN_TABLE_INFO.bundleSizeMinGzip}). Simple Table ships adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}; Ant Design Table is built for the Ant Design + React ecosystem. Lightweight standalone grid vs full component library.`,
+      title: "Ant Design Table Alternative: Simple Table vs Ant Design 2026",
+      description: `Compare Simple Table with Ant Design Table. Simple Table ships adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}; Ant Design Table is built for the Ant Design + React ecosystem. Lightweight standalone grid vs full component library.`,
       keywords:
         "ant design table alternative, antd table alternative, ant design alternative, simple-table, ant-design, antd-table, data-grid, datagrid, data table, grid comparison, lightweight grid, component library, typescript table, performance comparison, javascript data grid",
     },
     syncfusion: {
       title: "Simple Table vs Syncfusion DataGrid: Data Grid Comparison",
-      description: `Compare Simple Table (${SIMPLE_TABLE_INFO.bundleSizeMinGzip}) with Syncfusion DataGrid (${SYNCFUSION_GRID_INFO.bundleSizeMinGzip}). Simple Table supports ${SIMPLE_TABLE_FRAMEWORKS_SHORT}. See feature differences, performance metrics, and pricing. Free vs Commercial data grid comparison with enterprise features.`,
+      description: `Compare Simple Table with Syncfusion DataGrid. Simple Table supports ${SIMPLE_TABLE_FRAMEWORKS_SHORT}. See feature differences, performance metrics, and pricing. Free vs Commercial data grid comparison with enterprise features.`,
       keywords:
         "simple-table, syncfusion, syncfusion-datagrid, data-grid, datagrid, data table, grid comparison, free grid, commercial grid, typescript table, performance comparison, enterprise grid, javascript data grid",
     },
     tabulator: {
       title: "Simple Table vs Tabulator: JavaScript Data Grid Comparison",
-      description: `Compare Simple Table (${SIMPLE_TABLE_INFO.bundleSizeMinGzip}) with Tabulator (${TABULATOR_INFO.bundleSizeMinGzip}). Both are multi-framework JavaScript data grids. See feature differences, performance metrics, and bundle size.`,
+      description: `Compare Simple Table with Tabulator. Both are multi-framework JavaScript data grids. See feature differences, performance metrics, and bundle size.`,
       keywords:
         "simple-table, tabulator, tabulator-tables, data-grid, datagrid, data table, grid comparison, free grid, open source, typescript table, performance comparison, javascript data grid, multi-framework",
     },
@@ -1463,7 +1463,7 @@ export const SEO_STRINGS = {
   },
   benchmarks: {
     title: "Data Grid Benchmarks: Bundle Size & Scroll Performance | Simple Table",
-    description: `Reproducible comparisons of Simple Table (${SIMPLE_TABLE_INFO.bundleSizeMinGzip}) vs AG Grid, TanStack Table, and Handsontable — bundle size methodology and large-row scroll guidance.`,
+    description: `Measured bundle sizes for Simple Table, AG Grid, TanStack Table, Handsontable, Ant Design and Material React Table in React test builds, with the method and large-row scroll guidance.`,
     keywords:
       "data grid benchmarks, react table bundle size, ag grid bundle size, handsontable bundle size, tanstack table size, simple table performance, virtualization fps",
   },

@@ -63,10 +63,9 @@ export default function ReactDataTableComponentVsSimpleTablePage() {
         </div>
 
         <p className="text-lg max-w-3xl mx-auto text-center text-gray-700 dark:text-gray-300">
-          React Data Table Component offers a straightforward, declarative table with basic features
-          in 94KB. Simple Table delivers enterprise-grade features like virtualization, row
-          grouping, and column pinning in 84.6 kB. This comparison helps you choose between simplicity
-          and power.
+          React Data Table Component offers a small, declarative table with basic features. Simple
+          Table is a bigger package that adds virtualization, row grouping, and column pinning. This
+          comparison helps you choose between simplicity and power.
         </p>
         <p className="text-base max-w-3xl mx-auto text-center text-gray-600 dark:text-gray-400 mt-4">
           <strong>Simple Table</strong> pairs a shared core with official adapters for{" "}
@@ -104,9 +103,10 @@ export default function ReactDataTableComponentVsSimpleTablePage() {
               </p>
 
               <p className="mb-4 text-gray-700 dark:text-gray-300">
-                <strong>Simple Table</strong> takes a different approach: maximum power in minimal
-                size. Despite being similar in size—slightly smaller at 84.6 kB vs 94KB (~1.1×)—it
-                includes{" "}
+                <strong>Simple Table</strong> takes a different approach: a full data grid. It is
+                larger (about {SIMPLE_TABLE_INFO.bundleSizeMinGzip.replace("~", "")} vs{" "}
+                {REACT_DATA_TABLE_COMPONENT_INFO.bundleSizeMinGzip.replace("~", "")} of gzipped JS in
+                our test build), and it includes{" "}
                 <Link
                   href="/blog/handling-one-million-rows"
                   className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
@@ -179,7 +179,7 @@ export default function ReactDataTableComponentVsSimpleTablePage() {
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
                     <td className="p-3 font-medium text-gray-900 dark:text-gray-100">
-                      Bundle Size (min+gzip)
+                      Bundle Size (gzipped JS)
                     </td>
                     <td className="p-3 text-gray-700 dark:text-gray-300">
                       {REACT_DATA_TABLE_COMPONENT_INFO.bundleSizeMinGzip}*
@@ -244,7 +244,7 @@ export default function ReactDataTableComponentVsSimpleTablePage() {
             </div>
 
             <div className="mt-4 text-xs text-gray-600 dark:text-gray-400">
-              *Estimated bundle size: 15% of unpacked size (629KB)
+              *Gzipped JS added to a React app in our December 2026 test build (React itself not counted). Method on our benchmarks page.
             </div>
           </div>
         </section>
@@ -254,15 +254,17 @@ export default function ReactDataTableComponentVsSimpleTablePage() {
           <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6 shadow-sm">
             <h2 className="mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100 text-2xl font-semibold">
               <FontAwesomeIcon icon={faBolt} className="text-yellow-500" />
-              Bundle Size: Similar; Simple Table Slightly Smaller
+              Bundle Size: React Data Table Component Is Smaller
             </h2>
 
             <div className="prose prose-gray dark:prose-invert max-w-none">
               <p className="mb-4 text-gray-700 dark:text-gray-300">
-                React Data Table Component weighs <strong>~94KB min+gzipped</strong>, while Simple
-                Table is <strong>84.6 kB</strong>—about 1.1× smaller (roughly similar). Bundle size
-                is not a major differentiator; Simple Table's advantage is advanced features React
-                Data Table Component lacks.
+                In our test build, React Data Table Component added about{" "}
+                <strong>{REACT_DATA_TABLE_COMPONENT_INFO.bundleSizeMinGzip.replace("~", "")}</strong>{" "}
+                of gzipped JavaScript and Simple Table about{" "}
+                <strong>{SIMPLE_TABLE_INFO.bundleSizeMinGzip.replace("~", "")}</strong>. If bundle
+                size is your top priority, React Data Table Component wins. Simple Table&apos;s case
+                is the features it adds: virtualization, grouping, and pinning.
               </p>
 
               <div className="bg-linear-to-r from-blue-50 to-purple-50 dark:from-blue-900/30 dark:to-purple-900/30 border border-blue-300 dark:border-blue-700 rounded-lg p-6 mb-6">
@@ -275,14 +277,16 @@ export default function ReactDataTableComponentVsSimpleTablePage() {
                       <span className="font-semibold text-gray-900 dark:text-gray-100">
                         React Data Table Component
                       </span>
-                      <span className="text-gray-700 dark:text-gray-300">~94 KB</span>
+                      <span className="text-gray-700 dark:text-gray-300">
+                        {REACT_DATA_TABLE_COMPONENT_INFO.bundleSizeMinGzip}
+                      </span>
                     </div>
                     <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-6">
                       <div
                         className="bg-linear-to-r from-blue-500 to-purple-500 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold"
-                        style={{ width: "100%" }}
+                        style={{ width: "22%" }}
                       >
-                        100%
+                        22%
                       </div>
                     </div>
                   </div>
@@ -291,22 +295,24 @@ export default function ReactDataTableComponentVsSimpleTablePage() {
                       <span className="font-semibold text-gray-900 dark:text-gray-100">
                         Simple Table
                       </span>
-                      <span className="text-gray-700 dark:text-gray-300">84.6 kB</span>
+                      <span className="text-gray-700 dark:text-gray-300">
+                        {SIMPLE_TABLE_INFO.bundleSizeMinGzip}
+                      </span>
                     </div>
                     <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-6">
                       <div
                         className="bg-linear-to-r from-green-500 to-teal-500 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold"
-                        style={{ width: "90%" }}
+                        style={{ width: "100%" }}
                       >
-                        90%
+                        100%
                       </div>
                     </div>
                   </div>
                   <div className="pt-2 border-t border-gray-300 dark:border-gray-600">
                     <p className="text-sm text-gray-700 dark:text-gray-300">
-                      <strong>Size difference: ~9 KB</strong> — a modest savings. Choose Simple
-                      Table for features (virtualization, grouping, pinning), not for a dramatic
-                      size win.
+                      <strong>Simple Table is about 140 kB larger.</strong> About 62 kB of that is
+                      react-dom/server, which @simple-table/react 4.3.4 still imports. Choose Simple
+                      Table for features (virtualization, grouping, pinning), not for size.
                     </p>
                   </div>
                 </div>
@@ -317,9 +323,9 @@ export default function ReactDataTableComponentVsSimpleTablePage() {
                   Real-World Impact
                 </h4>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
-                  On a 3G connection the ~9KB difference is minor. For mobile users, Simple Table's
-                  real advantage is built-in virtualization and richer grid features—not a large
-                  bundle-size gap.
+                  For small admin tables the smaller library loads faster. With thousands of rows,
+                  Simple Table&apos;s built-in virtualization keeps scrolling smooth, which matters
+                  more than the download size on most dashboards.
                 </p>
               </div>
             </div>
@@ -721,7 +727,7 @@ export default function ReactDataTableComponentVsSimpleTablePage() {
                         className="text-green-500 mt-1 shrink-0"
                       />
                       <span>
-                        Want <strong>smallest bundle size</strong> (84.6 kB vs 94KB)
+                        Need <strong>virtualization</strong> for thousands of rows
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
@@ -765,7 +771,7 @@ export default function ReactDataTableComponentVsSimpleTablePage() {
                       </h4>
                       <p className="text-sm text-gray-700 dark:text-gray-300">
                         <strong>Great fit.</strong> Built-in sorting, pagination, selection. Minimal
-                        setup. 94KB is acceptable for admin tools.
+                        setup, and a small bundle.
                       </p>
                     </div>
                     <div>
@@ -773,7 +779,7 @@ export default function ReactDataTableComponentVsSimpleTablePage() {
                         Simple Table
                       </h4>
                       <p className="text-sm text-gray-700 dark:text-gray-300">
-                        <strong>Also works,</strong> with smaller bundle. If you plan to add
+                        <strong>Also works,</strong> with a larger bundle. If you plan to add
                         features later (filters, exports), start here.
                       </p>
                     </div>
@@ -873,7 +879,7 @@ export default function ReactDataTableComponentVsSimpleTablePage() {
                   <li>✓ Best for prototypes, MVPs, and basic use cases</li>
                   <li>✓ Minimal configuration, fast setup</li>
                   <li>✓ Solid TypeScript support</li>
-                  <li>△ 94KB bundle (similar / slightly larger than Simple Table)</li>
+                  <li>✓ Smaller bundle (about 40 kB vs 180 kB of gzipped JS in our test build)</li>
                   <li>✗ No virtualization, grouping, or pinning</li>
                   <li>✗ Last updated 1 year ago</li>
                 </ul>
@@ -881,15 +887,15 @@ export default function ReactDataTableComponentVsSimpleTablePage() {
 
               <div className="bg-linear-to-r from-green-50 to-teal-50 dark:from-green-900/30 dark:to-teal-900/30 border-2 border-green-300 dark:border-green-700 rounded-lg p-6 mb-6">
                 <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-4">
-                  Simple Table: Enterprise Features, Minimal Size
+                  Simple Table: Enterprise Features, Bigger Package
                 </h3>
                 <ul className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
-                  <li>✓ 84.6 kB—similar / slightly smaller than React Data Table Component</li>
-                  <li>✓ Built-in virtualization (handles 1M+ rows)</li>
+                                    <li>✓ Built-in virtualization (handles 1M+ rows)</li>
                   <li>✓ Row grouping, column pinning, resizing</li>
                   <li>✓ Actively maintained (2026)</li>
                   <li>✓ Granular API control</li>
                   <li>△ Slightly more complex API (15-min learning curve)</li>
+                  <li>△ Larger bundle (about 180 kB of gzipped JS in React today)</li>
                 </ul>
               </div>
 
@@ -897,7 +903,7 @@ export default function ReactDataTableComponentVsSimpleTablePage() {
                 <strong>Our recommendation:</strong> For rapid prototyping and simple tables, React
                 Data Table Component gets you started quickly. But for production apps—especially
                 with large datasets or complex requirements—Simple Table's built-in virtualization
-                and enterprise features (in a similar / slightly smaller package) make it the better
+                and enterprise features make it the better
                 long-term choice.
               </p>
 
@@ -958,8 +964,8 @@ export default function ReactDataTableComponentVsSimpleTablePage() {
 
       {/* Call to Action */}
       <CallToActionCard
-        title="Get enterprise features in a compact package"
-        description={`Simple Table delivers virtualization, row grouping, column pinning, and more in just ${SIMPLE_TABLE_INFO.bundleSizeMinGzip}—similar / slightly smaller than React Data Table Component (~94KB). Ideal for production apps with complex requirements and large datasets; official adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
+        title="Get enterprise features without a license fee"
+        description={`Simple Table delivers virtualization, row grouping, column pinning, and more in one MIT-licensed package. Ideal for production apps with complex requirements and large datasets; official adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
         primaryButton={{
           text: "View Documentation",
           href: "/docs/installation",

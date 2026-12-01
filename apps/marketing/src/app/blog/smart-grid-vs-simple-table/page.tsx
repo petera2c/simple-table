@@ -21,7 +21,7 @@ import { SEO_STRINGS } from "@/constants/strings/seo";
 import BlogLayout from "@/components/BlogLayout";
 import CallToActionCard from "@/components/CallToActionCard";
 import { SIMPLE_TABLE_FRAMEWORKS_SHORT } from "@/constants/frameworkIntegrationHub";
-import { SIMPLE_TABLE_INFO, SMART_GRID_INFO } from "@/constants/packageInfo";
+import { SIMPLE_TABLE_INFO } from "@/constants/packageInfo";
 import { SIMPLE_TABLE_SOFTWARE_COST } from "@/constants/simpleTablePricing";
 import Link from "next/link";
 
@@ -74,7 +74,7 @@ export default function SmartGridVsSimpleTablePage() {
 
         <p className="text-lg max-w-3xl mx-auto text-center text-gray-700 dark:text-gray-300">
           Smart React Grid (by HTML Elements) costs $399-$1,499 with AI-powered filtering and
-          enterprise features. Simple Table is free for everyone (MIT) at 84.6 kB with zero dependencies. This
+          enterprise features. Simple Table is free for everyone (MIT) with no third-party dependencies. This
           comparison helps you decide if AI features and commercial support justify the cost.
         </p>
         <p className="text-base max-w-3xl mx-auto text-center text-gray-600 dark:text-gray-400 mt-4">
@@ -138,7 +138,7 @@ export default function SmartGridVsSimpleTablePage() {
               <p className="mb-4 text-gray-700 dark:text-gray-300">
                 <strong>Simple Table</strong> is free for everyone
                 (MIT licensed), with an optional Pro plan ($850/month) for support and bug fixes.
-                At 84.6 kB with zero dependencies, it delivers core data grid
+                With no third-party dependencies, it delivers core data grid
                 functionality—virtualization, grouping, pinning, filtering, sorting—at a fraction of
                 Smart Grid's cost. For broader context,{" "}
                 <Link
@@ -721,7 +721,7 @@ export default function SmartGridVsSimpleTablePage() {
                   <li>
                     ✓ PRO: optional support at $850/month (vs $1,499 for Smart Grid Team License)
                   </li>
-                  <li>✓ 84.6 kB bundle, zero dependencies, native React</li>
+                  <li>✓ No third-party dependencies, native React</li>
                   <li>✓ All core features (virtualization, grouping, pinning, filtering)</li>
                   <li>✓ No vendor lock-in, open-source freedom</li>
                   <li>✓ No commercial license required</li>
@@ -797,7 +797,7 @@ export default function SmartGridVsSimpleTablePage() {
       {/* Call to Action */}
       <CallToActionCard
         title="Get enterprise features without licensing fees"
-        description={`Simple Table delivers virtualization, row grouping, column pinning, and filtering in ${SIMPLE_TABLE_INFO.bundleSizeMinGzip}. FREE for everyone, or optional support at $850/month. The library is free under the MIT license. Same core and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
+        description={`Simple Table delivers virtualization, row grouping, column pinning, and filtering. FREE for everyone, or optional support at $850/month. The library is free under the MIT license. Same core and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
         primaryButton={{
           text: "View Documentation",
           href: "/docs/installation",

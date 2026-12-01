@@ -34,6 +34,8 @@ import {
   MATERIAL_REACT_TABLE_INFO,
   HANDSONTABLE_INFO,
   ANT_DESIGN_TABLE_INFO,
+  SIMPLE_TABLE_SIZES,
+  BUNDLE_SIZE_METHOD,
 } from "@/constants/packageInfo";
 
 export const metadata: Metadata = {
@@ -88,9 +90,9 @@ export default function BundleSizeComparisonPage() {
         </div>
 
         <p className="text-lg max-w-3xl mx-auto text-center text-gray-700 dark:text-gray-300">
-          Simple Table is {SIMPLE_TABLE_INFO.bundleSizeMinGzip} gzipped vs AG Grid Community at{" "}
-          {AG_GRID_COMMUNITY_INFO.bundleSizeMinGzip}. Here&apos;s the full 2026 ranking of React
-          data grid bundle sizes.
+          We measured what six popular React data grids add to a production bundle. Simple Table
+          came in at {SIMPLE_TABLE_INFO.bundleSizeMinGzip} of gzipped JS vs AG Grid Community at{" "}
+          {AG_GRID_COMMUNITY_INFO.bundleSizeMinGzip}. Here&apos;s the full ranking, with the method.
         </p>
       </section>
 
@@ -114,10 +116,9 @@ export default function BundleSizeComparisonPage() {
               </p>
 
               <p className="mb-4 text-gray-700 dark:text-gray-300">
-                In this comprehensive analysis, we've measured the actual bundle sizes of every
-                major React data grid library—minified and gzipped, just like your users will
-                download them. We're not just comparing raw numbers; we're examining what you get
-                for those kilobytes and which libraries deliver the best performance-per-byte ratio.
+                For this comparison we built the same small sortable, paginated table with each
+                library and measured what it added to the bundle, minified and gzipped, the way
+                your users download it. We also look at what you get for those kilobytes.
               </p>
 
               <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-lg p-4 mt-6">
@@ -128,9 +129,11 @@ export default function BundleSizeComparisonPage() {
                       TL;DR - The Winner
                     </h4>
                     <p className="text-gray-700 dark:text-gray-300 text-sm">
-                      <strong>Simple Table at {SIMPLE_TABLE_INFO.bundleSizeMinGzip}</strong> is one
-                      of the lightest full-featured React data grids. It's about 3x smaller than AG
-                      Grid while providing the core features most applications need.
+                      Headless TanStack Table is by far the smallest, but you build the UI yourself.
+                      Of the ready-made grids we measured,{" "}
+                      <strong>Simple Table at {SIMPLE_TABLE_INFO.bundleSizeMinGzip}</strong> was the
+                      lightest, about half the size of AG Grid Community, with the core features
+                      most applications need.
                     </p>
                   </div>
                 </div>
@@ -211,12 +214,12 @@ export default function BundleSizeComparisonPage() {
                   <FontAwesomeIcon icon={faExclamationTriangle} className="text-amber-500 mt-1" />
                   <div>
                     <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-2">
-                      The 100KB Budget
+                      Budget for the Grid
                     </h4>
                     <p className="text-gray-700 dark:text-gray-300 text-sm">
-                      Best practice recommends keeping your{" "}
-                      <strong>total JavaScript bundle under 100-150KB (gzipped)</strong>. A single
-                      data grid library shouldn't consume your entire budget.
+                      A data grid is often{" "}
+                      <strong>one of the largest dependencies in an app</strong>. Measure it in your
+                      own build before you commit, and check it against your performance budget.
                     </p>
                   </div>
                 </div>
@@ -306,7 +309,7 @@ export default function BundleSizeComparisonPage() {
                 <div className="flex items-center justify-between mb-4 flex-wrap gap-4">
                   <div className="flex items-center gap-3">
                     <span className="bg-gold-500 text-white px-3 py-1 rounded-full text-sm font-bold">
-                      🏆 #1 LIGHTEST
+                      🏆 LIGHTEST READY-MADE GRID
                     </span>
                     <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
                       Simple Table
@@ -317,7 +320,7 @@ export default function BundleSizeComparisonPage() {
                       {SIMPLE_TABLE_INFO.bundleSizeMinGzip}
                     </div>
                     <div className="text-sm text-gray-600 dark:text-gray-400">
-                      minified + gzipped
+                      gzipped JS, our test build
                     </div>
                   </div>
                 </div>
@@ -325,23 +328,27 @@ export default function BundleSizeComparisonPage() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                   <div className="bg-white dark:bg-gray-800 rounded-lg p-3 border border-green-200 dark:border-green-700">
                     <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">
-                      Minified Size
+                      Vanilla core only
                     </div>
                     <div className="text-lg font-bold text-gray-900 dark:text-gray-100">
-                      {SIMPLE_TABLE_INFO.bundleSizeMinGzip}
+                      {SIMPLE_TABLE_SIZES.core}
                     </div>
                   </div>
                   <div className="bg-white dark:bg-gray-800 rounded-lg p-3 border border-green-200 dark:border-green-700">
                     <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">
-                      Parse Time (mobile)
+                      Stylesheet
                     </div>
-                    <div className="text-lg font-bold text-gray-900 dark:text-gray-100">~50ms</div>
+                    <div className="text-lg font-bold text-gray-900 dark:text-gray-100">
+                      {SIMPLE_TABLE_SIZES.css}
+                    </div>
                   </div>
                   <div className="bg-white dark:bg-gray-800 rounded-lg p-3 border border-green-200 dark:border-green-700">
                     <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">
-                      Download (3G)
+                      Download at 1.6 Mbps
                     </div>
-                    <div className="text-lg font-bold text-gray-900 dark:text-gray-100">~250ms</div>
+                    <div className="text-lg font-bold text-gray-900 dark:text-gray-100">
+                      ~0.9 s (calculated)
+                    </div>
                   </div>
                 </div>
 
@@ -383,7 +390,7 @@ export default function BundleSizeComparisonPage() {
                 <div className="flex items-center justify-between mb-4 flex-wrap gap-4">
                   <div className="flex items-center gap-3">
                     <span className="bg-gray-500 text-white px-3 py-1 rounded-full text-sm font-bold">
-                      #2
+                      SMALLEST (HEADLESS)
                     </span>
                     <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">
                       TanStack Table
@@ -394,39 +401,13 @@ export default function BundleSizeComparisonPage() {
                       {TANSTACK_TABLE_INFO.bundleSizeMinGzip}
                     </div>
                     <div className="text-sm text-gray-600 dark:text-gray-400">
-                      minified + gzipped
+                      gzipped JS, our test build
                     </div>
                   </div>
                 </div>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
-                  <strong>Note:</strong> Headless library—you provide the UI. Add ~10-20KB for
-                  virtualization plugins.
-                </p>
-              </div>
-
-              {/* Material React Table */}
-              <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-6 bg-gray-50 dark:bg-gray-900">
-                <div className="flex items-center justify-between mb-4 flex-wrap gap-4">
-                  <div className="flex items-center gap-3">
-                    <span className="bg-gray-500 text-white px-3 py-1 rounded-full text-sm font-bold">
-                      #3
-                    </span>
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">
-                      Material React Table
-                    </h3>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                      {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip}
-                    </div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">
-                      minified + gzipped
-                    </div>
-                  </div>
-                </div>
-                <p className="text-sm text-gray-700 dark:text-gray-300">
-                  <strong>Note:</strong> Requires Material-UI (~80KB). Total impact is larger if not
-                  already using MUI.
+                  <strong>Note:</strong> Headless library. You write the markup, styles and
+                  virtualization yourself, and none of that is in this number.
                 </p>
               </div>
 
@@ -435,7 +416,7 @@ export default function BundleSizeComparisonPage() {
                 <div className="flex items-center justify-between mb-4 flex-wrap gap-4">
                   <div className="flex items-center gap-3">
                     <span className="bg-gray-500 text-white px-3 py-1 rounded-full text-sm font-bold">
-                      #4
+                      #3
                     </span>
                     <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">
                       Ant Design Table
@@ -446,12 +427,39 @@ export default function BundleSizeComparisonPage() {
                       {ANT_DESIGN_TABLE_INFO.bundleSizeMinGzip}
                     </div>
                     <div className="text-sm text-gray-600 dark:text-gray-400">
-                      minified + gzipped
+                      gzipped JS, our test build
                     </div>
                   </div>
                 </div>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
-                  <strong>Note:</strong> Part of Ant Design ecosystem. Good if already using antd.
+                  <strong>Note:</strong> Table component only, tree-shaken from antd. Good if you
+                  already use antd, since much of it is then shared.
+                </p>
+              </div>
+
+              {/* Material React Table */}
+              <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-6 bg-gray-50 dark:bg-gray-900">
+                <div className="flex items-center justify-between mb-4 flex-wrap gap-4">
+                  <div className="flex items-center gap-3">
+                    <span className="bg-gray-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                      #4
+                    </span>
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">
+                      Material React Table
+                    </h3>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+                      {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip}
+                    </div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">
+                      gzipped JS, our test build
+                    </div>
+                  </div>
+                </div>
+                <p className="text-sm text-gray-700 dark:text-gray-300">
+                  <strong>Note:</strong> This figure includes the MUI and Emotion code it pulls in.
+                  If your app already uses MUI, the extra cost is much lower.
                 </p>
               </div>
 
@@ -471,13 +479,14 @@ export default function BundleSizeComparisonPage() {
                       {AG_GRID_COMMUNITY_INFO.bundleSizeMinGzip}
                     </div>
                     <div className="text-sm text-gray-600 dark:text-gray-400">
-                      minified + gzipped
+                      gzipped JS, our test build
                     </div>
                   </div>
                 </div>
                 <div className="bg-red-100 dark:bg-red-900/40 border border-red-300 dark:border-red-700 rounded p-3">
                   <p className="text-sm text-red-800 dark:text-red-300">
-                    <strong>3x larger than Simple Table!</strong> AG Grid Enterprise is{" "}
+                    <strong>About twice the size of Simple Table.</strong> AG Grid Enterprise with
+                    all modules is{" "}
                     {AG_GRID_ENTERPRISE_INFO.bundleSizeMinGzip}.
                   </p>
                 </div>
@@ -499,7 +508,7 @@ export default function BundleSizeComparisonPage() {
                       {HANDSONTABLE_INFO.bundleSizeMinGzip}
                     </div>
                     <div className="text-sm text-gray-600 dark:text-gray-400">
-                      minified + gzipped
+                      gzipped JS, our test build
                     </div>
                   </div>
                 </div>
@@ -511,6 +520,27 @@ export default function BundleSizeComparisonPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Method */}
+        <section id="method">
+          <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6">
+            <h2 className="mb-2 text-gray-900 dark:text-gray-100 text-xl font-semibold">
+              How we measured
+            </h2>
+            <p className="text-sm text-gray-700 dark:text-gray-300 mb-2">{BUNDLE_SIZE_METHOD}</p>
+            <p className="text-sm text-gray-700 dark:text-gray-300">
+              Versions: Simple Table {SIMPLE_TABLE_SIZES.version}, TanStack Table 9.3, Ant Design
+              6.7, Material React Table 3.2, AG Grid 36.3, Handsontable 19.0. Simple Table&apos;s
+              React figure includes about 62 kB of react-dom/server that @simple-table/react
+              {" "}{SIMPLE_TABLE_SIZES.version} still imports. *Download times are size divided by
+              a 1.6 Mbps connection, not measured on a device. Test files and steps are on our{" "}
+              <Link href="/benchmarks" className="text-blue-600 dark:text-blue-400 hover:underline">
+                benchmarks page
+              </Link>
+              .
+            </p>
           </div>
         </section>
 
@@ -533,10 +563,10 @@ export default function BundleSizeComparisonPage() {
                       Bundle (gzip)
                     </th>
                     <th className="text-left p-3 font-semibold text-gray-900 dark:text-gray-100">
-                      3G Load
+                      Download at 1.6 Mbps*
                     </th>
                     <th className="text-left p-3 font-semibold text-gray-900 dark:text-gray-100">
-                      Mobile Parse
+                      Figure includes
                     </th>
                     <th className="text-left p-3 font-semibold text-gray-900 dark:text-gray-100">
                       Features
@@ -551,8 +581,8 @@ export default function BundleSizeComparisonPage() {
                     <td className="p-3 text-green-600 dark:text-green-400 font-bold">
                       {SIMPLE_TABLE_INFO.bundleSizeMinGzip}
                     </td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">~250ms</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">~50ms</td>
+                    <td className="p-3 text-gray-700 dark:text-gray-300">~0.9 s</td>
+                    <td className="p-3 text-gray-700 dark:text-gray-300">Grid UI (CSS +9 kB)</td>
                     <td className="p-3 text-gray-700 dark:text-gray-300">Complete</td>
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
@@ -560,8 +590,8 @@ export default function BundleSizeComparisonPage() {
                     <td className="p-3 text-gray-700 dark:text-gray-300">
                       {TANSTACK_TABLE_INFO.bundleSizeMinGzip}
                     </td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">~320ms</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">~65ms</td>
+                    <td className="p-3 text-gray-700 dark:text-gray-300">~0.1 s</td>
+                    <td className="p-3 text-gray-700 dark:text-gray-300">Logic only, no UI</td>
                     <td className="p-3 text-gray-700 dark:text-gray-300">Headless</td>
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
@@ -569,8 +599,8 @@ export default function BundleSizeComparisonPage() {
                     <td className="p-3 text-gray-700 dark:text-gray-300">
                       {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip}
                     </td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">~400ms</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">~80ms</td>
+                    <td className="p-3 text-gray-700 dark:text-gray-300">~1.3 s</td>
+                    <td className="p-3 text-gray-700 dark:text-gray-300">MUI + Emotion</td>
                     <td className="p-3 text-gray-700 dark:text-gray-300">Complete + MUI</td>
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
@@ -578,8 +608,8 @@ export default function BundleSizeComparisonPage() {
                     <td className="p-3 text-gray-700 dark:text-gray-300">
                       {ANT_DESIGN_TABLE_INFO.bundleSizeMinGzip}
                     </td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">~500ms</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">~100ms</td>
+                    <td className="p-3 text-gray-700 dark:text-gray-300">~1.1 s</td>
+                    <td className="p-3 text-gray-700 dark:text-gray-300">Table only</td>
                     <td className="p-3 text-gray-700 dark:text-gray-300">Complete + antd</td>
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700 bg-red-50 dark:bg-red-900/20">
@@ -587,17 +617,17 @@ export default function BundleSizeComparisonPage() {
                     <td className="p-3 text-red-600 dark:text-red-400 font-bold">
                       {AG_GRID_COMMUNITY_INFO.bundleSizeMinGzip}
                     </td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">~750ms</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">~150ms</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">Basic</td>
+                    <td className="p-3 text-gray-700 dark:text-gray-300">~1.7 s</td>
+                    <td className="p-3 text-gray-700 dark:text-gray-300">All community modules</td>
+                    <td className="p-3 text-gray-700 dark:text-gray-300">Community set</td>
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700 bg-red-50 dark:bg-red-900/20">
                     <td className="p-3 text-gray-700 dark:text-gray-300">Handsontable</td>
                     <td className="p-3 text-red-600 dark:text-red-400 font-bold">
                       {HANDSONTABLE_INFO.bundleSizeMinGzip}
                     </td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">~900ms</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">~180ms</td>
+                    <td className="p-3 text-gray-700 dark:text-gray-300">~3.7 s</td>
+                    <td className="p-3 text-gray-700 dark:text-gray-300">All modules</td>
                     <td className="p-3 text-gray-700 dark:text-gray-300">Spreadsheet</td>
                   </tr>
                 </tbody>
@@ -636,13 +666,9 @@ export default function BundleSizeComparisonPage() {
                       With Simple Table ({SIMPLE_TABLE_INFO.bundleSizeMinGzip})
                     </h5>
                     <ul className="space-y-1 text-sm text-gray-700 dark:text-gray-300">
-                      <li>• Download: 250ms</li>
-                      <li>• Parse + Execute: 50ms</li>
-                      <li>
-                        • <strong>First Interactive: ~300ms</strong>
-                      </li>
+                      <li>• Download at 1.6 Mbps: about 0.9 s (calculated)</li>
                       <li className="text-green-600 dark:text-green-400 font-semibold">
-                        ✓ Instant, smooth experience
+                        ✓ About half the grid code to download and parse
                       </li>
                     </ul>
                   </div>
@@ -653,13 +679,9 @@ export default function BundleSizeComparisonPage() {
                       With AG Grid ({AG_GRID_COMMUNITY_INFO.bundleSizeMinGzip})
                     </h5>
                     <ul className="space-y-1 text-sm text-gray-700 dark:text-gray-300">
-                      <li>• Download: 750ms</li>
-                      <li>• Parse + Execute: 150ms</li>
-                      <li>
-                        • <strong>First Interactive: ~900ms</strong>
-                      </li>
+                      <li>• Download at 1.6 Mbps: about 1.7 s (calculated)</li>
                       <li className="text-red-600 dark:text-red-400 font-semibold">
-                        ✗ Noticeable lag, frustration
+                        ✗ Roughly twice the grid code
                       </li>
                     </ul>
                   </div>
@@ -668,9 +690,9 @@ export default function BundleSizeComparisonPage() {
                 <div className="mt-4 p-4 bg-white dark:bg-gray-800 rounded border border-blue-300 dark:border-blue-700">
                   <p className="text-sm text-gray-700 dark:text-gray-300 mb-2">
                     <strong className="text-blue-600 dark:text-blue-400">
-                      Simple Table saves 600ms
+                      Simple Table downloads about 0.85 s faster
                     </strong>{" "}
-                    on mobile—enough to make the difference between users staying or bouncing.
+                    on a 1.6 Mbps connection (size divided by bandwidth; parse time not measured).
                   </p>
                 </div>
               </div>
@@ -813,8 +835,7 @@ export default function BundleSizeComparisonPage() {
               <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 rounded-lg p-4 mt-4">
                 <p className="text-sm text-gray-700 dark:text-gray-300">
                   <strong>That said:</strong> Even in these scenarios, a lighter library means
-                  faster load times and better user experience. Why ship 150KB when 50KB does the
-                  job?
+                  faster load times. Pick the smallest option that covers the features you need.
                 </p>
               </div>
             </div>
@@ -836,12 +857,12 @@ export default function BundleSizeComparisonPage() {
                   Best Overall: Simple Table
                 </h4>
                 <p className="text-sm text-gray-700 dark:text-gray-300 mb-2">
-                  <strong>When:</strong> You need full features with minimal bundle impact
+                  <strong>When:</strong> You need a full grid with moderate bundle impact
                 </p>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
-                  At {SIMPLE_TABLE_INFO.bundleSizeMinGzip}, Simple Table offers core features like
-                  sorting, filtering, virtualization, and editing in a small package—a good choice
-                  for most use cases.
+                  At {SIMPLE_TABLE_INFO.bundleSizeMinGzip} of gzipped JS, Simple Table was the
+                  smallest ready-made grid we measured, with sorting, filtering, virtualization, and
+                  editing built in.
                 </p>
               </div>
 
@@ -907,8 +928,8 @@ export default function BundleSizeComparisonPage() {
               <p className="mb-4 text-gray-700 dark:text-gray-300">
                 When bundle size is a priority,{" "}
                 <strong>Simple Table at {SIMPLE_TABLE_INFO.bundleSizeMinGzip}</strong> offers an
-                excellent balance of size and features. It&apos;s about 3x smaller than AG Grid
-                while providing the core functionality most applications need, free for everyone
+                good balance of size and features. It&apos;s about half the size of AG Grid
+                Community while providing the core functionality most applications need, free for everyone
                 under the MIT license.
               </p>
 
@@ -947,7 +968,7 @@ export default function BundleSizeComparisonPage() {
       {/* Call to Action */}
       <CallToActionCard
         title="Ready for a lightning-fast React data grid?"
-        description={`At just ${SIMPLE_TABLE_INFO.bundleSizeMinGzip}, Simple Table is the lightest full-featured data grid for React. Get enterprise capabilities without the enterprise bundle size. Your users—and your Core Web Vitals—will thank you.`}
+        description={`Simple Table was the lightest ready-made React grid in our test build, about half the size of AG Grid Community. Get enterprise capabilities without the enterprise bundle size or license.`}
         primaryButton={{
           text: "Install Simple Table",
           href: "/docs/installation",

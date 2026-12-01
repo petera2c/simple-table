@@ -46,7 +46,7 @@ export default function Page() {
         { feature: "Approach", competitor: { value: "Headless / suite / styled <table>", tone: "neutral" }, simpleTable: { value: "Batteries-included", tone: "good" } },
         { feature: "Svelte 4 support", competitor: { value: "Varies by library", tone: "neutral" }, simpleTable: { value: "No (requires Svelte 5)", tone: "bad" } },
         { feature: "Svelte 5 / runes support", competitor: { value: "Mixed", tone: "neutral" }, simpleTable: { value: "Yes", tone: "good" } },
-        { feature: "Bundle size (gzipped)", competitor: { value: "20–200+ kB depending on choice", tone: "neutral" }, simpleTable: { value: "84.6 kB", tone: "good" } },
+        { feature: "Bundle size (gzipped)", competitor: { value: "Varies by library (not measured)", tone: "neutral" }, simpleTable: { value: "~119 kB JS (our test build), plus ~9 kB CSS", tone: "neutral" } },
         { feature: "Built-in row virtualization", competitor: { value: "Mixed (none / yes / suite-tied)", tone: "neutral" }, simpleTable: { value: "Yes", tone: "good" } },
         { feature: "Built-in column pinning", competitor: { value: "Mixed", tone: "neutral" }, simpleTable: { value: "Yes", tone: "good" } },
         { feature: "Built-in grouping + aggregations", competitor: { value: "Mostly manual or DIY", tone: "bad" }, simpleTable: { value: "Yes", tone: "good" } },
@@ -102,7 +102,7 @@ export default function Page() {
         },
       ]}
       faqs={[
-        { question: "What's the best Svelte data grid in 2026?", answer: "For most teams, Simple Table for Svelte. It's MIT-licensed (free for everyone), batteries-included, runes-ready, and 84.6 kB gzipped. Stay headless if you want full UI control; use suite grids if you've adopted that suite." },
+        { question: "What's the best Svelte data grid in 2026?", answer: "For most teams, Simple Table for Svelte. It's MIT-licensed (free for everyone), batteries-included, and runes-ready. Stay headless if you want full UI control; use suite grids if you've adopted that suite." },
         { question: "Is svelte-headless-table still maintained?", answer: "As of October 2026, its latest npm release is 0.18.3 (October 28, 2024), which declares svelte ^4.0.0 as its peer dependency. Check its GitHub repository for current activity before choosing it for a Svelte 5 app." },
         { question: "Does Simple Table for Svelte support SvelteKit SSR?", answer: "Yes. ESM-first, SSR-friendly, works with @sveltejs/adapter-* out of the box." },
       ]}
@@ -120,7 +120,7 @@ export default function Page() {
         { href: "/frameworks/svelte", label: "Svelte integration hub" },
       ]}
       ctaTitle="Pick the right Svelte data grid for 2026"
-      ctaDescription="Simple Table for Svelte ships virtualization, pinning, grouping, and editing in one MIT-licensed package, built for Svelte 5 and 84.6 kB gzipped."
+      ctaDescription="Simple Table for Svelte ships virtualization, pinning, grouping, and editing in one MIT-licensed package, built for Svelte 5."
     />
   );
 }

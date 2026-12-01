@@ -223,13 +223,15 @@ export default function AntDesignTableVsSimpleTablePage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-red-200 dark:border-red-700">
                     <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">
-                      Table Component Alone
+                      What we measured
                     </div>
-                    <div className="text-2xl font-bold text-gray-900 dark:text-gray-100">~60KB</div>
+                    <div className="text-sm text-gray-900 dark:text-gray-100">
+                      Only the antd Table import, tree-shaken, with the antd internals it pulls in
+                    </div>
                   </div>
                   <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-red-200 dark:border-red-700">
                     <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">
-                      With Required Ant Design Core
+                      Gzipped JS added to a React app
                     </div>
                     <div className="text-2xl font-bold text-red-600 dark:text-red-400">
                       {ANT_DESIGN_TABLE_INFO.bundleSizeMinGzip}
@@ -265,11 +267,10 @@ export default function AntDesignTableVsSimpleTablePage() {
                   Real-World Impact
                 </h4>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
-                  On a slow 3G connection, {ANT_DESIGN_TABLE_INFO.bundleSizeMinGzip} takes ~3-4
-                  seconds to download. {SIMPLE_TABLE_INFO.bundleSizeMinGzip} takes roughly ~1 second.
-                  For
-                  customer-facing apps, mobile-first products, or emerging markets, this difference
-                  matters.
+                  In our test build Simple Table adds about 15% less JavaScript than the antd Table.
+                  At 1.6 Mbps (a common slow 3G profile) that is about 1.1 seconds of download for
+                  antd vs about 0.9 seconds for Simple Table, calculated from the sizes. The gap is
+                  modest, so if you already ship antd components, the table costs you less.
                 </p>
               </div>
             </div>
@@ -686,8 +687,8 @@ export default function AntDesignTableVsSimpleTablePage() {
                     📱 Mobile-First Analytics App
                   </h4>
                   <p className="text-gray-700 dark:text-gray-300 text-sm mb-2">
-                    Need responsive data tables on mobile devices. Every KB counts for initial load
-                    time.
+                    Need responsive data tables on mobile devices without pulling in a full design
+                    system.
                   </p>
                   <p className="text-sm font-semibold text-green-600 dark:text-green-400">
                     ✅ Recommendation: <strong>Simple Table</strong> — Smallest bundle wins on
@@ -742,8 +743,8 @@ export default function AntDesignTableVsSimpleTablePage() {
                   <li className="flex items-start gap-2">
                     <span className="font-semibold">NO:</span>
                     <span>
-                      Simple Table gives you all features without the ~60KB component library
-                      overhead
+                      Simple Table gives you all features without adopting the Ant Design component
+                      library
                     </span>
                   </li>
                 </ul>
@@ -764,7 +765,7 @@ export default function AntDesignTableVsSimpleTablePage() {
       {/* Call to Action */}
       <CallToActionCard
         title="Build lightweight, feature-rich tables without design system overhead"
-        description={`Simple Table delivers complete data grid functionality in just ${SIMPLE_TABLE_INFO.bundleSizeMinGzip}—about 5× smaller than Ant Design (${ANT_DESIGN_TABLE_INFO.bundleSizeMinGzip}) when you are not already on the design system. Get sorting, filtering, pagination, grouping, and more without compromising on features. Same core and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
+        description={`Simple Table delivers complete data grid functionality with about 15% less JavaScript than the antd Table in our React test build (${SIMPLE_TABLE_INFO.bundleSizeMinGzip} vs ${ANT_DESIGN_TABLE_INFO.bundleSizeMinGzip}), and no design system to adopt. Get sorting, filtering, pagination, grouping, and more without compromising on features. Same core and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
         primaryButton={{
           text: "View Documentation",
           href: "/docs/installation",

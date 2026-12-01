@@ -113,7 +113,7 @@ export default function SimpleTableVsNgxDatatablePage() {
       ]}
       bundleSizeNote={
         <>
-          Bundle: 84.6 kB gzipped for @simple-table/angular vs. ~120 kB minified for @swimlane/ngx-datatable plus an Angular CDK Scrolling dependency.
+          Bundle: in our Angular CLI test build, @swimlane/ngx-datatable is the smaller of the two (about 43 kB vs about 103 kB of JS, gzipped). Simple Table adds grouping with aggregations, pinning, and inline editing for that extra size.
         </>
       }
       installCommand="npm install @simple-table/angular"

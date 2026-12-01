@@ -1,6 +1,6 @@
 import HomeContent from "@/components/pages/HomeContent";
 import { SEO_STRINGS } from "@/constants/strings/seo";
-import { SIMPLE_TABLE_INFO, AG_GRID_TOTAL_SIZE } from "@/constants/packageInfo";
+import { SIMPLE_TABLE_INFO, AG_GRID_COMMUNITY_INFO } from "@/constants/packageInfo";
 import { FRAMEWORK_REQUIREMENTS } from "@/constants/strings/technical";
 import { Metadata } from "next";
 
@@ -37,7 +37,7 @@ const faqSchema = {
       name: "What is Simple Table?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: `Simple Table is a lightweight data grid (${SIMPLE_TABLE_INFO.bundleSizeMinGzip}). Free and MIT licensed, with optional paid support from the people who build it. Works with React, Angular, Vue, Svelte, Solid, and vanilla JS.`,
+        text: `Simple Table is a data grid. Free and MIT licensed, with optional paid support from the people who build it. Works with React, Angular, Vue, Svelte, Solid, and vanilla JS.`,
       },
     },
     {
@@ -45,7 +45,7 @@ const faqSchema = {
       name: "How does Simple Table compare to AG Grid?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: `Simple Table is a free alternative to AG Grid that's much lighter (${SIMPLE_TABLE_INFO.bundleSizeMinGzip} vs ${AG_GRID_TOTAL_SIZE}). While AG Grid has more enterprise features, Simple Table provides all the essential functionality most developers need for data grids, including cell editing, column management, sorting, filtering, and theming, without the licensing costs.`,
+        text: `Simple Table is a free alternative to AG Grid that adds about half as much JavaScript as AG Grid Community in our React test build (${SIMPLE_TABLE_INFO.bundleSizeMinGzip} vs ${AG_GRID_COMMUNITY_INFO.bundleSizeMinGzip} gzipped). While AG Grid has more enterprise features, Simple Table provides all the essential functionality most developers need for data grids, including cell editing, column management, sorting, filtering, and theming, without the licensing costs.`,
       },
     },
     {
@@ -132,7 +132,7 @@ const softwareSchema = {
       url: "https://www.simple-table.com/pricing",
     },
   ],
-  description: `Simple Table is a lightweight JavaScript data grid with first-class npm packages: @simple-table/react, @simple-table/vue, @simple-table/angular, @simple-table/svelte, @simple-table/solid, and simple-table-core for vanilla JavaScript or TypeScript. Only ${SIMPLE_TABLE_INFO.bundleSizeMinGzip} in size, production-ready with 30+ features including cell editing, column management, sorting, filtering, and full TypeScript support.`,
+  description: `Simple Table is a lightweight JavaScript data grid with first-class npm packages: @simple-table/react, @simple-table/vue, @simple-table/angular, @simple-table/svelte, @simple-table/solid, and simple-table-core for vanilla JavaScript or TypeScript. Production-ready with 30+ features including cell editing, column management, sorting, filtering, and full TypeScript support.`,
   url: "https://www.simple-table.com",
   downloadUrl: "https://www.npmjs.com/package/@simple-table/react",
   softwareVersion: SIMPLE_TABLE_INFO.version,

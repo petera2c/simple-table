@@ -30,7 +30,6 @@ import {
   TANSTACK_TABLE_INFO,
   TABULATOR_INFO,
   AG_GRID_COMMUNITY_INFO,
-  TABULATOR_TOTAL_SIZE,
 } from "@/constants/packageInfo";
 
 export const metadata: Metadata = {
@@ -125,7 +124,7 @@ export default function TabulatorAlternativesReactPage() {
                       <li>• Tabulator is vanilla JS, not built for React</li>
                       <li>• Requires imperative API calls instead of declarative props</li>
                       <li>• Limited TypeScript support</li>
-                      <li>• Larger bundle size ({TABULATOR_TOTAL_SIZE} min+gzip)</li>
+                      <li>• React wrapper (react-tabulator) is a thin layer over an imperative core</li>
                       <li>• React-first alternatives offer better DX and performance</li>
                     </ul>
                   </div>
@@ -260,7 +259,7 @@ export default function TabulatorAlternativesReactPage() {
                 </div>
 
                 <p className="text-gray-700 dark:text-gray-300 mb-4">
-                  A lightweight ({SIMPLE_TABLE_INFO.bundleSizeMinGzip}), batteries-included React
+                  A batteries-included React
                   data grid built from the ground up for React. Offers the best balance of features,
                   performance, and developer experience.
                 </p>
@@ -275,7 +274,7 @@ export default function TabulatorAlternativesReactPage() {
                       <li>✓ Built specifically for React (not vanilla JS wrapper)</li>
                       <li>✓ Declarative props API (not imperative)</li>
                       <li>✓ Excellent TypeScript support</li>
-                      <li>✓ Smaller bundle ({SIMPLE_TABLE_INFO.bundleSizeMinGzip})</li>
+                      <li>✓ Virtualization, pinning and grouping built in</li>
                       <li>✓ Better React integration</li>
                       <li>✓ All features included free</li>
                       <li>✓ Modern, clean UI out of box</li>
@@ -718,7 +717,8 @@ table.setData(newData);`}
                       className="text-green-500 mt-1 shrink-0"
                     />
                     <span>
-                      <strong>Smaller bundle size:</strong> Reduce your app's footprint by 50KB+
+                      <strong>React state, not imperative calls:</strong> Data and columns are plain
+                      props
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
@@ -806,7 +806,7 @@ table.setData(newData);`}
                     </li>
                     <li className="flex items-center gap-2">
                       <FontAwesomeIcon icon={faCheckCircle} className="text-green-500" />
-                      <span>Smaller bundle size</span>
+                      <span>Free and MIT-licensed</span>
                     </li>
                   </ul>
                   <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
@@ -839,7 +839,7 @@ table.setData(newData);`}
       {/* Call to Action */}
       <CallToActionCard
         title="Ready to switch from Tabulator? Try Simple Table."
-        description="Get all of Tabulator's features in a package built specifically for React. Declarative props, excellent TypeScript support, and a smaller bundle size. Built for modern React apps in 2026."
+        description="Get all of Tabulator's features in a package built specifically for React. Declarative props and excellent TypeScript support. Built for modern React apps in 2026."
         primaryButton={{
           text: "Get Started Free",
           href: "/docs/installation",

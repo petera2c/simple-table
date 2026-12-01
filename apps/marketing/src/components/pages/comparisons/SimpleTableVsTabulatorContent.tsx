@@ -26,7 +26,7 @@ const SimpleVsTabulator = () => {
         Simple Table
       </Text>{" "}
       offers first-class adapters—including for React—on top of a shared core, so you are not
-      limited to a single framework. At{" "}
+      limited to a single framework. Simple Table adds{" "}
       <Link
         className="text-[length:inherit]"
         href={SIMPLE_TABLE_INFO.bundlePhobiaUrl}
@@ -34,7 +34,7 @@ const SimpleVsTabulator = () => {
       >
         {SIMPLE_TABLE_INFO.bundleSizeMinGzip}
       </Link>{" "}
-      compared to Tabulator's{" "}
+      of JavaScript in a React app, compared with Tabulator's{" "}
       <Link className="text-[length:inherit]" href={TABULATOR_INFO.bundlePhobiaUrl} target="_blank">
         {TABULATOR_INFO.bundleSizeMinGzip}
       </Link>{" "}
@@ -46,8 +46,8 @@ const SimpleVsTabulator = () => {
       >
         {REACT_TABULATOR_INFO.bundleSizeMinGzip}
       </Link>{" "}
-      for the React wrapper (totaling {TABULATOR_TOTAL_SIZE}, minified + gzipped), Simple Table
-      provides a smaller footprint with idiomatic adapters for {SIMPLE_TABLE_FRAMEWORKS_SHORT}. This
+      for the React wrapper (about {TABULATOR_TOTAL_SIZE} in total, gzipped, in our React test build). Tabulator
+      is lighter; Simple Table trades those bytes for idiomatic adapters for {SIMPLE_TABLE_FRAMEWORKS_SHORT}. This
       comparison weighs Tabulator's mature, framework-agnostic feature set against Simple Table's
       multi-stack integration and TypeScript-first design.
     </>
@@ -66,7 +66,7 @@ const SimpleVsTabulator = () => {
           href={SIMPLE_TABLE_INFO.bundlePhobiaUrl}
           target="_blank"
         >
-          {SIMPLE_TABLE_INFO.bundleSizeMinGzip} minified + gzipped
+          {SIMPLE_TABLE_INFO.bundleSizeMinGzip} gzipped in our React test build
         </Link>
         , it provides a declarative API in each supported stack without Tabulator-style wrapper glue.
         It's ideal when you want one grid product across teams that use different frameworks.
@@ -92,7 +92,7 @@ const SimpleVsTabulator = () => {
         >
           {REACT_TABULATOR_INFO.bundleSizeMinGzip}
         </Link>{" "}
-        for the React wrapper (totaling {TABULATOR_TOTAL_SIZE}, minified + gzipped). While
+        for the React wrapper (totaling {TABULATOR_TOTAL_SIZE}, gzipped, in our React test build). While
         completely free and feature-complete, its imperative API and manual DOM manipulation can
         feel less natural in React applications, requiring more integration work to follow React
         patterns.
@@ -136,7 +136,7 @@ const SimpleVsTabulator = () => {
               {REACT_TABULATOR_INFO.bundleSizeMinGzip} React wrapper
             </Link>
             {" = "}
-            {TABULATOR_TOTAL_SIZE} total (minified + gzipped)
+            {TABULATOR_TOTAL_SIZE} total (gzipped, in our React test build)
           </>
         ),
       }}

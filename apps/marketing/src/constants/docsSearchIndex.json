@@ -816,7 +816,7 @@
     "id": "installation",
     "path": "/docs/installation",
     "title": "Install Simple Table: Data Grid Setup Guide",
-    "description": "Install Simple Table in your project in minutes. A 84.6 kB JavaScript data grid with npm packages for React (@simple-table/react), Vue (@simple-table/vue), Angular (@simple-table/angular), Svelte (@simple-table/svelte), Solid (@simple-table/solid), and vanilla JS or TypeScript (simple-table-core).",
+    "description": "Install Simple Table in your project in minutes. A JavaScript data grid with npm packages for React (@simple-table/react), Vue (@simple-table/vue), Angular (@simple-table/angular), Svelte (@simple-table/svelte), Solid (@simple-table/solid), and vanilla JS or TypeScript (simple-table-core).",
     "keywords": [
       "Installation"
     ],
@@ -1140,7 +1140,7 @@
     "id": "quick-start",
     "path": "/docs/quick-start",
     "title": "Data Grid Quick Start: Build Your First Table in 5 Minutes",
-    "description": "Get started with Simple Table in 5 minutes. A 84.6 kB JavaScript data grid for React, Vue, Angular, Svelte, Solid, and vanilla JavaScript or TypeScript using @simple-table/* packages or simple-table-core.",
+    "description": "Get started with Simple Table in 5 minutes. A JavaScript data grid for React, Vue, Angular, Svelte, Solid, and vanilla JavaScript or TypeScript using @simple-table/* packages or simple-table-core.",
     "keywords": [
       "columns",
       "rows",

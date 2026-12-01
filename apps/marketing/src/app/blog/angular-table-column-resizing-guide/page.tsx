@@ -75,7 +75,7 @@ export default function Page() {
         { title: "Resize handle too narrow", problem: "Users can't grab the 1–2px border.", solution: "Make the interactive hit area 6–10px even if the visual is thinner." },
       ]}
       faqs={[
-        { question: "Does Simple Table for Angular support signals?", answer: "Yes—headers and rows accept signals or static values. Resize updates flow through Angular's change detection automatically." },
+        { question: "Does Simple Table for Angular support signals?", answer: "You can keep columns and rows in signals and pass their values in the template, for example [rows]=\"rows()\". The component itself uses classic @Input()s, not signal inputs. Resize updates flow through Angular change detection automatically." },
         { question: "Can I disable resize per column?", answer: "Yes. Set isResizable: false on individual ColumnDef entries to keep specific columns fixed." },
         { question: "What about responsive / mobile?", answer: "Disable autoExpandColumns at small viewports and let the grid scroll horizontally. Resize handles still work on touch." },
         { question: "How does this integrate with sorting and filtering?", answer: "Resizing is independent of sort/filter state. Users can resize while sorted/filtered without losing their position." },
@@ -90,7 +90,7 @@ export default function Page() {
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}
       ctaTitle="Add column resizing to your Angular grid"
-      ctaDescription="Simple Table for Angular ships resize, pinning, grouping, and editing in one MIT-licensed package—free for everyone, 84.6 kB gzipped, signals-native, standalone-component-friendly."
+      ctaDescription="Simple Table for Angular ships resize, pinning, grouping, and editing in one MIT-licensed package, free for everyone, standalone-component-friendly."
       docsHref="/docs/column-resizing"
     />
   );

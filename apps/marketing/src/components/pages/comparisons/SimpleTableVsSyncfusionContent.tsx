@@ -47,7 +47,7 @@ const SimpleVsSyncfusion = () => {
       >
         {SYNCFUSION_GRID_INFO.bundleSizeMinGzip}
       </Link>{" "}
-      (minified + gzipped), Simple Table delivers core data grid features under the MIT license
+      (gzipped, in our React test build), Simple Table delivers core data grid features under the MIT license
       for any team (optional Pro support if you want it). This comparison examines whether you can
       achieve your data grid goals without Syncfusion suite lock-in, custom-quote licensing, and
       DataGrid bundle overhead.
@@ -68,7 +68,7 @@ const SimpleVsSyncfusion = () => {
           href={SIMPLE_TABLE_INFO.bundlePhobiaUrl}
           target="_blank"
         >
-          {SIMPLE_TABLE_INFO.bundleSizeMinGzip} minified + gzipped
+          {SIMPLE_TABLE_INFO.bundleSizeMinGzip} gzipped in our React test build
         </Link>
         ). It's ideal for projects needing a powerful data grid without an entire component suite.
       </Text>
@@ -83,7 +83,7 @@ const SimpleVsSyncfusion = () => {
           href={SYNCFUSION_GRID_INFO.bundlePhobiaUrl}
           target="_blank"
         >
-          {SYNCFUSION_GRID_INFO.bundleSizeMinGzip} (minified + gzipped)
+          {SYNCFUSION_GRID_INFO.bundleSizeMinGzip} (gzipped, in our React test build)
         </Link>
         . Paid plans are {getPricingString(SYNCFUSION_GRID_INFO)}; a Community License is available
         for qualifying companies under $1M revenue (≤5 developers, ≤10 employees). Bundle size,
@@ -119,7 +119,7 @@ const SimpleVsSyncfusion = () => {
             >
               {SYNCFUSION_GRID_INFO.bundleSizeMinGzip}
             </Link>
-            {" (minified + gzipped), requires "}
+            {" (gzipped, in our React test build), requires "}
             {getPricingString(SYNCFUSION_GRID_INFO)}
           </>
         ),

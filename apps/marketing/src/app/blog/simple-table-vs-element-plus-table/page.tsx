@@ -30,7 +30,7 @@ export default function Page() {
     <CompetitorBlogLayout
       slug={simpleTableVsElementPlusTablePost.slug}
       title={simpleTableVsElementPlusTablePost.title}
-      subtitle="Element Plus's el-table is a fine grid if Element Plus is your design system. If you're pulling Element Plus in just for el-table, Simple Table for Vue is a smaller, focused MIT-licensed alternative for Vue 3 / Nuxt."
+      subtitle="Element Plus's el-table is a fine grid if Element Plus is your design system. If you're pulling Element Plus in just for el-table, Simple Table for Vue is a focused MIT-licensed alternative for Vue 3 / Nuxt."
       competitorName="Element Plus el-table"
       framework="vue"
       heroBadges={["Comparison", "Bundle size", "Decision Guide"]}
@@ -43,7 +43,7 @@ export default function Page() {
       ]}
       comparisonRows={[
         { feature: "License", competitor: { value: "MIT", tone: "good" }, simpleTable: { value: "MIT", tone: "good" } },
-        { feature: "Bundle size (gzipped)", competitor: { value: "200–400+ kB (suite + theme + icons)", tone: "bad" }, simpleTable: { value: "84.6 kB", tone: "good" } },
+        { feature: "Bundle size (gzipped)", competitor: { value: "~80 kB JS for el-table imported on its own (our test build)", tone: "good" }, simpleTable: { value: "~116 kB JS (our test build), plus ~9 kB CSS", tone: "neutral" } },
         { feature: "Vue 3 + Composition API", competitor: { value: "Yes", tone: "good" }, simpleTable: { value: "Yes (idiomatic)", tone: "good" } },
         { feature: "Nuxt 3 / Nuxt 4 SSR", competitor: { value: "Yes", tone: "good" }, simpleTable: { value: "Yes", tone: "good" } },
         { feature: "Row virtualization", competitor: { value: "el-table-v2 (separate component)", tone: "neutral" }, simpleTable: { value: "Built-in", tone: "good" } },
@@ -68,7 +68,7 @@ export default function Page() {
             "Element Plus el-table is the only Element Plus piece you actually use heavily.",
             "You want true row + column virtualization in the same component as the rest of your features.",
             "You want grouping with aggregations and inline editing as built-in primitives.",
-            "Bundle size matters—target 84.6 kB instead of 200–400+ kB.",
+            "You need virtualization, pinning, and grouping with aggregations built in rather than added on.",
             "You also build React / Angular / Svelte / Solid surfaces and want a shared engine.",
           ],
         },
@@ -86,7 +86,7 @@ export default function Page() {
           title: "Element Plus pulled in just for el-table",
           body: "Other components are plain Vue + Tailwind; you added Element Plus for the table only.",
           recommendation: "simpleTable",
-          recommendationLabel: "Switch to Simple Table—simplify the build and cut 200–400 kB.",
+          recommendationLabel: "Switch to Simple Table if you can drop the rest of Element Plus; el-table on its own is smaller than Simple Table.",
         },
         {
           emoji: "📈",
@@ -111,7 +111,7 @@ export default function Page() {
         { href: "/frameworks/vue", label: "Vue integration hub" },
       ]}
       ctaTitle="Outgrowing el-table?"
-      ctaDescription="Simple Table for Vue ships virtualization, pinning, grouping, and editing in one MIT-licensed package—84.6 kB gzipped, idiomatic Vue 3."
+      ctaDescription="Simple Table for Vue ships virtualization, pinning, grouping, and editing in one MIT-licensed package, idiomatic Vue 3."
     />
   );
 }

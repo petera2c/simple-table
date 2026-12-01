@@ -30,7 +30,7 @@ export default function Page() {
     <CompetitorBlogLayout
       slug={simpleTableVsVuetifyDataTablePost.slug}
       title={simpleTableVsVuetifyDataTablePost.title}
-      subtitle="Vuetify v-data-table is fine if you live in Vuetify. Pulling in the entire Vuetify runtime, theme, and Sass for one data grid is a lot. Simple Table for Vue is a focused, MIT-licensed Vue 3 data grid that ships virtualization, pinning, grouping, and editing in 84.6 kB."
+      subtitle="Vuetify v-data-table is fine if you live in Vuetify. Pulling in the entire Vuetify runtime, theme, and Sass for one data grid is a lot. Simple Table for Vue is a focused, MIT-licensed Vue 3 data grid that ships virtualization, pinning, grouping, and editing in one component."
       competitorName="Vuetify v-data-table"
       framework="vue"
       heroBadges={["Comparison", "Bundle size", "Decision Guide"]}
@@ -43,7 +43,7 @@ export default function Page() {
       ]}
       comparisonRows={[
         { feature: "License", competitor: { value: "MIT", tone: "good" }, simpleTable: { value: "MIT", tone: "good" } },
-        { feature: "Bundle size (gzipped)", competitor: { value: "200–400+ kB (suite + theme + icons)", tone: "bad" }, simpleTable: { value: "84.6 kB", tone: "good" } },
+        { feature: "Bundle size (gzipped)", competitor: { value: "~109 kB JS for VDataTable (our test build), plus Vuetify CSS", tone: "neutral" }, simpleTable: { value: "~116 kB JS (our test build), plus ~9 kB CSS", tone: "neutral" } },
         { feature: "Vue 3 + Composition API + <script setup>", competitor: { value: "Yes", tone: "good" }, simpleTable: { value: "Yes (idiomatic)", tone: "good" } },
         { feature: "Nuxt 3 / Nuxt 4 SSR", competitor: { value: "Yes", tone: "good" }, simpleTable: { value: "Yes", tone: "good" } },
         { feature: "Row + column virtualization", competitor: { value: "Partial (virtual mode)", tone: "neutral" }, simpleTable: { value: "Yes (built-in)", tone: "good" } },
@@ -68,7 +68,7 @@ export default function Page() {
             "You pulled in Vuetify mainly for v-data-table—you can drop the rest.",
             "You want true row + column virtualization for 100k+ rows.",
             "You want column pinning, grouping with aggregations, and inline editing as built-in primitives.",
-            "Bundle size matters—target 84.6 kB instead of 200–400+ kB.",
+            "You want grouping with aggregations, pinning, and inline editing without building them on top of v-data-table.",
             "You also build React / Angular / Svelte / Solid surfaces and want a shared engine.",
           ],
         },
@@ -86,14 +86,14 @@ export default function Page() {
           title: "Vuetify pulled in mainly for the table",
           body: "You added Vuetify specifically for v-data-table; the rest of the app is plain Vue + Tailwind.",
           recommendation: "simpleTable",
-          recommendationLabel: "Switch to Simple Table—you'll save 200–400 kB and simplify your build.",
+          recommendationLabel: "Switch to Simple Table if you can drop the rest of Vuetify; that is where the bundle savings come from.",
         },
         {
           emoji: "🚀",
           title: "Greenfield Nuxt 3 / Nuxt 4 SaaS",
           body: "New Nuxt project, lean bundle is non-negotiable.",
           recommendation: "simpleTable",
-          recommendationLabel: "Pick Simple Table for Vue—idiomatic Composition API, 84.6 kB gzipped.",
+          recommendationLabel: "Pick Simple Table for Vue: idiomatic Composition API, with grouping and editing built in.",
         },
         {
           emoji: "📈",
@@ -110,8 +110,8 @@ export default function Page() {
         { question: "Will I lose Material Design styling?", answer: "Not entirely. Theme Simple Table via CSS variables to match Material density and tokens. The visual outcome can be very close." },
       ]}
       conclusionParagraphs={[
-        "Vuetify v-data-table is the right call when Vuetify is your design system. If v-data-table is the only Vuetify component you actually use, Simple Table for Vue gives you a focused, smaller, idiomatic Vue 3 data grid that's free for everyone (MIT).",
-        "Migrate one screen at a time, keep Vuetify for the rest of the app, and watch your bundle drop by 200–400 kB.",
+        "Vuetify v-data-table is the right call when Vuetify is your design system. If v-data-table is the only Vuetify component you actually use, Simple Table for Vue gives you a focused, idiomatic Vue 3 data grid that's free for everyone (MIT).",
+        "Migrate one screen at a time and keep Vuetify for the rest of the app. The table alone is a similar size in both (about 109 kB vs 116 kB of JS in our test build), so the bundle only shrinks if you remove Vuetify entirely.",
       ]}
       relatedLinks={[
         { href: "/comparisons/simple-table-vs-vuetify", label: "Detailed comparison: Simple Table vs Vuetify v-data-table" },
@@ -120,7 +120,7 @@ export default function Page() {
         { href: "/frameworks/vue", label: "Vue integration hub" },
       ]}
       ctaTitle="Drop the Vuetify runtime, keep the data grid"
-      ctaDescription="Simple Table for Vue ships virtualization, pinning, grouping, and editing in one MIT-licensed package—84.6 kB gzipped, idiomatic for Vue 3, Nuxt 3, and Nuxt 4."
+      ctaDescription="Simple Table for Vue ships virtualization, pinning, grouping, and editing in one MIT-licensed package, idiomatic for Vue 3, Nuxt 3, and Nuxt 4."
     />
   );
 }

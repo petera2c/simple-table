@@ -30,7 +30,7 @@ export default function Page() {
     <CompetitorBlogLayout
       slug={simpleTableVsNgxDatatablePost.slug}
       title={simpleTableVsNgxDatatablePost.title}
-      subtitle="ngx-datatable was the de facto Angular grid for years, but its release cadence has slowed and its NgModule-era API feels dated next to standalone components and signals. Simple Table for Angular is a modern, signals-friendly MIT-licensed alternative."
+      subtitle="ngx-datatable was the de facto Angular grid for years, but its release cadence has slowed and its NgModule-era API feels dated next to standalone components and signals. Simple Table for Angular is a modern, standalone, MIT-licensed alternative with more features built in."
       competitorName="ngx-datatable"
       framework="angular"
       heroBadges={["Comparison", "Migration", "Decision Guide"]}
@@ -38,20 +38,20 @@ export default function Page() {
       dateModified={simpleTableVsNgxDatatablePost.updatedAt}
       introParagraphs={[
         "@swimlane/ngx-datatable was a first choice for Angular data grids for nearly a decade. It works, it's familiar, and it's installed in thousands of production Angular apps. But two things have changed: Angular's standalone components and signals have shifted what 'idiomatic' means, and ngx-datatable's release cadence has slowed enough that teams are routinely waiting on Angular-version compatibility patches.",
-        "Simple Table for Angular is the MIT-licensed alternative built specifically for modern Angular. @simple-table/angular is a standalone component that supports Angular 17, 18, and 19, plays well with signals, and ships virtualization, pinning, grouping with aggregations, and inline editing in one 84.6 kB gzipped package.",
+        "Simple Table for Angular is the MIT-licensed alternative built specifically for modern Angular. @simple-table/angular is a standalone component that supports Angular 17, 18, and 19, works with signal values in templates, and ships virtualization, pinning, grouping with aggregations, and inline editing in one package.",
         "This article walks through the real differences between ngx-datatable and Simple Table for Angular—API ergonomics, feature parity, performance, and migration cost—so you can decide whether your existing ngx-datatable app should keep upgrading or jump.",
       ]}
       comparisonRows={[
         { feature: "License", competitor: { value: "MIT", tone: "good" }, simpleTable: { value: "MIT", tone: "good" } },
         { feature: "Active maintenance cadence", competitor: { value: "Slower", tone: "bad" }, simpleTable: { value: "Active", tone: "good" } },
         { feature: "Standalone components", competitor: { value: "Workable, NgModule legacy", tone: "neutral" }, simpleTable: { value: "First-class", tone: "good" } },
-        { feature: "Signals-native API", competitor: { value: "No", tone: "bad" }, simpleTable: { value: "Yes", tone: "good" } },
+        { feature: "Signals-native API", competitor: { value: "No", tone: "bad" }, simpleTable: { value: "No: classic @Input()s (pass signal values in the template)", tone: "neutral" } },
         { feature: "Row virtualization", competitor: { value: "Yes (scrollbarV)", tone: "good" }, simpleTable: { value: "Yes (built-in)", tone: "good" } },
         { feature: "Column virtualization", competitor: { value: "No", tone: "bad" }, simpleTable: { value: "Yes", tone: "good" } },
         { feature: "Column pinning (left / right)", competitor: { value: "No", tone: "bad" }, simpleTable: { value: "Built-in", tone: "good" } },
         { feature: "Row grouping with aggregations", competitor: { value: "Manual / DIY", tone: "bad" }, simpleTable: { value: "Built-in", tone: "good" } },
         { feature: "Inline cell editing", competitor: { value: "Template-based", tone: "neutral" }, simpleTable: { value: "Built-in", tone: "good" } },
-        { feature: "Bundle size (gzipped)", competitor: { value: "~140 kB", tone: "neutral" }, simpleTable: { value: "84.6 kB", tone: "good" } },
+        { feature: "Bundle size (gzipped)", competitor: { value: "~43 kB JS (Angular CLI test build)", tone: "good" }, simpleTable: { value: "~103 kB JS (Angular CLI test build), plus ~9 kB CSS", tone: "neutral" } },
       ]}
       whyChoose={{
         competitor: {
@@ -68,7 +68,7 @@ export default function Page() {
             "You're migrating to Angular 17/18/19 standalone components and signals.",
             "You need column pinning, row grouping with aggregations, or inline editing without writing a renderer pipeline.",
             "You're tired of waiting for the next ngx-datatable Angular-version compatibility release.",
-            "You want a smaller bundle (84.6 kB vs ~140 kB).",
+            "You want grouping with aggregations, pinning, and inline editing built in (ngx-datatable is smaller, about 43 kB vs 103 kB in our test build, but has fewer features).",
             "You also build React / Vue / Svelte / Solid surfaces and want one shared engine.",
           ],
         },
@@ -111,7 +111,7 @@ export default function Page() {
       ]}
       conclusionParagraphs={[
         "ngx-datatable is fine if you're happy where you are and your needs are basic. If your Angular app is migrating to standalone components and signals—or you've outgrown ngx-datatable's basic feature set—Simple Table for Angular is the natural upgrade path.",
-        "It's a half-day to a week of migration work depending on how many tables you have, and the result is a smaller, more idiomatic Angular grid that ships pinning, grouping with aggregations, and inline editing free for everyone (MIT).",
+        "It's a half-day to a week of migration work depending on how many tables you have, and the result is a more modern Angular grid that ships pinning, grouping with aggregations, and inline editing free for everyone (MIT).",
       ]}
       relatedLinks={[
         { href: "/comparisons/simple-table-vs-ngx-datatable", label: "Detailed comparison: Simple Table vs ngx-datatable" },
@@ -120,7 +120,7 @@ export default function Page() {
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}
       ctaTitle="Move from ngx-datatable to a modern Angular grid"
-      ctaDescription="Simple Table for Angular is signals-friendly, MIT-licensed (free for everyone), 84.6 kB gzipped, and ships pinning, grouping, and inline editing. Try it in StackBlitz or follow the migration guide."
+      ctaDescription="Simple Table for Angular is MIT-licensed (free for everyone) and ships pinning, grouping, and inline editing. Try it in StackBlitz or follow the migration guide."
     />
   );
 }

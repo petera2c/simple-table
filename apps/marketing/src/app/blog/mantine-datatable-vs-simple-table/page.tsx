@@ -164,13 +164,13 @@ export default function MantineDatatableVsSimpleTablePage() {
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
                     <td className="p-3 font-medium text-gray-900 dark:text-gray-100">
-                      Bundle Size (min+gzip)
-                    </td>
-                    <td className="p-3 text-amber-600 dark:text-amber-400">
-                      {MANTINE_DATATABLE_INFO.bundleSizeMinGzip}*
+                      Bundle Size (gzipped JS)
                     </td>
                     <td className="p-3 text-green-600 dark:text-green-400 font-bold">
-                      {SIMPLE_TABLE_INFO.bundleSizeMinGzip}
+                      {MANTINE_DATATABLE_INFO.bundleSizeMinGzip}*
+                    </td>
+                    <td className="p-3 text-amber-600 dark:text-amber-400">
+                      {SIMPLE_TABLE_INFO.bundleSizeMinGzip}*
                     </td>
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
@@ -213,8 +213,9 @@ export default function MantineDatatableVsSimpleTablePage() {
             </div>
 
             <div className="mt-4 text-xs text-gray-600 dark:text-gray-400">
-              *Mantine DataTable bundle size excludes Mantine UI core dependencies (add ~100KB+ if
-              not already using Mantine)
+              *Gzipped JS added to a React app in our December 2026 test build (React itself not
+              counted, CSS files not counted). The Mantine figure includes the @mantine/core and
+              hooks code it pulls in. Method on our benchmarks page.
             </div>
           </div>
         </section>
@@ -237,43 +238,20 @@ export default function MantineDatatableVsSimpleTablePage() {
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
                   Mantine DataTable: The Mantine UI Stack
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                  <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-blue-200 dark:border-blue-700">
-                    <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">
-                      Mantine DataTable
-                    </div>
-                    <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                      {MANTINE_DATATABLE_INFO.bundleSizeMinGzip}
-                    </div>
-                  </div>
-                  <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-blue-200 dark:border-blue-700">
-                    <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">
-                      @mantine/core (peer)
-                    </div>
-                    <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">~80KB</div>
-                  </div>
-                  <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-blue-200 dark:border-blue-700">
-                    <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">
-                      @mantine/hooks (peer)
-                    </div>
-                    <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">~20KB</div>
-                  </div>
-                </div>
                 <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border-2 border-blue-300 dark:border-blue-700">
                   <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">
-                    Total (if not using Mantine)
+                    mantine-datatable + @mantine/core + @mantine/hooks (new app)
                   </div>
                   <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">
-                    ~195KB min+gzip
+                    {MANTINE_DATATABLE_INFO.bundleSizeMinGzip} gzipped JS
                   </div>
                   <div className="text-xs text-gray-600 dark:text-gray-400 mt-2">
-                    If already using Mantine UI: ~{MANTINE_DATATABLE_INFO.bundleSizeMinGzip} only
+                    Mantine&apos;s stylesheet is extra and was not measured.
                   </div>
                 </div>
                 <p className="text-sm text-gray-700 dark:text-gray-300 mt-4">
-                  <strong>Key point:</strong> If you're already using Mantine UI for buttons, forms,
-                  modals, etc., Mantine DataTable's cost is amortized. But if you're only adding
-                  Mantine UI for tables, you're paying a steep price.
+                  <strong>Key point:</strong> Mantine tree-shakes well. Even in a new app, Mantine
+                  DataTable added less JavaScript than Simple Table in our test build.
                 </p>
               </div>
 
@@ -293,8 +271,9 @@ export default function MantineDatatableVsSimpleTablePage() {
                   </div>
                 </div>
                 <p className="text-sm text-gray-700 dark:text-gray-300 mt-4">
-                  <strong>No hidden costs:</strong> What you see is what you get. No peer
-                  dependencies, no UI framework requirements.
+                  <strong>No UI framework required:</strong> no third-party peer dependencies. The
+                  stylesheet adds about 9 kB, and about 62 kB of the JS figure is react-dom/server,
+                  which @simple-table/react 4.3.4 still imports.
                 </p>
               </div>
 
@@ -303,10 +282,9 @@ export default function MantineDatatableVsSimpleTablePage() {
                   Real-World Impact
                 </h4>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
-                  On a slow 3G connection: Mantine DataTable stack (~195KB for new Mantine apps)
-                  takes ~5-6 seconds to download. Simple Table (
-                  {SIMPLE_TABLE_INFO.bundleSizeMinGzip}) takes ~2.4 seconds. For mobile-first apps
-                  or emerging markets, this is critical.
+                  Mantine DataTable is the smaller download. Simple Table&apos;s case is built-in
+                  virtualization, grouping with aggregations, and pinning, which matter more than a
+                  few dozen kilobytes once tables get large.
                 </p>
               </div>
             </div>
@@ -614,8 +592,8 @@ export default function MantineDatatableVsSimpleTablePage() {
                 </h4>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
                   <strong>Are you already using Mantine UI?</strong> If yes, Mantine DataTable is a
-                  natural fit. If no, ask yourself: "Am I willing to add 100KB+ of Mantine UI just
-                  for tables?" For most projects, the answer is no.
+                  natural fit. If no, ask yourself whether you want to adopt Mantine UI just for
+                  tables.
                 </p>
               </div>
             </div>
@@ -807,12 +785,12 @@ export default function MantineDatatableVsSimpleTablePage() {
                     📱 Mobile-First Data App
                   </h4>
                   <p className="text-gray-700 dark:text-gray-300 text-sm mb-2">
-                    Building a mobile-optimized analytics app. Every KB counts for 3G users in
-                    emerging markets. Need virtualization for large datasets.
+                    Building a mobile-optimized analytics app with large datasets on low-end
+                    phones. Need virtualization.
                   </p>
                   <p className="text-sm font-semibold text-green-600 dark:text-green-400">
-                    ✅ Recommendation: <strong>Simple Table</strong> — ~2.3× smaller than the full
-                    Mantine stack, built-in virtualization
+                    ✅ Recommendation: <strong>Simple Table</strong> for built-in virtualization
+                    with large datasets (Mantine DataTable is the smaller download)
                   </p>
                 </div>
 
@@ -873,16 +851,15 @@ export default function MantineDatatableVsSimpleTablePage() {
                   <li className="flex items-start gap-2">
                     <span className="font-semibold">YES, using Mantine everywhere:</span>
                     <span>
-                      Mantine DataTable is a natural fit. The ~95KB cost is amortized across your
-                      existing Mantine investment.
+                      Mantine DataTable is a natural fit, and much of its code is shared with your
+                      existing Mantine components.
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="font-semibold">NO, not using Mantine:</span>
                     <span>
-                      Simple Table gives you all features without 100KB+ of Mantine UI overhead.
-                      It's ~2.3× smaller than the full Mantine stack and works with any CSS
-                      framework.
+                      Simple Table gives you all features without adopting Mantine UI, and works
+                      with any CSS framework. It is the larger download.
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
@@ -900,9 +877,9 @@ export default function MantineDatatableVsSimpleTablePage() {
                   Bundle Size Reality Check
                 </h3>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
-                  For apps not using Mantine UI: Mantine DataTable stack = ~195KB. Simple Table ={" "}
-                  {SIMPLE_TABLE_INFO.bundleSizeMinGzip}. That's about a{" "}
-                  <strong>2.3× difference</strong> that impacts load time, especially on mobile.
+                  In our test build, the Mantine DataTable stack added{" "}
+                  {MANTINE_DATATABLE_INFO.bundleSizeMinGzip} of gzipped JS and Simple Table{" "}
+                  {SIMPLE_TABLE_INFO.bundleSizeMinGzip}. Choose Simple Table for features, not size.
                 </p>
               </div>
 
@@ -961,7 +938,7 @@ export default function MantineDatatableVsSimpleTablePage() {
       {/* Call to Action */}
       <CallToActionCard
         title="Build React tables without Mantine UI overhead"
-        description={`Simple Table delivers complete data grid functionality in just ${SIMPLE_TABLE_INFO.bundleSizeMinGzip}—about 2.3× smaller than Mantine DataTable with dependencies (~195KB). Get sorting, filtering, pagination, grouping, virtualization, and more without locking into Mantine UI. Same core and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
+        description={`Simple Table delivers complete data grid functionality without a UI framework. Get sorting, filtering, pagination, grouping, virtualization, and more without locking into Mantine UI. Same core and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
         primaryButton={{
           text: "View Documentation",
           href: "/docs/installation",

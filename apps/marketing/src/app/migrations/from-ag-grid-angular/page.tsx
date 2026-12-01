@@ -326,7 +326,7 @@ exportCsv() {
       ]}
       faqs={[
         { question: "Does this work with Angular Material themes?", answer: "Yes. Simple Table doesn't ship its own design system. Theme it with CSS variables or customTheme to match Material, Tailwind, or your own design tokens." },
-        { question: "How big is the bundle compared to AG Grid?", answer: "Simple Table is a fraction of AG Grid's size. See the bundle size comparison for current numbers measured with Bundlephobia." },
+        { question: "How big is the bundle compared to AG Grid?", answer: "In our Angular test build, Simple Table added about 103 kB of gzipped JS vs about 275 kB for AG Grid Community, both measured with the Angular CLI. See the benchmarks page for the method." },
         { question: "Can I migrate incrementally, route by route?", answer: "Yes. The two libraries can coexist. Migrate one feature area at a time and remove the ag-grid packages once the last consumer is gone." },
       ]}
       relatedLinks={[

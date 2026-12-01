@@ -37,7 +37,7 @@ export default function Page() {
       dateModified={angularGridFilteringPost.updatedAt}
       introParagraphs={[
         "Filtering is the bread-and-butter feature users hit before sorting or even rendering all rows. Get the typing wrong (string vs number vs date) and your filter UX feels broken.",
-        "This tutorial walks through column filters, a global quick filter, and custom predicates for the Angular data grid landscape—and shows the Simple Table for Angular setup with signals.",
+        "This tutorial walks through column filters, a global quick filter, and custom predicates for the Angular data grid landscape, and shows the Simple Table for Angular setup.",
         "If you also need pinning, virtualization, and grouping with aggregations alongside filtering, Simple Table for Angular ships them all in one MIT-licensed package.",
       ]}
       whyItMatters={[
@@ -83,7 +83,7 @@ export default function Page() {
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}
       ctaTitle="Add filtering to your Angular grid"
-      ctaDescription="Simple Table for Angular ships column filters, quick filter, and custom predicates in one MIT-licensed package—free for everyone, 84.6 kB gzipped, signals-native."
+      ctaDescription="Simple Table for Angular ships column filters, quick filter, and custom predicates in one MIT-licensed package, free for everyone."
       docsHref="/docs/column-filtering"
     />
   );

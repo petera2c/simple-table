@@ -30,7 +30,7 @@ export default function Page() {
     <CompetitorBlogLayout
       slug={simpleTableVsPrimeVueDatatablePost.slug}
       title={simpleTableVsPrimeVueDatatablePost.title}
-      subtitle="PrimeVue DataTable is a great component for teams already on PrimeVue. If your only PrimeVue usage is the data grid, Simple Table for Vue is a smaller, focused alternative—same virtualization, pinning, grouping, and editing, free for everyone (MIT)."
+      subtitle="PrimeVue DataTable is a great component for teams already on PrimeVue. If your only PrimeVue usage is the data grid, Simple Table for Vue is a smaller, focused alternative (about 116 kB vs 149 kB of JS in our test build) with virtualization, pinning, grouping, and editing, free for everyone (MIT)."
       competitorName="PrimeVue DataTable"
       framework="vue"
       heroBadges={["Comparison", "Bundle size", "Decision Guide"]}
@@ -43,7 +43,7 @@ export default function Page() {
       ]}
       comparisonRows={[
         { feature: "License", competitor: { value: "MIT", tone: "good" }, simpleTable: { value: "MIT", tone: "good" } },
-        { feature: "Bundle size (gzipped)", competitor: { value: "200–400+ kB (suite + theme + icons)", tone: "bad" }, simpleTable: { value: "84.6 kB", tone: "good" } },
+        { feature: "Bundle size (gzipped)", competitor: { value: "~149 kB JS for DataTable + Aura theme (our test build)", tone: "neutral" }, simpleTable: { value: "~116 kB JS (our test build), plus ~9 kB CSS", tone: "good" } },
         { feature: "Vue 3 + Composition API + <script setup>", competitor: { value: "Yes", tone: "good" }, simpleTable: { value: "Yes (idiomatic)", tone: "good" } },
         { feature: "Nuxt 3 / Nuxt 4 SSR", competitor: { value: "Yes", tone: "good" }, simpleTable: { value: "Yes", tone: "good" } },
         { feature: "Row virtualization", competitor: { value: "virtualScrollerOptions (config)", tone: "neutral" }, simpleTable: { value: "Built-in", tone: "good" } },
@@ -69,7 +69,7 @@ export default function Page() {
             "PrimeVue DataTable is your only PrimeVue component—you can drop the rest.",
             "You want true virtualization without virtualScrollerOptions wiring.",
             "You want grouping with aggregations and inline editing as built-in primitives, not slot gymnastics.",
-            "Bundle size matters—target 84.6 kB instead of 200–400+ kB.",
+            "Bundle size matters: about 116 kB instead of about 149 kB of JS in our test build.",
             "You also build React / Angular / Svelte / Solid surfaces and want a shared engine.",
           ],
         },
@@ -87,14 +87,14 @@ export default function Page() {
           title: "PrimeVue used only for the data grid",
           body: "You added PrimeVue specifically for DataTable, kept the rest minimal.",
           recommendation: "simpleTable",
-          recommendationLabel: "Switch to Simple Table—you'll cut 200–400 kB.",
+          recommendationLabel: "Switch to Simple Table, and drop PrimeVue entirely for the biggest savings.",
         },
         {
           emoji: "🚀",
           title: "Greenfield Nuxt 3 / Nuxt 4 app",
           body: "New project, lean bundle, idiomatic Composition API.",
           recommendation: "simpleTable",
-          recommendationLabel: "Pick Simple Table for Vue—84.6 kB gzipped, no design system tax.",
+          recommendationLabel: "Pick Simple Table for Vue: no design system to adopt.",
         },
         {
           emoji: "📈",
@@ -112,7 +112,7 @@ export default function Page() {
       ]}
       conclusionParagraphs={[
         "PrimeVue DataTable is the right call if PrimeVue is your design system. Simple Table for Vue wins when DataTable is the only PrimeVue piece you actually need.",
-        "You keep your other PrimeVue components if you want, you cut the data grid down to 84.6 kB, and you trade slot-template patterns for declarative props with cellRenderers.",
+        "You keep your other PrimeVue components if you want, the grid itself gets smaller (about 116 kB vs 149 kB of JS in our test build), and you trade slot-template patterns for declarative props with cellRenderers.",
       ]}
       relatedLinks={[
         { href: "/comparisons/simple-table-vs-primevue-datatable", label: "Detailed comparison: Simple Table vs PrimeVue DataTable" },
@@ -121,7 +121,7 @@ export default function Page() {
         { href: "/frameworks/vue", label: "Vue integration hub" },
       ]}
       ctaTitle="Drop the PrimeVue runtime, keep the data grid"
-      ctaDescription="Simple Table for Vue ships virtualization, pinning, grouping, and editing in one MIT-licensed package—84.6 kB gzipped, idiomatic for Vue 3, Nuxt 3, and Nuxt 4."
+      ctaDescription="Simple Table for Vue ships virtualization, pinning, grouping, and editing in one MIT-licensed package, idiomatic for Vue 3, Nuxt 3, and Nuxt 4."
     />
   );
 }

@@ -363,8 +363,8 @@ export default function AgGridAlternativesPage() {
                       className="text-green-500 mt-1 shrink-0"
                     />
                     <span>
-                      <strong>Small footprint:</strong> {SIMPLE_TABLE_INFO.bundleSizeMinGzip} —
-                      about 3x smaller than AG Grid Community
+                      <strong>Smaller footprint:</strong> {SIMPLE_TABLE_INFO.bundleSizeMinGzip}, about
+                      half of AG Grid Community in our React test build
                     </span>
                   </li>
                   <li className="flex items-start gap-2">

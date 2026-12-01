@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CompetitorBlogLayout from "@/components/blog/CompetitorBlogLayout";
 import { SEO_STRINGS } from "@/constants/strings/seo";
 import { bestAngularDataGrids2026Post } from "@/constants/blogPosts";
-import { SIMPLE_TABLE_INFO } from "@/constants/packageInfo";
+import { SIMPLE_TABLE_SIZES } from "@/constants/packageInfo";
 
 export const metadata: Metadata = {
   title: bestAngularDataGrids2026Post.title,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `/blog/${bestAngularDataGrids2026Post.slug}` },
 };
 
-const size = SIMPLE_TABLE_INFO.bundleSizeMinGzip;
+const size = SIMPLE_TABLE_SIZES.angular;
 
 export default function Page() {
   return (
@@ -41,7 +41,7 @@ export default function Page() {
       dateModified={bestAngularDataGrids2026Post.updatedAt}
       introParagraphs={[
         "Picking an Angular data grid comes down to three questions: how much of the grid do you want built for you, which design system are you already on, and are you willing to pay per developer. Here is our 2026 ranking, with the license terms spelled out for each.",
-        "1. Simple Table for Angular (MIT). A ready-made grid with virtualization, column pinning, row grouping, aggregation, pivoting, tree data, cell editing, and CSV export, all free. Works with standalone components and signals. " + size + " gzipped. Best for teams that want advanced features without a license. Disclosure: we build it.",
+        "1. Simple Table for Angular (MIT). A ready-made grid with virtualization, column pinning, row grouping, aggregation, pivoting, tree data, cell editing, and CSV export, all free. Works with standalone components. About " + size.replace("~", "") + " of gzipped JS in our Angular CLI test build, plus a 9 kB stylesheet. Best for teams that want advanced features without a license. Disclosure: we build it.",
         "2. AG Grid (Community MIT, Enterprise commercial). The most feature-complete grid available. Community covers sorting, filtering, pinning, editing, and CSV export. Row grouping, aggregation, pivoting, tree data, master/detail, and Excel export need Enterprise, which lists at $999 per developer as a perpetual license. Best for spreadsheet-heavy enterprise apps with budget.",
         "3. PrimeNG Table (MIT). A capable table inside the PrimeNG component suite, with sorting, filtering, selection, frozen columns, virtual scroll, and row expansion. Best if PrimeNG is already your component library.",
         "4. Kendo UI for Angular Grid (commercial). A polished, fully supported grid in a large commercial suite. Best for teams that want vendor support and a single paid UI kit.",

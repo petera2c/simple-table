@@ -154,7 +154,7 @@ export const agGridAlternativesPost: BlogPostMetadata = {
 export const bundleSizeComparisonPost: BlogPostMetadata = {
   title: "React Data Grid Bundle Size Comparison 2026: Lightest Libraries Ranked",
   description:
-    "Simple Table is 84.6 kB gzipped vs AG Grid Community at 298.2 kB. Full 2026 React data grid bundle size ranking: TanStack Table, Material React Table, and more.",
+    "We measured what each React data grid adds to a production bundle: TanStack Table, Simple Table, Ant Design, Material React Table, AG Grid and Handsontable. Method and test files included.",
   slug: "react-data-grid-bundle-size-comparison",
   tags: ["react", "performance", "comparison"],
   createdAt: "2025-11-15",
@@ -410,7 +410,7 @@ export const muiDatatablesVsSimpleTablePost: BlogPostMetadata = {
 
 export const reactDataTableComponentVsSimpleTablePost: BlogPostMetadata = {
   title: "React Data Table Component vs Simple Table: Simplicity vs Advanced Features",
-  description: `React Data Table Component offers straightforward table basics in 94KB. Simple Table delivers advanced features like virtualization, grouping, and pinning in 42KB. Compare simplicity vs power for React; Simple Table also ships ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`,
+  description: `React Data Table Component is a small, simple table. Simple Table is larger but adds virtualization, grouping, and pinning. Compare simplicity vs power for React; Simple Table also ships ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`,
   slug: "react-data-table-component-vs-simple-table",
   tags: ["react", "comparison", "alternatives", "data-grid"],
   createdAt: "2026-02-05",
@@ -419,7 +419,7 @@ export const reactDataTableComponentVsSimpleTablePost: BlogPostMetadata = {
 
 export const reactTableLibraryVsSimpleTablePost: BlogPostMetadata = {
   title: "React Table Library vs Simple Table: Headless Composability vs Batteries-Included Grid",
-  description: `React Table Library (by Robin Wieruch) offers plugin-based composability in 28KB + Emotion. Simple Table delivers built-in features with zero dependencies in 42KB. Compare headless flexibility vs integrated features. Simple Table ships official adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`,
+  description: `React Table Library (by Robin Wieruch) offers small, plugin-based composability with Emotion. Simple Table is larger but has the features built in, with no third-party dependencies. Compare headless flexibility vs integrated features. Simple Table ships official adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`,
   slug: "react-table-library-vs-simple-table",
   tags: ["react", "comparison", "alternatives", "headless"],
   createdAt: "2026-02-05",
@@ -428,7 +428,7 @@ export const reactTableLibraryVsSimpleTablePost: BlogPostMetadata = {
 
 export const rsuiteTableVsSimpleTablePost: BlogPostMetadata = {
   title: "RSuite Table vs Simple Table: Enterprise UI Suite vs Standalone Grid",
-  description: `RSuite Table is part of the RSuite design system with 102KB overhead. Simple Table is lightweight at 42KB with first-class adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}. Compare UI library integration vs standalone flexibility for React data grids.`,
+  description: `RSuite Table is a small table from the RSuite design system. Simple Table is a larger, standalone grid with first-class adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}. Compare UI library integration vs standalone flexibility for React data grids.`,
   slug: "rsuite-table-vs-simple-table",
   tags: ["react", "comparison", "alternatives"],
   createdAt: "2026-02-05",
@@ -437,7 +437,7 @@ export const rsuiteTableVsSimpleTablePost: BlogPostMetadata = {
 
 export const devextremeGridVsSimpleTablePost: BlogPostMetadata = {
   title: "DevExtreme React Grid vs Simple Table: $899/year Enterprise vs Free Open-Source",
-  description: `DevExtreme React Grid costs $899/year with 80+ premium components. Simple Table is free for everyone (MIT) at 42KB with zero dependencies and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}. Compare commercial enterprise features vs MIT-licensed flexibility.`,
+  description: `DevExtreme React Grid costs $899/year with 80+ premium components. Simple Table is free for everyone (MIT) with no third-party dependencies and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}. Compare commercial enterprise features vs MIT-licensed flexibility.`,
   slug: "devextreme-grid-vs-simple-table",
   tags: ["react", "comparison", "alternatives", "pricing"],
   createdAt: "2026-02-05",
@@ -446,7 +446,7 @@ export const devextremeGridVsSimpleTablePost: BlogPostMetadata = {
 
 export const kendoreactGridVsSimpleTablePost: BlogPostMetadata = {
   title: "KendoReact Grid vs Simple Table: $649/year Premium vs Free Open-Source",
-  description: `KendoReact Grid (by Progress/Telerik) costs $649-$1,199/year with 120+ components. Simple Table is free for everyone (MIT) at 42KB with official adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}. Compare commercial licensing vs MIT-licensed freedom for React data grids.`,
+  description: `KendoReact Grid (by Progress/Telerik) costs $649-$1,199/year with 120+ components. Simple Table is free for everyone (MIT) with official adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}. Compare commercial licensing vs MIT-licensed freedom for React data grids.`,
   slug: "kendoreact-grid-vs-simple-table",
   tags: ["react", "comparison", "alternatives", "pricing"],
   createdAt: "2026-02-05",
@@ -455,7 +455,7 @@ export const kendoreactGridVsSimpleTablePost: BlogPostMetadata = {
 
 export const smartGridVsSimpleTablePost: BlogPostMetadata = {
   title: "Smart React Grid vs Simple Table: $399 Commercial vs Free Open-Source",
-  description: `Smart React Grid (HTML Elements) costs $399-$1,499 with enterprise features. Simple Table is free for everyone (MIT) at 42KB with zero dependencies and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}. Compare commercial vs MIT-licensed React data grids.`,
+  description: `Smart React Grid (HTML Elements) costs $399-$1,499 with enterprise features. Simple Table is free for everyone (MIT) with no third-party dependencies and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}. Compare commercial vs MIT-licensed React data grids.`,
   slug: "smart-grid-vs-simple-table",
   tags: ["react", "comparison", "alternatives", "pricing"],
   createdAt: "2026-02-05",
@@ -530,7 +530,7 @@ export const simpleTableVsAgGridAngularPost: BlogPostMetadata = {
 export const simpleTableVsNgxDatatablePost: BlogPostMetadata = {
   title: "Simple Table vs ngx-datatable: A Modern Alternative for Angular 17+",
   description:
-    "ngx-datatable's Angular 17+ standalone story is dated. Simple Table for Angular is signals-friendly, MIT-licensed, and ships pinning, grouping with aggregations, virtualization, and inline editing in the box.",
+    "ngx-datatable's Angular 17+ standalone story is dated. Simple Table for Angular is a standalone, MIT-licensed component that ships pinning, grouping with aggregations, virtualization, and inline editing in the box.",
   slug: "simple-table-vs-ngx-datatable",
   tags: ["angular", "comparison", "alternatives"],
   createdAt: "2026-04-26",
@@ -570,7 +570,7 @@ export const simpleTableVsKendoGridAngularPost: BlogPostMetadata = {
 export const agGridAlternativesAngularPost: BlogPostMetadata = {
   title: "Best Free Angular Data Grids 2026: AG Grid Alternatives",
   description:
-    "Find free MIT alternatives to AG Grid for Angular. Compare Simple Table, ngx-datatable, PrimeNG Table, and mat-table with signals support, no enterprise fees.",
+    "Find free MIT alternatives to AG Grid for Angular. Compare Simple Table, ngx-datatable, PrimeNG Table, and mat-table, with no enterprise fees.",
   slug: "ag-grid-alternatives-free-angular-data-grids-2026",
   tags: ["angular", "alternatives", "comparison", "ag-grid"],
   createdAt: "2026-04-26",
@@ -621,7 +621,7 @@ export const simpleTableVsVueGoodTablePost: BlogPostMetadata = {
 export const simpleTableVsElementPlusTablePost: BlogPostMetadata = {
   title: "Simple Table vs Element Plus Table: Standalone Vue Data Grid",
   description:
-    "Element Plus's el-table is fine if Element Plus is your design system. Simple Table for Vue is a smaller standalone alternative when you only need a focused, virtualized data grid with grouping and editing.",
+    "Element Plus's el-table is fine if Element Plus is your design system. Simple Table for Vue is a standalone alternative when you only need a focused, virtualized data grid with grouping and editing.",
   slug: "simple-table-vs-element-plus-table",
   tags: ["vue", "comparison", "alternatives"],
   createdAt: "2026-04-26",
@@ -662,7 +662,7 @@ export const simpleTableVsSvelteHeadlessTablePost: BlogPostMetadata = {
 export const simpleTableVsSvarDatagridPost: BlogPostMetadata = {
   title: "Simple Table vs SVAR DataGrid: Free MIT Svelte Data Grid Comparison",
   description:
-    "SVAR DataGrid for Svelte is feature-rich but bundles in SVAR's component ecosystem. Simple Table for Svelte is a smaller, focused MIT-licensed alternative with virtualization, pinning, grouping, and editing built in.",
+    "SVAR DataGrid for Svelte is feature-rich but bundles in SVAR's component ecosystem. Simple Table for Svelte is a focused, standalone MIT-licensed alternative with virtualization, pinning, grouping, and editing built in.",
   slug: "simple-table-vs-svar-datagrid",
   tags: ["svelte", "comparison", "alternatives"],
   createdAt: "2026-04-26",
@@ -789,7 +789,7 @@ export const angularTableColumnResizingPost: BlogPostMetadata = {
 export const angularGridRowSelectionPost: BlogPostMetadata = {
   title: "Angular Grid Row Selection: Single, Multi, and Checkbox Patterns (2026)",
   description:
-    "Implement single, multi, and checkbox row selection in Angular tables. Compare AG Grid Angular, ngx-datatable, PrimeNG, and Simple Table for Angular with signals-friendly examples.",
+    "Implement single, multi, and checkbox row selection in Angular tables. Compare AG Grid Angular, ngx-datatable, PrimeNG, and Simple Table for Angular with examples.",
   slug: "angular-grid-row-selection-guide",
   tags: ["angular", "tutorials", "features", "row-selection"],
   createdAt: "2026-04-26",
@@ -809,7 +809,7 @@ export const angularGridFilteringPost: BlogPostMetadata = {
 export const angularGridColumnPinningPost: BlogPostMetadata = {
   title: "Angular Grid Column Pinning: Freeze Left and Right Columns (2026)",
   description:
-    "Pin Angular table columns to the left or right with sticky headers. Compare AG Grid Angular, PrimeNG, and Simple Table for Angular—with signals-friendly examples.",
+    "Pin Angular table columns to the left or right with sticky headers. Compare AG Grid Angular, PrimeNG, and Simple Table for Angular, with examples.",
   slug: "angular-grid-column-pinning-tutorial",
   tags: ["angular", "tutorials", "features", "column-pinning"],
   createdAt: "2026-04-26",
@@ -819,7 +819,7 @@ export const angularGridColumnPinningPost: BlogPostMetadata = {
 export const angularTreeDataTablesPost: BlogPostMetadata = {
   title: "Angular Tree Data Tables: Hierarchical Rows with Expand / Collapse (2026)",
   description:
-    "Render hierarchical / tree data in an Angular table with expand and collapse. Compare PrimeNG TreeTable, AG Grid, and Simple Table for Angular—with signals-friendly examples.",
+    "Render hierarchical / tree data in an Angular table with expand and collapse. Compare PrimeNG TreeTable, AG Grid, and Simple Table for Angular, with examples.",
   slug: "angular-tree-data-tables",
   tags: ["angular", "tutorials", "features", "tree-data"],
   createdAt: "2026-04-26",

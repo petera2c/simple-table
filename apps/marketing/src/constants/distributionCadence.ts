@@ -40,7 +40,7 @@ export const DISTRIBUTION_CADENCE: CadenceItem[] = [
     channel: "reddit",
     action: "Answer an AG Grid alternative / pricing thread in r/reactjs or r/webdev",
     draft:
-      "If budget is the issue: AG Grid Enterprise is per-developer; we ship a batteries-included grid at ~85KB with an MIT license, free for everyone. Pro is $850/month for support. Live CRM demo + vs AG Grid comparison linked in replies if useful.",
+      "If budget is the issue: AG Grid Enterprise is per-developer; we ship a batteries-included grid with an MIT license, free for everyone. Pro is $850/month for support. Live CRM demo + vs AG Grid comparison linked in replies if useful.",
     linkTarget: "/comparisons/simple-table-vs-ag-grid",
   },
   {
@@ -64,7 +64,7 @@ export const DISTRIBUTION_CADENCE: CadenceItem[] = [
     channel: "x",
     action: "Bundle size comparison graphic / numbers",
     draft:
-      "Bundle reality check (min+gzip): Simple Table 84.6 kB vs AG Grid Community+Enterprise ~529 kB. Methodology + links: simple-table.com/benchmarks",
+      "Bundle reality check (gzipped JS in a React test build): Simple Table ~180 kB vs AG Grid Community ~349 kB and Enterprise ~787 kB. Method: simple-table.com/benchmarks",
     linkTarget: "/benchmarks",
   },
   {
@@ -120,7 +120,7 @@ export const DISTRIBUTION_CADENCE: CadenceItem[] = [
     channel: "showHn",
     action: "Show HN or HN comment with benchmarks + CRM demo",
     draft:
-      "Show HN: Simple Table – ~85KB multi-framework data grid (AG Grid alternative). Benchmarks + live CRM example linked.",
+      "Show HN: Simple Table, an MIT multi-framework data grid (AG Grid alternative). Benchmarks + live CRM example linked.",
     linkTarget: "/benchmarks",
   },
   {

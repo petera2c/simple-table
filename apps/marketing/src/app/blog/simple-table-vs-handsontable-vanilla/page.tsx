@@ -68,7 +68,7 @@ export default function Page() {
             "You're building a commercial product and don't want to pay license fees.",
             "Your UX is closer to a data grid than a spreadsheet.",
             "You want MIT-licensed licensing that's free for everyone, with Pro/Enterprise if you want support.",
-            "Bundle size matters (84.6 kB gzipped) and grouping with aggregations is a primary feature.",
+            "Bundle size matters (about 114 kB vs 730 kB of JS with all Handsontable modules in our test build) and grouping with aggregations is a primary feature.",
           ],
         },
       }}
@@ -111,7 +111,7 @@ export default function Page() {
         { href: "/frameworks/vanilla", label: "Vanilla TypeScript hub" },
       ]}
       ctaTitle="Need an MIT-licensed vanilla data grid?"
-      ctaDescription="simple-table-core ships virtualization, pinning, grouping, and editing in one MIT-licensed package—84.6 kB gzipped, TypeScript-first."
+      ctaDescription="simple-table-core ships virtualization, pinning, grouping, and editing in one MIT-licensed package, TypeScript-first."
     />
   );
 }

@@ -30,7 +30,6 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { SIMPLE_TABLE_INFO } from "@/constants/packageInfo";
 
 export default function FeaturesSection() {
   return (
@@ -304,7 +303,7 @@ export default function FeaturesSection() {
             {
               icon: faFileCode,
               title: "Tiny Bundle Size",
-              desc: `Only ${SIMPLE_TABLE_INFO.bundleSizeMinGzip} - won't bloat your app`,
+              desc: `About half the JavaScript of AG Grid Community in our React test build`,
             },
             { icon: faBolt, title: "Fast Rendering", desc: "Optimized for large datasets" },
           ].map((item, index) => (

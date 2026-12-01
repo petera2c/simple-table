@@ -560,7 +560,7 @@ export default function HandsontablePricingPage() {
                   5. Bundle Size Impact
                 </h3>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
-                  Handsontable is {HANDSONTABLE_INFO.bundleSizeMinGzip} min+gzip. For mobile users or performance-sensitive apps,
+                  Handsontable added {HANDSONTABLE_INFO.bundleSizeMinGzip} of gzipped JS in our React test build (all modules registered). For mobile users or performance-sensitive apps,
                   this impacts load times and Core Web Vitals. You might need additional
                   performance optimization work.
                 </p>

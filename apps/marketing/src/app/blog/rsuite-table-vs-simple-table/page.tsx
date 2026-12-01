@@ -66,9 +66,10 @@ export default function RsuiteTableVsSimpleTablePage() {
         </div>
 
         <p className="text-lg max-w-3xl mx-auto text-center text-gray-700 dark:text-gray-300">
-          RSuite Table is part of the RSuite enterprise UI library with 102KB overhead and design
-          system integration. Simple Table is framework-agnostic at 84.6 kB. This comparison helps you
-          choose between UI suite consistency and standalone flexibility.
+          RSuite Table comes from the RSuite enterprise UI library and ships as a small standalone
+          package (rsuite-table). Simple Table is a larger, framework-agnostic grid with more built
+          in. This comparison helps you choose between UI suite consistency and a fuller feature
+          set.
         </p>
         <p className="text-base max-w-3xl mx-auto text-center text-gray-600 dark:text-gray-400 mt-4">
           Official adapters cover {SIMPLE_TABLE_FRAMEWORKS_SHORT}.{" "}
@@ -118,8 +119,10 @@ export default function RsuiteTableVsSimpleTablePage() {
               <p className="mb-4 text-gray-700 dark:text-gray-300">
                 <strong>Simple Table</strong> is a standalone data grid with zero dependencies. It's
                 not tied to any design system, giving you freedom to style it however you want.
-                Despite being modestly smaller (~1.2×; 84.6 kB vs 102KB), it includes features
-                RSuite Table lacks—like row grouping and column pinning. For more comparisons,{" "}
+                It is larger (about {SIMPLE_TABLE_INFO.bundleSizeMinGzip.replace("~", "")} vs{" "}
+                {RSUITE_TABLE_INFO.bundleSizeMinGzip.replace("~", "")} of gzipped JS in our test
+                build), and it includes features RSuite Table lacks, like row grouping with
+                aggregations. For more comparisons,{" "}
                 <Link
                   href="/blog/ag-grid-alternatives-free-react-data-grids"
                   className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
@@ -169,7 +172,7 @@ export default function RsuiteTableVsSimpleTablePage() {
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
                     <td className="p-3 font-medium text-gray-900 dark:text-gray-100">
-                      Bundle Size (min+gzip)
+                      Bundle Size (gzipped JS)
                     </td>
                     <td className="p-3 text-red-600 dark:text-red-400">
                       {RSUITE_TABLE_INFO.bundleSizeMinGzip}*
@@ -229,7 +232,7 @@ export default function RsuiteTableVsSimpleTablePage() {
             </div>
 
             <div className="mt-4 text-xs text-gray-600 dark:text-gray-400">
-              *Estimated bundle size: 15% of unpacked size (678KB)
+              *Gzipped JS added to a React app in our December 2026 test build (React itself not counted). Method on our benchmarks page.
             </div>
           </div>
         </section>
@@ -239,14 +242,17 @@ export default function RsuiteTableVsSimpleTablePage() {
           <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6 shadow-sm">
             <h2 className="mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100 text-2xl font-semibold">
               <FontAwesomeIcon icon={faBolt} className="text-yellow-500" />
-              Bundle Size: Simple Table is ~1.2× Smaller
+              Bundle Size: RSuite Table Is Smaller
             </h2>
 
             <div className="prose prose-gray dark:prose-invert max-w-none">
               <p className="mb-4 text-gray-700 dark:text-gray-300">
-                RSuite Table weighs <strong>~102KB min+gzipped</strong>. Simple Table is{" "}
-                <strong>84.6 kB</strong>—about 1.2× smaller. The ~17KB difference is modest; the
-                real advantage is features and zero RSuite lock-in, not a dramatic size win.
+                In our test build, rsuite-table added about{" "}
+                <strong>{RSUITE_TABLE_INFO.bundleSizeMinGzip.replace("~", "")}</strong> of gzipped
+                JavaScript and Simple Table about{" "}
+                <strong>{SIMPLE_TABLE_INFO.bundleSizeMinGzip.replace("~", "")}</strong>. RSuite Table
+                wins on size. Simple Table&apos;s case is the features it adds: grouping with
+                aggregations, editing, and the other built-ins.
               </p>
 
               <div className="bg-linear-to-r from-orange-50 to-red-50 dark:from-orange-900/30 dark:to-red-900/30 border border-orange-300 dark:border-orange-700 rounded-lg p-6 mb-6">
@@ -259,14 +265,16 @@ export default function RsuiteTableVsSimpleTablePage() {
                       <span className="font-semibold text-gray-900 dark:text-gray-100">
                         RSuite Table
                       </span>
-                      <span className="text-gray-700 dark:text-gray-300">~102 KB</span>
+                      <span className="text-gray-700 dark:text-gray-300">
+                        {RSUITE_TABLE_INFO.bundleSizeMinGzip}
+                      </span>
                     </div>
                     <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-6">
                       <div
                         className="bg-linear-to-r from-orange-500 to-red-500 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold"
-                        style={{ width: "100%" }}
+                        style={{ width: "24%" }}
                       >
-                        100%
+                        24%
                       </div>
                     </div>
                   </div>
@@ -275,22 +283,24 @@ export default function RsuiteTableVsSimpleTablePage() {
                       <span className="font-semibold text-gray-900 dark:text-gray-100">
                         Simple Table
                       </span>
-                      <span className="text-gray-700 dark:text-gray-300">84.6 kB</span>
+                      <span className="text-gray-700 dark:text-gray-300">
+                        {SIMPLE_TABLE_INFO.bundleSizeMinGzip}
+                      </span>
                     </div>
                     <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-6">
                       <div
                         className="bg-linear-to-r from-green-500 to-teal-500 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold"
-                        style={{ width: "83%" }}
+                        style={{ width: "100%" }}
                       >
-                        83%
+                        100%
                       </div>
                     </div>
                   </div>
                   <div className="pt-2 border-t border-gray-300 dark:border-gray-600">
                     <p className="text-sm text-gray-700 dark:text-gray-300">
-                      <strong>Size difference: ~17 KB</strong> — RSuite Table is about 20% larger
-                      than Simple Table. A modest savings; choose Simple Table for features and
-                      framework independence more than for bundle size alone.
+                      <strong>Simple Table is about 137 kB larger.</strong> About 62 kB of that is
+                      react-dom/server, which @simple-table/react 4.3.4 still imports. Choose Simple
+                      Table for features, not for bundle size.
                     </p>
                   </div>
                 </div>
@@ -302,9 +312,9 @@ export default function RsuiteTableVsSimpleTablePage() {
                 </h4>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
                   If you're already using RSuite components (Buttons, Forms, Modals, etc.), the
-                  table fits seamlessly into your design system. However, if you're only using the
-                  table, you're paying a modest ~17KB premium for design system integration you
-                  don't fully utilize.
+                  table fits seamlessly into your design system. If you only need the table,
+                  rsuite-table still installs on its own, so the question is features, not
+                  ecosystem weight.
                 </p>
               </div>
             </div>
@@ -738,7 +748,7 @@ export default function RsuiteTableVsSimpleTablePage() {
                         className="text-green-500 mt-1 shrink-0"
                       />
                       <span>
-                        <strong>Not using RSuite</strong> (avoid 102KB for one component)
+                        <strong>Not using RSuite</strong> and want a neutral design
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
@@ -757,7 +767,7 @@ export default function RsuiteTableVsSimpleTablePage() {
                         className="text-green-500 mt-1 shrink-0"
                       />
                       <span>
-                        Need <strong>smallest bundle</strong> (84.6 kB vs 102KB)
+                        Need <strong>row grouping with aggregations</strong> built in
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
@@ -840,8 +850,8 @@ export default function RsuiteTableVsSimpleTablePage() {
                         RSuite Table
                       </h4>
                       <p className="text-sm text-gray-700 dark:text-gray-300">
-                        <strong>Overkill.</strong> Adding 102KB RSuite Table for one component is
-                        wasteful. RSuite's design won't match your Tailwind custom design.
+                        <strong>Workable.</strong> rsuite-table is small, but its RSuite look
+                        takes work to restyle for a custom Tailwind design.
                       </p>
                     </div>
                     <div>
@@ -849,8 +859,8 @@ export default function RsuiteTableVsSimpleTablePage() {
                         Simple Table
                       </h4>
                       <p className="text-sm text-gray-700 dark:text-gray-300">
-                        <strong>Perfect fit.</strong> 84.6 kB standalone, style with Tailwind CSS as
-                        needed. No framework lock-in, no design system to fight.
+                        <strong>Good fit.</strong> Standalone, style with Tailwind CSS as needed. No
+                        design system to fight, at the cost of a larger bundle.
                       </p>
                     </div>
                   </div>
@@ -920,9 +930,8 @@ export default function RsuiteTableVsSimpleTablePage() {
                   <li>✓ Consistent enterprise design language</li>
                   <li>✓ Built-in RTL, accessibility, and theming</li>
                   <li>✓ Excellent cell/row spanning support</li>
-                  <li>✗ 102KB bundle (~1.2× larger than Simple Table)</li>
-                  <li>✗ Framework lock-in if only using table</li>
-                  <li>✗ No row grouping or column reordering</li>
+                  <li>✓ Small bundle (about 43 kB vs 180 kB of gzipped JS in our test build)</li>
+                                    <li>✗ No row grouping or column reordering</li>
                 </ul>
               </div>
 
@@ -931,21 +940,21 @@ export default function RsuiteTableVsSimpleTablePage() {
                   Simple Table: Framework-Agnostic Power
                 </h3>
                 <ul className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
-                  <li>✓ 84.6 kB—~1.2× smaller than RSuite Table</li>
-                  <li>✓ Zero dependencies, works with any design system</li>
+                                    <li>✓ Zero dependencies, works with any design system</li>
                   <li>✓ Row grouping, column reordering built-in</li>
                   <li>✓ Actively maintained (2026)</li>
                   <li>✓ No framework lock-in</li>
                   <li>△ No pre-built RSuite theme (style from scratch)</li>
+                  <li>△ Larger bundle (about 180 kB of gzipped JS in React today)</li>
                 </ul>
               </div>
 
               <p className="text-gray-700 dark:text-gray-300 mb-4">
                 <strong>Our recommendation:</strong> If you're building an enterprise app with
                 RSuite components everywhere, RSuite Table is the natural choice—design consistency
-                matters. But if you're not using RSuite, or only need the table, you're paying a
-                modest ~17KB premium for design system integration you don't use. Simple Table
-                delivers more features in a slightly smaller package with no framework lock-in.
+                matters, and rsuite-table is the smaller download. If you need grouping with
+                aggregations and a neutral design, Simple Table delivers more features in a larger
+                package.
               </p>
 
               <p className="text-gray-700 dark:text-gray-300">
@@ -1006,7 +1015,7 @@ export default function RsuiteTableVsSimpleTablePage() {
       {/* Call to Action */}
       <CallToActionCard
         title="Get enterprise features without the ecosystem lock-in"
-        description={`Simple Table delivers virtualization, row grouping, column pinning, and more in just ${SIMPLE_TABLE_INFO.bundleSizeMinGzip}—about 1.2× smaller than RSuite Table. Zero dependencies on RSuite; official adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
+        description={`Simple Table delivers virtualization, row grouping, column pinning, and more in one MIT-licensed package. No dependency on RSuite; official adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
         primaryButton={{
           text: "View Documentation",
           href: "/docs/installation",

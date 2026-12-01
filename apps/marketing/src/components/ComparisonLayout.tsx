@@ -231,7 +231,7 @@ const ComparisonLayout: React.FC<ComparisonLayoutProps> = ({
                       href={SIMPLE_TABLE_INFO.bundlePhobiaUrl}
                       target="_blank"
                     >
-                      {SIMPLE_TABLE_INFO.bundleSizeMinGzip} (minified + gzipped)
+                      {SIMPLE_TABLE_INFO.bundleSizeMinGzip} gzipped in our React test build
                     </Link>
                   ),
                   competitor: performanceMetrics.competitorSize,

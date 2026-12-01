@@ -2,8 +2,12 @@ import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { SEO_STRINGS } from "@/constants/strings/seo";
-import { BUNDLE_BENCHMARK_ROWS, BENCHMARK_METHODOLOGY } from "@/constants/benchmarks";
-import { SIMPLE_TABLE_INFO } from "@/constants/packageInfo";
+import {
+  BUNDLE_BENCHMARK_ROWS,
+  BENCHMARK_METHODOLOGY,
+  SIMPLE_TABLE_FRAMEWORK_SIZE_ROWS,
+} from "@/constants/benchmarks";
+import { SIMPLE_TABLE_SIZES } from "@/constants/packageInfo";
 import PageWrapper from "@/components/PageWrapper";
 import { Button } from "antd";
 
@@ -44,8 +48,10 @@ export default function BenchmarksPage() {
             Data Grid Bundle Size & Performance
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-4">
-            Simple Table ships a full grid in {SIMPLE_TABLE_INFO.bundleSizeMinGzip}. Compare that to
-            AG Grid, TanStack Table, and Handsontable — with methodology you can re-run.
+            What each data grid adds to a React app in our test builds, from headless TanStack Table
+            to AG Grid Enterprise. Simple Table is about {SIMPLE_TABLE_SIZES.react.replace("~", "")}{" "}
+            gzipped in React today and {SIMPLE_TABLE_SIZES.core.replace("~", "")} as the vanilla core.
+            The method and test files are public, so you can re-run it.
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-400">
             Last reviewed {BENCHMARK_METHODOLOGY.lastReviewed}
@@ -54,7 +60,7 @@ export default function BenchmarksPage() {
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-            Bundle size (minified + gzipped)
+            Bundle size in a React app (gzipped JS)
           </h2>
           <p className="text-gray-600 dark:text-gray-300 mb-6">
             {BENCHMARK_METHODOLOGY.bundleSource}
@@ -91,11 +97,38 @@ export default function BenchmarksPage() {
                   rel="noopener noreferrer"
                   className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
                 >
-                  Verify on Bundlephobia →
+                  View on npm
                 </a>
               </div>
             ))}
           </div>
+
+          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
+            Simple Table by framework
+          </h3>
+          <div className="overflow-x-auto mb-4">
+            <table className="w-full text-left border border-gray-200 dark:border-gray-700 rounded-lg">
+              <thead className="bg-gray-50 dark:bg-gray-800">
+                <tr>
+                  <th className="p-3 text-gray-900 dark:text-white">Package</th>
+                  <th className="p-3 text-gray-900 dark:text-white">JS, gzipped</th>
+                </tr>
+              </thead>
+              <tbody>
+                {SIMPLE_TABLE_FRAMEWORK_SIZE_ROWS.map((row) => (
+                  <tr key={row.framework} className="border-t border-gray-200 dark:border-gray-700">
+                    <td className="p-3 text-gray-700 dark:text-gray-300">{row.framework}</td>
+                    <td className="p-3 text-gray-700 dark:text-gray-300">{row.size}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-gray-600 dark:text-gray-400">
+            Version {SIMPLE_TABLE_SIZES.version}. The React package currently imports
+            react-dom/server, which accounts for about 62 kB of its size. The stylesheet adds{" "}
+            {SIMPLE_TABLE_SIZES.css} gzipped for every framework.
+          </p>
         </section>
 
         <section className="mb-12 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl p-6">
@@ -140,7 +173,7 @@ export default function BenchmarksPage() {
 
         <section className="text-center bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-8 shadow-sm">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
-            Prefer a smaller grid bill and bundle?
+            Want a full grid without a license bill?
           </h2>
           <p className="text-gray-600 dark:text-gray-300 mb-6 max-w-2xl mx-auto">
             Install Simple Table free under the MIT license, or see Pro if you want support.

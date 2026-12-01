@@ -37,12 +37,12 @@ export default function SimpleTableVsPrimengTablePage() {
       ]}
       introParagraphs={[
         "PrimeNG's <p-table> is the well-known Angular component table from PrimeFaces. It's full-featured, but it ships as part of a much larger UI library—pulling in PrimeNG runtime, theming primitives, and PrimeIcons. If you only need a data grid, that's a lot of dependencies for one component.",
-        "Simple Table for Angular gives you a focused, MIT-licensed data grid that sits on Angular 17+ standalone components. It ships virtualization for 1M+ rows, column pinning, row grouping with aggregations, and inline editing in a single 84.6 kB gzipped package.",
+        "Simple Table for Angular gives you a focused, MIT-licensed data grid that sits on Angular 17+ standalone components. It ships virtualization for 1M+ rows, column pinning, row grouping with aggregations, and inline editing in a single package.",
         "This comparison helps you decide whether to keep adding PrimeNG just for the table—or swap it for a slimmer, idiomatic Angular grid.",
       ]}
       whyChooseSimpleTable={[
         "You don't already use PrimeNG and don't want to pull it in just for one table component.",
-        "You want a smaller bundle dedicated to the data grid use case.",
+        "You want a smaller grid dedicated to the data grid use case (about 112 kB vs 164 kB in our Angular test build).",
         "You need real virtualization for 100k+ rows; PrimeNG's virtualScroll mode is workable but adds complexity.",
         "You want row grouping with aggregations + inline editing in a single batteries-included grid.",
         "You also ship React/Vue/Svelte/Solid apps and want a single shared engine.",
@@ -54,7 +54,7 @@ export default function SimpleTableVsPrimengTablePage() {
       ]}
       featureRows={[
         { feature: "Standalone-component support (Angular 17+)", simpleTable: { verdict: "yes", note: "Native standalone." }, competitor: { verdict: "yes", note: "Standalone provider available." } },
-        { feature: "Bundle size (gzipped)", simpleTable: { verdict: "yes", note: "84.6 kB total." }, competitor: { verdict: "partial", note: "Adds PrimeNG runtime + theme assets." } },
+        { feature: "Bundle size (gzipped)", simpleTable: { verdict: "yes", note: "About 103 kB JS plus 9 kB CSS in our Angular CLI test build." }, competitor: { verdict: "partial", note: "About 164 kB for p-table with the Aura theme in the same test." } },
         { feature: "Row + column virtualization (1M+ rows)", simpleTable: { verdict: "yes", note: "Built-in." }, competitor: { verdict: "partial", note: "scrollable + virtualScroll mode; less robust at extremes." } },
         { feature: "Column pinning (left / right)", simpleTable: { verdict: "yes", note: "Built-in, runtime drag." }, competitor: { verdict: "partial", note: "frozenColumns supported; less ergonomic." } },
         { feature: "Row grouping with aggregations", simpleTable: { verdict: "yes", note: "Built-in." }, competitor: { verdict: "partial", note: "rowGroupMode='subheader' available; aggregations are manual." } },
@@ -64,7 +64,7 @@ export default function SimpleTableVsPrimengTablePage() {
         { feature: "License", simpleTable: { verdict: "yes", note: "MIT." }, competitor: { verdict: "yes", note: "MIT." } },
       ]}
       bundleSizeNote={
-        <>Bundle: Simple Table for Angular ships 84.6 kB gzipped including the engine and Angular bindings. PrimeNG&apos;s @primeng/table requires the broader primeng package + theme assets, typically adding 200–400 kB depending on which theme is loaded.</>
+        <>Bundle, from Angular CLI production builds in December 2026 (estimated transfer size minus an empty app): Simple Table for Angular added about 103 kB of JS plus a 9 kB stylesheet; PrimeNG p-table with sorting, filtering, paging, virtual scroll and the Aura theme added about 164 kB. See <a href="/benchmarks">our benchmarks</a> for the method.</>
       }
       installCommand="npm install @simple-table/angular"
       migrationCallout={<>PrimeNG&apos;s <code>columns</code> + <code>value</code> inputs map to Simple Table&apos;s <code>columns</code> + <code>rows</code>. Cell templates with <code>pTemplate=&quot;body&quot;</code> become standalone components passed as renderers.</>}
@@ -75,7 +75,7 @@ export default function SimpleTableVsPrimengTablePage() {
       ]}
       conclusion={
         <>
-          <p>If PrimeNG is core to your app, p-table will probably stay. If your only PrimeNG usage is the table, Simple Table for Angular gives you a focused, smaller, standalone-first grid with the same headline features.</p>
+          <p>If PrimeNG is core to your app, p-table will probably stay. If your only PrimeNG usage is the table, Simple Table for Angular gives you a focused, smaller, standalone-first grid with virtualization, pinning, grouping with aggregations, and editing built in.</p>
         </>
       }
       relatedLinks={[

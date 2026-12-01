@@ -66,10 +66,10 @@ export default function ReactTableLibraryVsSimpleTablePage() {
         </div>
 
         <p className="text-lg max-w-3xl mx-auto text-center text-gray-700 dark:text-gray-300">
-          React Table Library (by Robin Wieruch) offers plugin-based composability in 28KB (requires
-          Emotion CSS-in-JS). Simple Table delivers built-in features with zero dependencies in{" "}
-          {SIMPLE_TABLE_INFO.bundleSizeMinGzip}. This comparison helps you choose between headless
-          flexibility and integrated convenience.
+          React Table Library (by Robin Wieruch) offers small, plugin-based composability (it uses
+          Emotion CSS-in-JS). Simple Table is a larger package with the features built in and no
+          third-party dependencies. This comparison helps you choose between headless flexibility
+          and integrated convenience.
         </p>
         <p className="text-base max-w-3xl mx-auto text-center text-gray-600 dark:text-gray-400 mt-4">
           <strong>Simple Table</strong> pairs a shared core with official adapters for{" "}
@@ -97,8 +97,10 @@ export default function ReactTableLibraryVsSimpleTablePage() {
                 </h4>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
                   React Table Library requires <strong>@emotion/react</strong> (CSS-in-JS library)
-                  as a peer dependency. This adds ~10-15KB to your bundle. Effective total: ~38-43KB
-                  vs Simple Table's 84.6 kB standalone.
+                  as a peer dependency. Even with Emotion included, our test build of a sortable
+                  table came to about {REACT_TABLE_LIBRARY_INFO.bundleSizeMinGzip.replace("~", "")} of
+                  gzipped JS, vs about {SIMPLE_TABLE_INFO.bundleSizeMinGzip.replace("~", "")} for
+                  Simple Table.
                 </p>
               </div>
 
@@ -172,7 +174,7 @@ export default function ReactTableLibraryVsSimpleTablePage() {
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
                     <td className="p-3 font-medium text-gray-900 dark:text-gray-100">
-                      Bundle Size (min+gzip)
+                      Bundle Size (gzipped JS)
                     </td>
                     <td className="p-3 text-green-600 dark:text-green-400 font-bold">
                       {REACT_TABLE_LIBRARY_INFO.bundleSizeMinGzip}*
@@ -186,7 +188,7 @@ export default function ReactTableLibraryVsSimpleTablePage() {
                       Dependencies
                     </td>
                     <td className="p-3 text-amber-600 dark:text-amber-400">
-                      Requires @emotion/react (~10-15KB)
+                      Requires @emotion/react
                     </td>
                     <td className="p-3 text-green-600 dark:text-green-400">Zero dependencies</td>
                   </tr>
@@ -227,8 +229,8 @@ export default function ReactTableLibraryVsSimpleTablePage() {
             </div>
 
             <div className="mt-4 text-xs text-gray-600 dark:text-gray-400">
-              *Estimated bundle size: 15% of unpacked size (189KB). Excludes @emotion/react
-              dependency (~10-15KB additional).
+              *Gzipped JS added to a React app in our December 2026 test build (React itself not
+              counted; Emotion included). Method on our benchmarks page.
             </div>
           </div>
         </section>
@@ -243,11 +245,12 @@ export default function ReactTableLibraryVsSimpleTablePage() {
 
             <div className="prose prose-gray dark:prose-invert max-w-none">
               <p className="mb-4 text-gray-700 dark:text-gray-300">
-                React Table Library's core is <strong>~28KB min+gzipped</strong>, but it requires{" "}
-                <strong>@emotion/react</strong> as a peer dependency, adding ~10-15KB. Effective
-                total: <strong>~38-43KB</strong>. Simple Table is{" "}
-                <strong>{SIMPLE_TABLE_INFO.bundleSizeMinGzip} standalone</strong> with zero
-                dependencies—larger on package size, but batteries-included with no CSS-in-JS peer.
+                In our test build, React Table Library with sorting and{" "}
+                <strong>@emotion/react</strong> came to about{" "}
+                <strong>{REACT_TABLE_LIBRARY_INFO.bundleSizeMinGzip.replace("~", "")}</strong> of
+                gzipped JS. Simple Table came to about{" "}
+                <strong>{SIMPLE_TABLE_INFO.bundleSizeMinGzip.replace("~", "")}</strong>: much larger,
+                but batteries-included with no CSS-in-JS peer.
               </p>
 
               <div className="bg-linear-to-r from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 border border-purple-300 dark:border-purple-700 rounded-lg p-6 mb-6">
@@ -260,14 +263,16 @@ export default function ReactTableLibraryVsSimpleTablePage() {
                       <span className="font-semibold text-gray-900 dark:text-gray-100">
                         React Table Library + @emotion/react
                       </span>
-                      <span className="text-gray-700 dark:text-gray-300">~38-43 KB</span>
+                      <span className="text-gray-700 dark:text-gray-300">
+                        {REACT_TABLE_LIBRARY_INFO.bundleSizeMinGzip}
+                      </span>
                     </div>
                     <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-6">
                       <div
                         className="bg-linear-to-r from-purple-500 to-pink-500 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold"
-                        style={{ width: "48%" }}
+                        style={{ width: "13%" }}
                       >
-                        ~48%
+                        13%
                       </div>
                     </div>
                   </div>
@@ -291,9 +296,10 @@ export default function ReactTableLibraryVsSimpleTablePage() {
                   </div>
                   <div className="pt-2 border-t border-gray-300 dark:border-gray-600">
                     <p className="text-sm text-gray-700 dark:text-gray-300">
-                      <strong>Size difference: Simple Table is larger</strong> (~84.6 kB vs
-                      ~38-43KB). Choose Simple Table for integrated features and zero dependencies;
-                      choose React Table Library if you want a smaller, composable headless stack.
+                      <strong>Size difference: Simple Table is much larger</strong> (about 180 kB vs
+                      23 kB; about 62 kB of Simple Table&apos;s figure is react-dom/server, which
+                      @simple-table/react 4.3.4 still imports). Choose Simple Table for integrated
+                      features; choose React Table Library if you want a small, composable stack.
                     </p>
                   </div>
                 </div>
@@ -873,8 +879,9 @@ export default function ReactTableLibraryVsSimpleTablePage() {
 
             <div className="prose prose-gray dark:prose-invert max-w-none">
               <p className="mb-4 text-gray-700 dark:text-gray-300">
-                React Table Library is lighter on package size (~38-43KB with Emotion vs{" "}
-                {SIMPLE_TABLE_INFO.bundleSizeMinGzip}), but the libraries diverge in philosophy:
+                React Table Library is much lighter on package size ({REACT_TABLE_LIBRARY_INFO.bundleSizeMinGzip} with Emotion vs{" "}
+                {SIMPLE_TABLE_INFO.bundleSizeMinGzip} in our test build), but the libraries diverge
+                in philosophy:
               </p>
 
               <div className="bg-linear-to-r from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 border-2 border-purple-300 dark:border-purple-700 rounded-lg p-6 mb-6">
@@ -886,7 +893,7 @@ export default function ReactTableLibraryVsSimpleTablePage() {
                   <li>✓ Component primitives for full rendering control</li>
                   <li>✓ Server-side operations as first-class citizens</li>
                   <li>✓ Cherry-pick features (smaller bundle if you use few)</li>
-                  <li>△ Requires @emotion/react dependency (~10-15KB)</li>
+                  <li>△ Requires @emotion/react dependency</li>
                   <li>✗ No virtualization or row grouping built-in</li>
                   <li>✗ More boilerplate code to wire features</li>
                 </ul>
@@ -973,7 +980,7 @@ export default function ReactTableLibraryVsSimpleTablePage() {
       {/* Call to Action */}
       <CallToActionCard
         title="Get enterprise features without the complexity"
-        description={`Simple Table delivers virtualization, row grouping, column pinning, and more in just ${SIMPLE_TABLE_INFO.bundleSizeMinGzip} with zero dependencies. No CSS-in-JS required, no plugins to wire—just enable features via props and start building. Same core and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
+        description={`Simple Table delivers virtualization, row grouping, column pinning, and more in one package with no third-party dependencies. No CSS-in-JS required, no plugins to wire; just enable features via props and start building. Same core and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
         primaryButton={{
           text: "View Documentation",
           href: "/docs/installation",

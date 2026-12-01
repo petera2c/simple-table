@@ -163,7 +163,7 @@ export default function KaTableVsSimpleTablePage() {
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
                     <td className="p-3 font-medium text-gray-900 dark:text-gray-100">
-                      Bundle Size (min+gzip)
+                      Bundle Size (gzipped JS)
                     </td>
                     <td className="p-3 text-green-600 dark:text-green-400 font-bold">
                       {KA_TABLE_INFO.bundleSizeMinGzip}
@@ -286,9 +286,8 @@ export default function KaTableVsSimpleTablePage() {
                   ka-table is lighter ({KA_TABLE_INFO.bundleSizeMinGzip} vs{" "}
                   {SIMPLE_TABLE_INFO.bundleSizeMinGzip}). Both are still lightweight compared to
                   enterprise grids like AG Grid Community (
-                  {AG_GRID_COMMUNITY_INFO.bundleSizeMinGzip}). For most apps, this ~25KB difference
-                  won&apos;t matter—pick based on features and API philosophy, not bundle size
-                  alone.
+                  {AG_GRID_COMMUNITY_INFO.bundleSizeMinGzip}). If bundle size is a hard
+                  constraint, ka-table wins. Otherwise pick based on features and API philosophy.
                 </p>
               </div>
             </div>
@@ -978,11 +977,10 @@ export default function KaTableVsSimpleTablePage() {
                   Bundle Size Context
                 </h3>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
-                  ka-table is lighter ({KA_TABLE_INFO.bundleSizeMinGzip} vs{" "}
-                  {SIMPLE_TABLE_INFO.bundleSizeMinGzip}), but both are lightweight. For most apps,
-                  the ~25KB difference won't impact performance. Choose based on developer experience
-                  and state management needs, not bundle size alone—Simple Table wins on features and
-                  API simplicity, not size.
+                  ka-table is much lighter ({KA_TABLE_INFO.bundleSizeMinGzip} vs{" "}
+                  {SIMPLE_TABLE_INFO.bundleSizeMinGzip} of gzipped JS in our test build). If size is
+                  your top priority, pick ka-table. Simple Table wins on features and API
+                  simplicity, not size.
                 </p>
               </div>
 
@@ -1042,7 +1040,7 @@ export default function KaTableVsSimpleTablePage() {
       {/* Call to Action */}
       <CallToActionCard
         title="Build React tables without reducer boilerplate"
-        description={`Simple Table delivers complete data grid functionality in ${SIMPLE_TABLE_INFO.bundleSizeMinGzip} with a pragmatic, batteries-included API—no Redux patterns required. ka-table is lighter on package size (${KA_TABLE_INFO.bundleSizeMinGzip}); Simple Table wins on features and developer experience. Same core and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
+        description={`Simple Table delivers complete data grid functionality with a pragmatic, batteries-included API and no Redux patterns. ka-table is lighter on package size (${KA_TABLE_INFO.bundleSizeMinGzip}); Simple Table wins on features and developer experience. Same core and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
         primaryButton={{
           text: "Get started",
           href: "/docs/installation",

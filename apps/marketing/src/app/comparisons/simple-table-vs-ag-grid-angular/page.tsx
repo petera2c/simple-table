@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import { faBolt, faDollarSign, faShieldHalved, faTrophy } from "@fortawesome/free-solid-svg-icons";
 import FrameworkVsCompetitorLayout from "@/components/comparisons/FrameworkVsCompetitorLayout";
 import { SEO_STRINGS } from "@/constants/strings/seo";
-import {
-  AG_GRID_TOTAL_SIZE,
-  SIMPLE_TABLE_INFO,
-} from "@/constants/packageInfo";
+import { SIMPLE_TABLE_SIZES } from "@/constants/packageInfo";
 
 const TITLE = "Simple Table vs AG Grid Angular: Free Angular Data Grid Comparison";
 const DESCRIPTION =
@@ -60,7 +57,7 @@ export default function SimpleTableVsAgGridAngularPage() {
         "You ship Angular 17+ standalone components and want a data grid that's a single import—no module wiring.",
         "You don't have an AG Grid Enterprise license and don't want the per-developer renewal.",
         "You need virtualization, pinning, grouping, and editing free for everyone (MIT).",
-        `You want a small bundle (${SIMPLE_TABLE_INFO.bundleSizeMinGzip} gzipped) instead of a typical AG Grid Enterprise install (${AG_GRID_TOTAL_SIZE} gzipped).`,
+        `You want a smaller bundle: about ${SIMPLE_TABLE_SIZES.angular.replace("~", "")} of JS vs about 275 kB for AG Grid Community and 600 kB for Enterprise in our Angular CLI test build.`,
         "You want a single library that also covers your React, Vue, Svelte, Solid, and vanilla TS apps via @simple-table adapters.",
       ]}
       whyChooseCompetitor={[
@@ -141,17 +138,19 @@ export default function SimpleTableVsAgGridAngularPage() {
       ]}
       bundleSizeNote={
         <>
-          Bundle (minified + gzipped, Bundlephobia): Simple Table core is{" "}
-          {SIMPLE_TABLE_INFO.bundleSizeMinGzip}. A typical AG Grid Enterprise install (
-          {AG_GRID_TOTAL_SIZE}) is substantially larger. For Angular apps where bundle budget
-          matters (PWAs, SSR cold starts), the difference is meaningful.
+          Bundle, from Angular CLI production builds in December 2026 (estimated transfer size
+          minus an empty app): Simple Table for Angular added about{" "}
+          {SIMPLE_TABLE_SIZES.angular.replace("~", "")} of JS (plus a 9 kB stylesheet), AG Grid
+          Community with all community modules about 275 kB, and AG Grid Enterprise with all
+          modules about 600 kB. For Angular apps where bundle budget matters (PWAs, SSR cold
+          starts), the difference is meaningful.
         </>
       }
       installCommand="npm install @simple-table/angular"
       migrationCallout={
         <>
           The same data shape (<code>columns</code> / <code>rows</code>) replaces AG Grid&apos;s
-          <code> columnDefs</code> / <code>rowData</code>. Inputs match AG Grid&apos;s <code>[gridOptions]</code> philosophy but in idiomatic Angular signals.
+          <code> columnDefs</code> / <code>rowData</code>. Inputs match AG Grid&apos;s <code>[gridOptions]</code> philosophy but as plain Angular inputs.
         </>
       }
       faqs={[
@@ -167,7 +166,7 @@ export default function SimpleTableVsAgGridAngularPage() {
         },
         {
           question: "How big is the bundle compared to AG Grid Angular?",
-          answer: `Simple Table core is ${SIMPLE_TABLE_INFO.bundleSizeMinGzip} minified + gzipped (Bundlephobia). A typical AG Grid Enterprise install is about ${AG_GRID_TOTAL_SIZE} gzipped.`,
+          answer: `In our Angular CLI test build, Simple Table for Angular added about ${SIMPLE_TABLE_SIZES.angular.replace("~", "")} of gzipped JS, AG Grid Community about 275 kB, and AG Grid Enterprise about 600 kB. The method is on our benchmarks page.`,
         },
         {
           question: "Can I migrate gradually from AG Grid to Simple Table?",

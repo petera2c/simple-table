@@ -438,13 +438,13 @@ export function SimpleTableExample({ data, columns }) {
                       But you also need to add:
                     </div>
                     <ul className="text-xs text-gray-700 dark:text-gray-300 space-y-1">
-                      <li>+ Your table UI code (~5-10KB)</li>
-                      <li>+ Virtualization library (~3-5KB)</li>
-                      <li>+ Styling/CSS (~2-5KB)</li>
-                      <li>+ Custom components (~5-15KB)</li>
+                      <li>+ Your table UI code</li>
+                      <li>+ A virtualization library (TanStack Virtual adds about 11 kB)</li>
+                      <li>+ Styling/CSS</li>
+                      <li>+ Custom components (filters, menus, editors)</li>
                     </ul>
                     <div className="text-xs font-bold text-gray-900 dark:text-gray-100 mt-3 pt-2 border-t border-blue-300 dark:border-blue-700">
-                      Real-world total: ~30-40KB
+                      Table + Virtual in our test build: about 26 kB, before your UI
                     </div>
                   </div>
                 </div>
@@ -487,13 +487,12 @@ export function SimpleTableExample({ data, columns }) {
 
             <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-lg p-4">
               <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-2">
-                The Bundle Size Paradox
+                The Bundle Size Trade-off
               </h3>
               <p className="text-sm text-gray-700 dark:text-gray-300">
-                TanStack Table's core is lighter, but when you add the UI code you need to write,
-                plus virtualization libraries and styling, your total bundle is often larger than
-                Simple Table's complete package. Simple Table is optimized as a single, cohesive
-                bundle with tree-shaking. See our{" "}
+                TanStack Table is much lighter on the wire, even with TanStack Virtual added. Simple
+                Table ships more JavaScript because the UI, menus, editors and virtualization are
+                already built. You trade bytes for the weeks of UI work you skip. See our{" "}
                 <Link
                   href="/blog/react-data-grid-bundle-size-comparison"
                   className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
@@ -1057,7 +1056,7 @@ export function SimpleTableExample({ data, columns }) {
                 <p className="text-gray-700 dark:text-gray-300 mb-4">
                   Unless you have a <em>specific reason</em> to build UI from scratch (like truly
                   custom layouts or multi-framework support), Simple Table will get you to
-                  production faster with less code and a smaller bundle.
+                  production faster with less code to write and maintain.
                 </p>
                 <p className="text-gray-700 dark:text-gray-300">
                   <strong>Reality check:</strong> Most teams who choose TanStack initially think

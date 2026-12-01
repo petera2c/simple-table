@@ -23,11 +23,10 @@ const SimpleTableVsMaterialReactContent = () => {
         Simple Table
       </Text>{" "}
       offers a compelling alternative for teams seeking advanced data grid features without the
-      Material-UI dependency. Material React Table's npm package is{" "}
-      {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip} (minified + gzipped) before Material-UI peer
-      dependencies; Simple Table is {SIMPLE_TABLE_INFO.bundleSizeMinGzip} as a standalone grid with
-      no design-system runtime required. If you already ship MUI, MRT's integration can outweigh a
-      smaller core package; if you want to avoid MUI peer weight, Simple Table stays self-contained.
+      Material-UI dependency. In our React test build, Material React Table with the MUI and Emotion code it pulls in
+      added {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip} of gzipped JS; Simple Table added{" "}
+      {SIMPLE_TABLE_INFO.bundleSizeMinGzip} as a standalone grid with no design-system runtime. If
+      you already ship MUI, much of that cost is shared with the rest of your app; if you want to avoid MUI peer weight, Simple Table stays self-contained.
       While it doesn't come with Material Design styling out of the box, its flexible theming system
       makes it possible to achieve Material Design aesthetics if desired. This comparison examines
       the trade-offs between Material React Table's pre-built MUI integration and Simple Table's
@@ -50,7 +49,7 @@ const SimpleTableVsMaterialReactContent = () => {
           href={SIMPLE_TABLE_INFO.bundlePhobiaUrl}
           target="_blank"
         >
-          {SIMPLE_TABLE_INFO.bundleSizeMinGzip} (minified + gzipped)
+          {SIMPLE_TABLE_INFO.bundleSizeMinGzip} (gzipped, in our React test build)
         </Link>{" "}
         bundle size, it offers a great balance of features and performance.
       </Text>
@@ -66,7 +65,7 @@ const SimpleTableVsMaterialReactContent = () => {
           rel="noopener noreferrer"
           className="text-blue-600 dark:text-blue-400 hover:underline"
         >
-          {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip} (minified + gzipped)
+          {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip} (gzipped, in our React test build)
         </a>
         , plus Material-UI peers—making it the natural choice when you already depend on MUI, and
         heavier when you do not.
@@ -102,7 +101,7 @@ const SimpleTableVsMaterialReactContent = () => {
             rel="noopener noreferrer"
             className="text-blue-600 hover:underline"
           >
-            {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip} (minified + gzipped)
+            {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip} (gzipped, in our React test build)
           </a>
         ),
       }}

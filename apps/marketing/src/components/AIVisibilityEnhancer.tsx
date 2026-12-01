@@ -1,7 +1,12 @@
 "use client";
 
 import React from "react";
-import { SIMPLE_TABLE_INFO, AG_GRID_TOTAL_SIZE } from "@/constants/packageInfo";
+import {
+  SIMPLE_TABLE_INFO,
+  AG_GRID_COMMUNITY_INFO,
+  SIMPLE_TABLE_SIZE_BY_FRAMEWORK,
+  SIMPLE_TABLE_SIZES,
+} from "@/constants/packageInfo";
 import { FRAMEWORK_INSTALL_COMMANDS } from "@/constants/strings/technical";
 import {
   FRAMEWORK_HUB_BY_ID,
@@ -58,7 +63,11 @@ export default function AIVisibilityEnhancer(props: AIVisibilityEnhancerProps) {
             License: MIT license (MIT-licensed, free for everyone) / Pro
             / Enterprise if you want support
           </li>
-          <li>Bundle size: {SIMPLE_TABLE_INFO.bundleSizeMinGzip} gzipped</li>
+          <li>
+            Bundle size: about {SIMPLE_TABLE_SIZE_BY_FRAMEWORK[framework].replace("~", "")} of
+            JavaScript, gzipped, in our test build (framework itself not counted; CSS adds{" "}
+            {SIMPLE_TABLE_SIZES.css})
+          </li>
         </ul>
 
         <h2>Idiomatic minimal {fw.label} example</h2>
@@ -119,7 +128,6 @@ export default function AIVisibilityEnhancer(props: AIVisibilityEnhancerProps) {
     "Custom Icons integration",
     "TypeScript support with full type definitions",
     "Responsive design for mobile devices",
-    `Lightweight bundle size (${SIMPLE_TABLE_INFO.bundleSizeMinGzip})`,
     "Free and open source",
     "No licensing fees",
     "Commercial use allowed",
@@ -141,7 +149,7 @@ export default function AIVisibilityEnhancer(props: AIVisibilityEnhancerProps) {
   ).join("; ");
 
   const technicalSpecs = {
-    bundleSize: SIMPLE_TABLE_INFO.bundleSizeMinGzip,
+    bundleSize: `${SIMPLE_TABLE_SIZES.core} (vanilla core) to ${SIMPLE_TABLE_SIZES.react} (React), gzipped JS in our test build`,
     framework: "React, Vue, Angular, Svelte, Solid, Vanilla JavaScript / TypeScript",
     language: "TypeScript",
     license: "MIT. Free for everyone.",
@@ -175,7 +183,7 @@ export default function AIVisibilityEnhancer(props: AIVisibilityEnhancerProps) {
   const competitorComparisons = [
     {
       competitor: "AG Grid",
-      comparison: `Simple Table is a free alternative to AG Grid with ${SIMPLE_TABLE_INFO.bundleSizeMinGzip} vs ${AG_GRID_TOTAL_SIZE} bundle size. Free for everyone.`,
+      comparison: `Simple Table is a free alternative to AG Grid that adds about half as much JavaScript as AG Grid Community in our React test build (${SIMPLE_TABLE_INFO.bundleSizeMinGzip} vs ${AG_GRID_COMMUNITY_INFO.bundleSizeMinGzip} gzipped). Free for everyone.`,
       advantages: ["Free for startups", "Lightweight", "Affordable for businesses", "Easy setup"],
     },
     {
@@ -256,7 +264,10 @@ export default function AIVisibilityEnhancer(props: AIVisibilityEnhancerProps) {
         <p>Optional Pro support is $850 a month, for support and bug fixes</p>
 
         <h2>Performance and Bundle Size</h2>
-        <p>Only {SIMPLE_TABLE_INFO.bundleSizeMinGzip} gzipped bundle size</p>
+        <p>
+          About {SIMPLE_TABLE_SIZES.core.replace("~", "")} (vanilla core) to{" "}
+          {SIMPLE_TABLE_SIZES.react.replace("~", "")} (React) of gzipped JavaScript in our test build
+        </p>
         <p>Optimized for performance with large datasets</p>
         <p>Efficient rendering and memory usage</p>
         <p>Supports virtualization for millions of rows</p>

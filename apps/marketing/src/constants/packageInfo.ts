@@ -2,8 +2,55 @@
  * Package information constants for table libraries
  * Single source of truth for bundle sizes, pricing, and URLs
  *
- * Bundle sizes: minified + gzipped from Bundlephobia (reviewed 2026-07-24).
+ * Bundle sizes (measured 2026-12-01, see BUNDLE_SIZE_METHOD below and
+ * scripts/bundle-size/README.md): each library renders a small sortable,
+ * paginated table in a test app bundled with esbuild (minify, production,
+ * browser ESM). We gzip the JS (level 9) and subtract an empty app of the
+ * same framework, so React/Vue themselves are not counted. CSS files are not
+ * counted. Angular figures use Angular CLI production builds ("estimated
+ * transfer size" of the app minus an empty app).
  */
+
+export const BUNDLE_SIZE_MEASURED_ON = "2026-12-01";
+
+export const BUNDLE_SIZE_METHOD =
+  "Measured December 2026 in our test builds: each library renders a small sortable, paginated table, bundled with esbuild (minified, production mode) and gzipped. We subtract an empty app of the same framework, so React or Vue themselves are not counted, and CSS files are left out. Angular figures come from Angular CLI production builds (estimated transfer size minus an empty app).";
+
+/**
+ * Simple Table 4.3.4 in our test build (JS, gzipped, framework excluded).
+ * React is larger because @simple-table/react 4.3.4 imports react-dom/server
+ * (about 62 kB gzipped of that figure). styles.css adds about 9 kB gzipped.
+ */
+export const SIMPLE_TABLE_SIZES = {
+  version: "4.3.4",
+  core: "~114 kB",
+  coreKB: 114,
+  react: "~180 kB",
+  reactKB: 180,
+  vue: "~116 kB",
+  vueKB: 116,
+  svelte: "~119 kB",
+  svelteKB: 119,
+  solid: "~122 kB",
+  solidKB: 122,
+  angular: "~103 kB",
+  angularKB: 103,
+  css: "~9 kB",
+  cssKB: 9,
+} as const;
+
+/** Simple Table size per framework hub id (same keys as HubFrameworkId). */
+export const SIMPLE_TABLE_SIZE_BY_FRAMEWORK: Record<
+  "react" | "vue" | "angular" | "svelte" | "solid" | "vanilla",
+  string
+> = {
+  react: SIMPLE_TABLE_SIZES.react,
+  vue: SIMPLE_TABLE_SIZES.vue,
+  angular: SIMPLE_TABLE_SIZES.angular,
+  svelte: SIMPLE_TABLE_SIZES.svelte,
+  solid: SIMPLE_TABLE_SIZES.solid,
+  vanilla: SIMPLE_TABLE_SIZES.core,
+};
 
 export interface PackageInfo {
   name: string;
@@ -31,10 +78,11 @@ export interface PackageInfo {
 export const SIMPLE_TABLE_INFO: PackageInfo = {
   name: "Simple Table",
   npmPackage: "simple-table-core",
-  version: "3.9.9",
-  bundleSizeMinGzip: "84.6 kB",
-  bundleSizeMinGzipKB: 84.6,
-  bundlePhobiaUrl: "https://bundlephobia.com/package/simple-table-core@3.9.9",
+  version: "4.3.4",
+  // React adapter figure, since most comparison pages that use this constant are React pages.
+  bundleSizeMinGzip: SIMPLE_TABLE_SIZES.react,
+  bundleSizeMinGzipKB: SIMPLE_TABLE_SIZES.reactKB,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/@simple-table/react",
   pricing: {
     free: true,
     hasFreeTier: true,
@@ -46,9 +94,10 @@ export const SIMPLE_TABLE_INFO: PackageInfo = {
 export const AG_GRID_COMMUNITY_INFO: PackageInfo = {
   name: "AG Grid Community",
   npmPackage: "ag-grid-community",
-  bundleSizeMinGzip: "338.0 kB",
-  bundleSizeMinGzipKB: 338.0,
-  bundlePhobiaUrl: "https://bundlephobia.com/package/ag-grid-community",
+  // Measured ag-grid-react + AllCommunityModule, 36.3.
+  bundleSizeMinGzip: "~349 kB",
+  bundleSizeMinGzipKB: 349,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/ag-grid-community",
   pricing: {
     free: true,
   },
@@ -58,10 +107,10 @@ export const AG_GRID_COMMUNITY_INFO: PackageInfo = {
 export const AG_GRID_ENTERPRISE_INFO: PackageInfo = {
   name: "AG Grid Enterprise",
   npmPackage: "ag-grid-enterprise",
-  // Bundlephobia measures the enterprise package including its community dependency.
-  bundleSizeMinGzip: "665.4 kB",
-  bundleSizeMinGzipKB: 665.4,
-  bundlePhobiaUrl: "https://bundlephobia.com/package/ag-grid-enterprise",
+  // Measured ag-grid-react + AllEnterpriseModule, 36.3 (includes community).
+  bundleSizeMinGzip: "~787 kB",
+  bundleSizeMinGzipKB: 787,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/ag-grid-enterprise",
   pricing: {
     free: false,
     paidTier: {
@@ -74,17 +123,18 @@ export const AG_GRID_ENTERPRISE_INFO: PackageInfo = {
   officialWebsite: "https://www.ag-grid.com/license-pricing",
 };
 
-/** Typical AG Grid Enterprise install size (enterprise package on Bundlephobia). */
-export const AG_GRID_TOTAL_SIZE = "665.4 kB";
-export const AG_GRID_TOTAL_SIZE_KB = 665.4;
+/** AG Grid Enterprise with all modules in a React test build (includes community). */
+export const AG_GRID_TOTAL_SIZE = "~787 kB";
+export const AG_GRID_TOTAL_SIZE_KB = 787;
 
 // TanStack Table
 export const TANSTACK_TABLE_INFO: PackageInfo = {
   name: "TanStack Table",
   npmPackage: "@tanstack/react-table",
-  bundleSizeMinGzip: "14.6 kB",
-  bundleSizeMinGzipKB: 14.6,
-  bundlePhobiaUrl: "https://bundlephobia.com/package/@tanstack/react-table",
+  // Measured v9.3 headless: sorting, filtering, pagination features; no UI or virtualization.
+  bundleSizeMinGzip: "~15 kB",
+  bundleSizeMinGzipKB: 15,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/@tanstack/react-table",
   pricing: {
     free: true,
   },
@@ -95,9 +145,10 @@ export const TANSTACK_TABLE_INFO: PackageInfo = {
 export const HANDSONTABLE_INFO: PackageInfo = {
   name: "Handsontable",
   npmPackage: "handsontable",
-  bundleSizeMinGzip: "286.2 kB",
-  bundleSizeMinGzipKB: 286.2,
-  bundlePhobiaUrl: "https://bundlephobia.com/package/handsontable",
+  // Measured 19.0 with registerAllModules + React wrapper.
+  bundleSizeMinGzip: "~738 kB",
+  bundleSizeMinGzipKB: 738,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/handsontable",
   pricing: {
     free: false,
     paidTier: {
@@ -113,22 +164,24 @@ export const HANDSONTABLE_INFO: PackageInfo = {
 export const MATERIAL_REACT_TABLE_INFO: PackageInfo = {
   name: "Material React Table",
   npmPackage: "material-react-table",
-  bundleSizeMinGzip: "57.1 kB",
-  bundleSizeMinGzipKB: 57.1,
-  bundlePhobiaUrl: "https://bundlephobia.com/package/material-react-table",
+  // Measured 3.2 including the MUI and Emotion code it pulls in.
+  bundleSizeMinGzip: "~264 kB",
+  bundleSizeMinGzipKB: 264,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/material-react-table",
   pricing: {
     free: true,
   },
   officialWebsite: "https://www.material-react-table.com",
 };
 
-// Ant Design Table — size is the full `antd` package (design system), not table-only
+// Ant Design Table
 export const ANT_DESIGN_TABLE_INFO: PackageInfo = {
   name: "Ant Design Table",
   npmPackage: "antd",
-  bundleSizeMinGzip: "428.0 kB",
-  bundleSizeMinGzipKB: 428.0,
-  bundlePhobiaUrl: "https://bundlephobia.com/package/antd",
+  // Measured 6.7 Table component only (tree-shaken), not the whole antd package.
+  bundleSizeMinGzip: "~212 kB",
+  bundleSizeMinGzipKB: 212,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/antd",
   pricing: {
     free: true,
   },
@@ -139,9 +192,10 @@ export const ANT_DESIGN_TABLE_INFO: PackageInfo = {
 export const SYNCFUSION_GRID_INFO: PackageInfo = {
   name: "Syncfusion DataGrid",
   npmPackage: "@syncfusion/ej2-grids",
-  bundleSizeMinGzip: "760.0 kB",
-  bundleSizeMinGzipKB: 760.0,
-  bundlePhobiaUrl: "https://bundlephobia.com/package/@syncfusion/ej2-grids",
+  // Measured 35.2 React grid with Page, Sort, Filter modules.
+  bundleSizeMinGzip: "~1.1 MB",
+  bundleSizeMinGzipKB: 1125,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/@syncfusion/ej2-grids",
   pricing: {
     free: false,
     cost: "Custom quote",
@@ -154,9 +208,10 @@ export const SYNCFUSION_GRID_INFO: PackageInfo = {
 export const TABULATOR_INFO: PackageInfo = {
   name: "Tabulator",
   npmPackage: "tabulator-tables",
-  bundleSizeMinGzip: "99.9 kB",
-  bundleSizeMinGzipKB: 99.9,
-  bundlePhobiaUrl: "https://bundlephobia.com/package/tabulator-tables",
+  // Measured 6.7 TabulatorFull, vanilla JS.
+  bundleSizeMinGzip: "~106 kB",
+  bundleSizeMinGzipKB: 106,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/tabulator-tables",
   pricing: {
     free: true,
   },
@@ -167,25 +222,28 @@ export const TABULATOR_INFO: PackageInfo = {
 export const REACT_TABULATOR_INFO: PackageInfo = {
   name: "React Tabulator",
   npmPackage: "react-tabulator",
-  bundleSizeMinGzip: "4.3 kB",
-  bundleSizeMinGzipKB: 4.3,
-  bundlePhobiaUrl: "https://bundlephobia.com/package/react-tabulator",
+  // Measured 0.21 wrapper on top of tabulator-tables.
+  bundleSizeMinGzip: "~7 kB",
+  bundleSizeMinGzipKB: 7,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/react-tabulator",
   pricing: {
     free: true,
   },
   officialWebsite: "http://tabulator.info/docs/5.5/frameworks#react",
 };
 
-export const TABULATOR_TOTAL_SIZE = "104.2 kB";
-export const TABULATOR_TOTAL_SIZE_KB = 104.2;
+/** react-tabulator plus tabulator-tables in a React test build. */
+export const TABULATOR_TOTAL_SIZE = "~113 kB";
+export const TABULATOR_TOTAL_SIZE_KB = 113;
 
 // ka-table
 export const KA_TABLE_INFO: PackageInfo = {
   name: "ka-table",
   npmPackage: "ka-table",
-  bundleSizeMinGzip: "60 kB",
-  bundleSizeMinGzipKB: 60,
-  bundlePhobiaUrl: "https://bundlephobia.com/package/ka-table",
+  // Measured 13.0.
+  bundleSizeMinGzip: "~31 kB",
+  bundleSizeMinGzipKB: 31,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/ka-table",
   pricing: {
     free: true,
   },
@@ -196,9 +254,10 @@ export const KA_TABLE_INFO: PackageInfo = {
 export const MANTINE_DATATABLE_INFO: PackageInfo = {
   name: "Mantine DataTable",
   npmPackage: "mantine-datatable",
-  bundleSizeMinGzip: "95 kB",
-  bundleSizeMinGzipKB: 95,
-  bundlePhobiaUrl: "https://bundlephobia.com/package/mantine-datatable",
+  // Measured 9.8 including the @mantine/core code it pulls in.
+  bundleSizeMinGzip: "~81 kB",
+  bundleSizeMinGzipKB: 81,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/mantine-datatable",
   pricing: {
     free: true,
   },
@@ -209,9 +268,10 @@ export const MANTINE_DATATABLE_INFO: PackageInfo = {
 export const MUI_DATATABLES_INFO: PackageInfo = {
   name: "MUI-Datatables",
   npmPackage: "mui-datatables",
-  bundleSizeMinGzip: "88 kB",
-  bundleSizeMinGzipKB: 88,
-  bundlePhobiaUrl: "https://bundlephobia.com/package/mui-datatables",
+  // Measured 4.3 including the MUI code it pulls in.
+  bundleSizeMinGzip: "~234 kB",
+  bundleSizeMinGzipKB: 234,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/mui-datatables",
   pricing: {
     free: true,
   },
@@ -222,9 +282,10 @@ export const MUI_DATATABLES_INFO: PackageInfo = {
 export const REACT_DATA_TABLE_COMPONENT_INFO: PackageInfo = {
   name: "React Data Table Component",
   npmPackage: "react-data-table-component",
-  bundleSizeMinGzip: "94 kB",
-  bundleSizeMinGzipKB: 94,
-  bundlePhobiaUrl: "https://bundlephobia.com/package/react-data-table-component",
+  // Measured 8.13.
+  bundleSizeMinGzip: "~40 kB",
+  bundleSizeMinGzipKB: 40,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/react-data-table-component",
   pricing: {
     free: true,
   },
@@ -235,9 +296,10 @@ export const REACT_DATA_TABLE_COMPONENT_INFO: PackageInfo = {
 export const REACT_TABLE_LIBRARY_INFO: PackageInfo = {
   name: "React Table Library",
   npmPackage: "@table-library/react-table-library",
-  bundleSizeMinGzip: "28 kB",
-  bundleSizeMinGzipKB: 28,
-  bundlePhobiaUrl: "https://bundlephobia.com/package/@table-library/react-table-library",
+  // Measured 4.1 compact table + sort, including Emotion.
+  bundleSizeMinGzip: "~23 kB",
+  bundleSizeMinGzipKB: 23,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/@table-library/react-table-library",
   pricing: {
     free: true,
   },
@@ -248,9 +310,10 @@ export const REACT_TABLE_LIBRARY_INFO: PackageInfo = {
 export const RSUITE_TABLE_INFO: PackageInfo = {
   name: "RSuite Table",
   npmPackage: "rsuite-table",
-  bundleSizeMinGzip: "102 kB",
-  bundleSizeMinGzipKB: 102,
-  bundlePhobiaUrl: "https://bundlephobia.com/package/rsuite-table",
+  // Measured 5.19.
+  bundleSizeMinGzip: "~43 kB",
+  bundleSizeMinGzipKB: 43,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/rsuite-table",
   pricing: {
     free: true,
   },
@@ -304,7 +367,7 @@ export const SMART_GRID_INFO: PackageInfo = {
 // Helper function to get total bundle size
 export function getTotalBundleSize(packages: PackageInfo[]): string {
   const totalKB = packages.reduce((sum, pkg) => sum + pkg.bundleSizeMinGzipKB, 0);
-  return `${totalKB.toFixed(1)} kB`;
+  return `~${Math.round(totalKB)} kB`;
 }
 
 // Helper function to get pricing info

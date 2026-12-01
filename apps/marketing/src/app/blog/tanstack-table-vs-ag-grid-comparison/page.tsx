@@ -66,7 +66,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "Is there a free alternative that already includes a UI?",
     answer:
-      "Yes. Simple Table is an MIT-licensed React data grid that ships a complete UI plus virtualization, column pinning, row grouping, and inline editing in roughly 84.6 kB. It's free for everyone under the MIT license; Pro is optional support. You get AG Grid-style features without building the UI yourself like with TanStack Table.",
+      "Yes. Simple Table is an MIT-licensed React data grid that ships a complete UI plus virtualization, column pinning, row grouping, and inline editing, with about half the JavaScript of AG Grid Community in our React test build. It's free for everyone under the MIT license; Pro is optional support. You get AG Grid-style features without building the UI yourself like with TanStack Table.",
   },
 ];
 
@@ -557,7 +557,7 @@ export default function TanStackVsAgGridPage() {
                       {AG_GRID_COMMUNITY_INFO.bundleSizeMinGzip}
                     </div>
                     <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                      ~23× TanStack · ~4× Simple Table
+                      ~23× TanStack · ~2× Simple Table
                     </div>
                   </div>
                   <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-green-200 dark:border-green-700">
@@ -585,8 +585,9 @@ export default function TanStackVsAgGridPage() {
                       className="text-green-500 mt-1 shrink-0"
                     />
                     <span>
-                      <strong>TanStack Table:</strong> Lightweight but you need to add UI code (adds
-                      ~10-20KB) and virtualization libraries (~5-10KB). Real-world total: ~30KB.
+                      <strong>TanStack Table:</strong> Lightweight but you build the UI yourself. In our
+                      test build, TanStack Table plus TanStack Virtual came to about 26 kB before
+                      your own styling and components.
                     </span>
                   </li>
                   <li className="flex items-start gap-2">

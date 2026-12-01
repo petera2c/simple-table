@@ -19,30 +19,30 @@ const SimpleTableVsAntDesignContent = () => {
         href={ANT_DESIGN_TABLE_INFO.bundlePhobiaUrl}
         target="_blank"
       >
-        entire Ant Design ecosystem ({ANT_DESIGN_TABLE_INFO.bundleSizeMinGzip} minified + gzipped)
+        Ant Design internals the Table depends on ({ANT_DESIGN_TABLE_INFO.bundleSizeMinGzip} gzipped for the Table import alone, in our React test build)
       </Link>
-      . For many teams, this raises a critical question: is the visual consistency worth the massive
-      bundle size impact, especially when the table component itself lacks many advanced data grid
+      . For many teams, this raises a critical question: is the visual consistency worth adopting a
+      design system, especially when the table component itself lacks many advanced data grid
       features?{" "}
       <Text className="text-lg text-inherit" strong>
         Simple Table
       </Text>{" "}
-      offers a different philosophy entirely. At just{" "}
+      offers a different philosophy entirely. At{" "}
       <Link
         className="text-[length:inherit]"
         href={SIMPLE_TABLE_INFO.bundlePhobiaUrl}
         target="_blank"
       >
-        {SIMPLE_TABLE_INFO.bundleSizeMinGzip} (minified + gzipped)
+        {SIMPLE_TABLE_INFO.bundleSizeMinGzip} (gzipped, in our React test build)
       </Link>
-      , it delivers more data grid functionality than Ant Design Table while being much smaller. But
+      , it delivers more data grid functionality than Ant Design Table with about 15% less JavaScript. But
       the choice isn't just about file size—it's about architectural decisions that affect your
       entire application's performance, from initial load times to runtime memory usage. This
       comparison examines whether you can achieve both design consistency AND performance by
       choosing Simple Table (official adapters for {SIMPLE_TABLE_FRAMEWORKS_SHORT}), even within Ant
       Design projects. We'll explore styling strategies,
       bundle optimization techniques, and help you determine whether Ant Design Table's framework
-      integration justifies its massive overhead for your specific use case.
+      integration justifies adopting the design system for your specific use case.
     </>
   );
 
@@ -60,7 +60,7 @@ const SimpleTableVsAntDesignContent = () => {
           href={SIMPLE_TABLE_INFO.bundlePhobiaUrl}
           target="_blank"
         >
-          {SIMPLE_TABLE_INFO.bundleSizeMinGzip} (minified + gzipped)
+          {SIMPLE_TABLE_INFO.bundleSizeMinGzip} (gzipped, in our React test build)
         </Link>{" "}
         bundle size, it offers a great balance of features and performance.
       </Text>
@@ -76,7 +76,7 @@ const SimpleTableVsAntDesignContent = () => {
           href={ANT_DESIGN_TABLE_INFO.bundlePhobiaUrl}
           target="_blank"
         >
-          full framework ({ANT_DESIGN_TABLE_INFO.bundleSizeMinGzip} minified + gzipped)
+          antd internals it pulls in ({ANT_DESIGN_TABLE_INFO.bundleSizeMinGzip} gzipped for the Table, in our React test build)
         </Link>{" "}
         and requires additional customization for complex use cases.
       </Text>
@@ -106,7 +106,7 @@ const SimpleTableVsAntDesignContent = () => {
             href={ANT_DESIGN_TABLE_INFO.bundlePhobiaUrl}
             target="_blank"
           >
-            {ANT_DESIGN_TABLE_INFO.bundleSizeMinGzip} (minified + gzipped)
+            {ANT_DESIGN_TABLE_INFO.bundleSizeMinGzip} (gzipped, in our React test build)
           </Link>
         ),
       }}

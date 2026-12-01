@@ -163,7 +163,7 @@ export default function BestReactTableLibraries2026Page() {
               <li className="flex items-start gap-2">
                 <FontAwesomeIcon icon={faCheckCircle} className="text-green-500 mt-1 shrink-0" />
                 <span>
-                  <strong>Bundle:</strong> Prefer smaller min+gzip when features are comparable.
+                  <strong>Bundle:</strong> Prefer less gzipped JavaScript when features are comparable.
                 </span>
               </li>
             </ul>
@@ -394,8 +394,8 @@ function ProductTable() {
               The Rankings: Our Top React Table Picks
             </h2>
             <p className="mb-4 text-gray-700 dark:text-gray-300 text-sm">
-              Skim the field, then dig into each pick below. Bundle sizes are min+gzip from
-              Bundlephobia where available.
+              Skim the field, then dig into each pick below. Bundle sizes are the gzipped JavaScript each library added
+              to a React test app in December 2026 (React itself not counted).
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -480,7 +480,7 @@ function ProductTable() {
                     </td>
                     <td className="p-3 text-green-600 dark:text-green-400">MIT</td>
                     <td className="p-3 text-green-600 dark:text-green-400">Yes</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">~15 kB</td>
+                    <td className="p-3 text-gray-700 dark:text-gray-300">~24 kB</td>
                     <td className="p-3 text-gray-700 dark:text-gray-300">Huge datasets</td>
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
@@ -489,7 +489,7 @@ function ProductTable() {
                     </td>
                     <td className="p-3 text-green-600 dark:text-green-400">MIT</td>
                     <td className="p-3 text-red-600 dark:text-red-400">Primitives</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">~27 kB</td>
+                    <td className="p-3 text-gray-700 dark:text-gray-300">~11 kB (Table only)</td>
                     <td className="p-3 text-gray-700 dark:text-gray-300">DIY virtualization</td>
                   </tr>
                 </tbody>

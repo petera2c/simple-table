@@ -78,7 +78,7 @@ export default function Page() {
         { href: "/frameworks/svelte", label: "Svelte integration hub" },
       ]}
       ctaTitle="Add column pinning to your Svelte grid"
-      ctaDescription="Simple Table for Svelte ships left/right pinning, virtualization, and grouping in one MIT-licensed package—84.6 kB gzipped, Svelte 5 runes ready."
+      ctaDescription="Simple Table for Svelte ships left/right pinning, virtualization, and grouping in one MIT-licensed package, Svelte 5 runes ready."
       docsHref="/docs/column-pinning"
     />
   );

@@ -19,7 +19,7 @@ import { SEO_STRINGS } from "@/constants/strings/seo";
 import BlogLayout from "@/components/BlogLayout";
 import CallToActionCard from "@/components/CallToActionCard";
 import { SIMPLE_TABLE_FRAMEWORKS_SHORT } from "@/constants/frameworkIntegrationHub";
-import { SIMPLE_TABLE_INFO, DEVEXTREME_GRID_INFO } from "@/constants/packageInfo";
+import { SIMPLE_TABLE_INFO } from "@/constants/packageInfo";
 import { SIMPLE_TABLE_SOFTWARE_COST, SIMPLE_TABLE_PRICING } from "@/constants/simpleTablePricing";
 import Link from "next/link";
 
@@ -68,7 +68,7 @@ export default function DevExtremeGridVsSimpleTablePage() {
 
         <p className="text-lg max-w-3xl mx-auto text-center text-gray-700 dark:text-gray-300">
           DevExtreme React Grid (by DevExpress) costs $899/year with 80+ premium components and
-          enterprise support. Simple Table is free for everyone (MIT) at 84.6 kB with zero dependencies. This
+          enterprise support. Simple Table is free for everyone (MIT) with no third-party dependencies. This
           comparison helps you decide if premium features justify the annual cost.
         </p>
         <p className="text-base max-w-3xl mx-auto text-center text-gray-600 dark:text-gray-400 mt-4">
@@ -122,8 +122,8 @@ export default function DevExtremeGridVsSimpleTablePage() {
               <p className="mb-4 text-gray-700 dark:text-gray-300">
                 <strong>Simple Table</strong> is free for everyone
                 (MIT licensed), with an optional Pro plan ($850/month) for support and bug fixes.
-                At 84.6 kB with zero dependencies, it delivers core data grid features—virtualization,
-                sorting, filtering, pagination, grouping, column pinning—at a fraction of enterprise
+                With no third-party dependencies, it delivers core data grid features (virtualization,
+                sorting, filtering, pagination, grouping, column pinning) at a fraction of enterprise
                 costs. For broader context,{" "}
                 <Link
                   href="/blog/ag-grid-alternatives-free-react-data-grids"
@@ -911,7 +911,7 @@ export default function DevExtremeGridVsSimpleTablePage() {
                   <li>
                     ✓ PRO: optional support at $850/month (vs $4,495/year for DevExtreme 5-dev team)
                   </li>
-                  <li>✓ 84.6 kB bundle, zero dependencies</li>
+                  <li>✓ No third-party dependencies</li>
                   <li>✓ Core features (virtualization, grouping, pinning, filtering)</li>
                   <li>✓ No vendor lock-in, open-source freedom</li>
                   <li>✓ No per-developer license</li>
@@ -987,7 +987,7 @@ export default function DevExtremeGridVsSimpleTablePage() {
       {/* Call to Action */}
       <CallToActionCard
         title="Get enterprise features without enterprise pricing"
-        description={`Simple Table delivers virtualization, row grouping, column pinning, and more in ${SIMPLE_TABLE_INFO.bundleSizeMinGzip}. FREE for everyone, or optional support at $850/month. The library is free under the MIT license. Same core and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
+        description={`Simple Table delivers virtualization, row grouping, column pinning, and more. FREE for everyone, or optional support at $850/month. The library is free under the MIT license. Same core and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
         primaryButton={{
           text: "View Documentation",
           href: "/docs/installation",

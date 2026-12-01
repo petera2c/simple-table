@@ -1,0 +1,8 @@
+import { createRoot } from "react-dom/client"; import {rows} from "./_data.js"; import {useRef} from "react";
+import { useTable, tableFeatures, rowSortingFeature, rowPaginationFeature, columnFilteringFeature, createSortedRowModel, createPaginatedRowModel, createFilteredRowModel, sortFn_alphanumeric, filterFn_includesString, flexRender } from "@tanstack/react-table";
+import { useVirtualizer } from "@tanstack/react-virtual";
+const features = tableFeatures({ rowSortingFeature, rowPaginationFeature, columnFilteringFeature, sortedRowModel: createSortedRowModel(), paginatedRowModel: createPaginatedRowModel(), filteredRowModel: createFilteredRowModel(), sortFns:{alphanumeric:sortFn_alphanumeric}, filterFns:{includesString:filterFn_includesString} });
+function T(){const p=useRef(null);const t=useTable({features,data:rows,columns:[{accessorKey:"name",header:"Product"},{accessorKey:"price",header:"Price"}]});
+const rs=t.getRowModel().rows;const v=useVirtualizer({count:rs.length,getScrollElement:()=>p.current,estimateSize:()=>32});
+return <div ref={p} style={{height:400,overflow:"auto"}}><table><thead>{t.getHeaderGroups().map(g=><tr key={g.id}>{g.headers.map(h=><th key={h.id} onClick={h.column.getToggleSortingHandler()}>{flexRender(h.column.columnDef.header,h.getContext())}</th>)}</tr>)}</thead><tbody style={{height:v.getTotalSize()}}>{v.getVirtualItems().map(vi=>{const r=rs[vi.index];return <tr key={r.id}>{r.getAllCells().map(c=><td key={c.id}>{flexRender(c.column.columnDef.cell,c.getContext())}</td>)}</tr>})}</tbody></table></div>}
+createRoot(document.getElementById("r")).render(<T/>);

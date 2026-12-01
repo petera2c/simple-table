@@ -1,0 +1,6 @@
+import { createRoot } from "react-dom/client"; import {rows} from "./_data.js";
+import { useTable, tableFeatures, rowSortingFeature, rowPaginationFeature, columnFilteringFeature, createSortedRowModel, createPaginatedRowModel, createFilteredRowModel, sortFn_alphanumeric, filterFn_includesString, flexRender } from "@tanstack/react-table";
+const features = tableFeatures({ rowSortingFeature, rowPaginationFeature, columnFilteringFeature, sortedRowModel: createSortedRowModel(), paginatedRowModel: createPaginatedRowModel(), filteredRowModel: createFilteredRowModel(), sortFns:{alphanumeric:sortFn_alphanumeric}, filterFns:{includesString:filterFn_includesString} });
+function T(){const t=useTable({features,data:rows,columns:[{accessorKey:"name",header:"Product"},{accessorKey:"price",header:"Price"}]});
+return <table><thead>{t.getHeaderGroups().map(g=><tr key={g.id}>{g.headers.map(h=><th key={h.id} onClick={h.column.getToggleSortingHandler()}>{flexRender(h.column.columnDef.header,h.getContext())}</th>)}</tr>)}</thead><tbody>{t.getRowModel().rows.map(r=><tr key={r.id}>{r.getAllCells().map(c=><td key={c.id}>{flexRender(c.column.columnDef.cell,c.getContext())}</td>)}</tr>)}</tbody></table>}
+createRoot(document.getElementById("r")).render(<T/>);

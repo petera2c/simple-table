@@ -24,7 +24,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { SIMPLE_TABLE_FRAMEWORKS_SHORT } from "@/constants/frameworkIntegrationHub";
 import { trackBookACall } from "@/lib/analytics";
-import { SIMPLE_TABLE_INFO, AG_GRID_TOTAL_SIZE } from "@/constants/packageInfo";
+import { SIMPLE_TABLE_INFO, AG_GRID_COMMUNITY_INFO } from "@/constants/packageInfo";
 import { DEFAULT_EXAMPLE_PATH } from "@/constants/global";
 import ExampleLink from "@/components/ExampleLink";
 import { TECHNICAL_STRINGS } from "@/constants/strings/technical";
@@ -57,7 +57,7 @@ export default function FAQSection() {
               {
                 icon: faTable,
                 question: "What is Simple Table?",
-                answer: `Simple Table is a lightweight data grid (${SIMPLE_TABLE_INFO.bundleSizeMinGzip}). Free and MIT licensed, with optional paid support from the people who build it. Works with React, Angular, Vue, Svelte, Solid, and vanilla JS.`,
+                answer: `Simple Table is a data grid. Free and MIT licensed, with optional paid support from the people who build it. Works with React, Angular, Vue, Svelte, Solid, and vanilla JS.`,
               },
               {
                 icon: faDownload,
@@ -152,7 +152,7 @@ export default function FAQSection() {
               {
                 icon: faGaugeHigh,
                 question: "How does it perform with large datasets?",
-                answer: `Simple Table uses virtual scrolling to render only visible rows, allowing smooth performance with 100,000+ rows. The tiny ${SIMPLE_TABLE_INFO.bundleSizeMinGzip} bundle size means fast initial load times. We've optimized rendering, sorting, and filtering to handle enterprise-scale data without lag or memory issues.`,
+                answer: `Simple Table uses virtual scrolling to render only visible rows, allowing smooth performance with 100,000+ rows. We've optimized rendering, sorting, and filtering to handle enterprise-scale data without lag or memory issues.`,
               },
               {
                 icon: faMobileAlt,
@@ -207,7 +207,7 @@ export default function FAQSection() {
               {
                 icon: faTable,
                 question: "How does Simple Table compare to AG Grid?",
-                answer: `Simple Table is much lighter (${SIMPLE_TABLE_INFO.bundleSizeMinGzip} vs ${AG_GRID_TOTAL_SIZE}) and completely free for most use cases. While AG Grid has more enterprise features, Simple Table provides all essential data grid functionality (editing, sorting, filtering, grouping, custom renderers) without licensing costs or bundle bloat. Perfect for teams who need 90% of the features at 1% of the size and cost.`,
+                answer: `Simple Table adds about half as much JavaScript as AG Grid Community in our React test build (${SIMPLE_TABLE_INFO.bundleSizeMinGzip} vs ${AG_GRID_COMMUNITY_INFO.bundleSizeMinGzip} gzipped) and completely free for most use cases. While AG Grid has more enterprise features, Simple Table provides all essential data grid functionality (editing, sorting, filtering, grouping, custom renderers) without licensing costs or bundle bloat. Perfect for teams who need 90% of the features at 1% of the size and cost.`,
               },
               {
                 icon: faColumns,

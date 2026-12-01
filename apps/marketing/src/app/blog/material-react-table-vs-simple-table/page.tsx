@@ -22,7 +22,6 @@ import { SIMPLE_TABLE_FRAMEWORKS_SHORT } from "@/constants/frameworkIntegrationH
 import {
   SIMPLE_TABLE_INFO,
   MATERIAL_REACT_TABLE_INFO,
-  TANSTACK_TABLE_INFO,
 } from "@/constants/packageInfo";
 import Link from "next/link";
 
@@ -172,13 +171,13 @@ export default function MaterialReactTableVsSimpleTablePage() {
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
                     <td className="p-3 font-medium text-gray-900 dark:text-gray-100">
-                      Bundle Size (min+gzip)
-                    </td>
-                    <td className="p-3 text-green-600 dark:text-green-400 font-bold">
-                      {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip}*
+                      Bundle Size (gzipped JS)
                     </td>
                     <td className="p-3 text-amber-600 dark:text-amber-400">
-                      {SIMPLE_TABLE_INFO.bundleSizeMinGzip}
+                      {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip}*
+                    </td>
+                    <td className="p-3 text-green-600 dark:text-green-400 font-bold">
+                      {SIMPLE_TABLE_INFO.bundleSizeMinGzip}*
                     </td>
                   </tr>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
@@ -193,7 +192,7 @@ export default function MaterialReactTableVsSimpleTablePage() {
                   <tr className="border-b border-gray-200 dark:border-gray-700">
                     <td className="p-3 font-medium text-gray-900 dark:text-gray-100">Based On</td>
                     <td className="p-3 text-gray-700 dark:text-gray-300">
-                      TanStack Table ({TANSTACK_TABLE_INFO.bundleSizeMinGzip})
+                      TanStack Table
                     </td>
                     <td className="p-3 text-gray-700 dark:text-gray-300">Custom-built</td>
                   </tr>
@@ -219,8 +218,9 @@ export default function MaterialReactTableVsSimpleTablePage() {
             </div>
 
             <div className="mt-4 text-xs text-gray-600 dark:text-gray-400">
-              *Material React Table bundle size excludes Material-UI core dependencies (~150KB
-              additional)
+              *Gzipped JS added to a React app in our December 2026 test build (React itself not
+              counted). The Material React Table figure includes the MUI, Emotion and TanStack code
+              it pulls in. Method on our benchmarks page.
             </div>
           </div>
         </section>
@@ -243,42 +243,16 @@ export default function MaterialReactTableVsSimpleTablePage() {
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
                   Material React Table: The Dependency Stack
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                  <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-blue-200 dark:border-blue-700">
-                    <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">
-                      Material React Table
-                    </div>
-                    <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                      {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip}
-                    </div>
-                  </div>
-                  <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-blue-200 dark:border-blue-700">
-                    <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">
-                      TanStack Table (required)
-                    </div>
-                    <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                      {TANSTACK_TABLE_INFO.bundleSizeMinGzip}
-                    </div>
-                  </div>
-                  <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-blue-200 dark:border-blue-700">
-                    <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">
-                      Material-UI Core
-                    </div>
-                    <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                      ~150KB
-                    </div>
-                  </div>
-                </div>
                 <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border-2 border-blue-300 dark:border-blue-700">
                   <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">
-                    Total (if not using MUI)
+                    MRT + TanStack Table + MUI + Emotion (new app, no MUI yet)
                   </div>
                   <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">
-                    ~217KB min+gzip
+                    {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip} gzipped
                   </div>
                   <div className="text-xs text-gray-600 dark:text-gray-400 mt-2">
-                    If already using Material-UI: ~{MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip} +{" "}
-                    {TANSTACK_TABLE_INFO.bundleSizeMinGzip} = ~67KB
+                    If your app already ships MUI, much of this is shared and the extra cost is
+                    lower. We did not measure that case.
                   </div>
                 </div>
                 <p className="text-sm text-gray-700 dark:text-gray-300 mt-4">
@@ -304,8 +278,9 @@ export default function MaterialReactTableVsSimpleTablePage() {
                   </div>
                 </div>
                 <p className="text-sm text-gray-700 dark:text-gray-300 mt-4">
-                  <strong>No hidden costs:</strong> What you see is what you get. No peer
-                  dependencies, no design system requirements.
+                  <strong>No design system required:</strong> no third-party peer dependencies.
+                  The stylesheet adds about 9 kB, and about 62 kB of the JS figure is
+                  react-dom/server, which @simple-table/react 4.3.4 still imports.
                 </p>
               </div>
 
@@ -314,10 +289,10 @@ export default function MaterialReactTableVsSimpleTablePage() {
                   Real-World Impact
                 </h4>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
-                  On a slow 3G connection: Material React Table stack (~217KB for new MUI apps)
-                  takes ~6-7 seconds to download. Simple Table (
-                  {SIMPLE_TABLE_INFO.bundleSizeMinGzip}) takes ~2.5 seconds. For mobile-first apps
-                  or emerging markets, this is critical.
+                  At 1.6 Mbps, the Material React Table stack ({MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip}{" "}
+                  for an app without MUI) takes about 1.3 seconds to download and Simple Table (
+                  {SIMPLE_TABLE_INFO.bundleSizeMinGzip}) about 0.9 seconds (size divided by
+                  bandwidth, not measured on a device).
                 </p>
               </div>
             </div>
@@ -601,8 +576,8 @@ export default function MaterialReactTableVsSimpleTablePage() {
                 </h4>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
                   <strong>Are you already using Material-UI?</strong> If yes, Material React Table
-                  is a natural fit. If no, ask yourself: "Am I willing to add 150KB+ of Material-UI
-                  just for tables?" For most projects, the answer is no.
+                  is a natural fit. If no, ask yourself whether you want to adopt Material-UI just for
+                  tables.
                 </p>
               </div>
             </div>
@@ -642,9 +617,9 @@ export default function MaterialReactTableVsSimpleTablePage() {
                     <strong>✓ Pro:</strong> Access to TanStack's extensive plugin ecosystem
                   </li>
                   <li>
-                    <strong>△ Neutral:</strong> Bundle includes both MRT wrapper + TanStack core (~
-                    {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip} +{" "}
-                    {TANSTACK_TABLE_INFO.bundleSizeMinGzip})
+                    <strong>△ Neutral:</strong> Bundle includes the MRT wrapper, TanStack core and
+                    MUI (about {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip.replace("~", "")} together
+                    in our test build)
                   </li>
                   <li>
                     <strong>△ Neutral:</strong> Learning curve includes understanding TanStack's
@@ -859,12 +834,12 @@ export default function MaterialReactTableVsSimpleTablePage() {
                     📱 Mobile-First Data App
                   </h4>
                   <p className="text-gray-700 dark:text-gray-300 text-sm mb-2">
-                    Building a mobile-optimized analytics app. Every KB counts for 3G users in
-                    emerging markets.
+                    Building a mobile-optimized analytics app without MUI. Bundle size matters for
+                    3G users in emerging markets.
                   </p>
                   <p className="text-sm font-semibold text-green-600 dark:text-green-400">
-                    ✅ Recommendation: <strong>Simple Table</strong> — ~2.6× smaller than the full
-                    MUI stack = faster load
+                    ✅ Recommendation: <strong>Simple Table</strong>: about 30% less JS than MRT
+                    with the MUI stack in our test build
                   </p>
                 </div>
 
@@ -925,15 +900,16 @@ export default function MaterialReactTableVsSimpleTablePage() {
                   <li className="flex items-start gap-2">
                     <span className="font-semibold">YES, using MUI everywhere:</span>
                     <span>
-                      Material React Table is a natural fit. The ~67KB cost (MRT + TanStack) is
-                      amortized across your existing MUI investment.
+                      Material React Table is a natural fit. Much of its cost is shared with your
+                      existing MUI code.
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="font-semibold">NO, not using MUI:</span>
                     <span>
-                      Simple Table gives you all features without 150KB+ of Material-UI overhead.
-                      It's ~2.6× smaller than the full MUI stack and works with any CSS framework.
+                      Simple Table gives you all features without adopting Material-UI. It was
+                      about 30% smaller than MRT with the MUI stack in our test build and works with
+                      any CSS framework.
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
@@ -951,11 +927,11 @@ export default function MaterialReactTableVsSimpleTablePage() {
                   Bundle Size Reality Check
                 </h3>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
-                  For apps not using Material-UI: Material React Table stack = ~217KB. Simple Table
-                  = {SIMPLE_TABLE_INFO.bundleSizeMinGzip}. That's about a{" "}
-                  <strong>2.6× difference</strong> versus the full stack (MRT package alone is{" "}
-                  {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip}—smaller than Simple Table). The
-                  stack comparison still matters for load time on mobile.
+                  For apps not using Material-UI, our test build measured the Material React Table
+                  stack at {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip} and Simple Table at{" "}
+                  {SIMPLE_TABLE_INFO.bundleSizeMinGzip} of gzipped JS. That is a real but modest
+                  difference (about 30%). If you already use MUI, MRT likely costs less than Simple
+                  Table.
                 </p>
               </div>
 
@@ -1020,7 +996,7 @@ export default function MaterialReactTableVsSimpleTablePage() {
       {/* Call to Action */}
       <CallToActionCard
         title="Build React tables without Material-UI overhead"
-        description={`Simple Table delivers complete data grid functionality in just ${SIMPLE_TABLE_INFO.bundleSizeMinGzip}—about 2.6× smaller than Material React Table with the full MUI stack (~217KB). Get sorting, filtering, pagination, grouping, virtualization, and more without locking into Material-UI. Same core and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
+        description={`Simple Table delivers complete data grid functionality without a design system. Get sorting, filtering, pagination, grouping, virtualization, and more without locking into Material-UI. Same core and adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}.`}
         primaryButton={{
           text: "View Documentation",
           href: "/docs/installation",

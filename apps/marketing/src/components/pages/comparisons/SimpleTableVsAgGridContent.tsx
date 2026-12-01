@@ -50,7 +50,7 @@ const SimpleVsAgGrid = () => {
       >
         Enterprise
       </Link>{" "}
-      package install, minified + gzipped), Simple Table delivers blazing-fast performance with core
+      package install, gzipped JS in our React test build), Simple Table delivers blazing-fast performance with core
       data grid
       features that rival AG Grid's Community edition—and cover many Enterprise paywalled
       capabilities—under the MIT license for any team (optional Pro support if you want it). This
@@ -89,7 +89,7 @@ const SimpleVsAgGrid = () => {
           href={SIMPLE_TABLE_INFO.bundlePhobiaUrl}
           target="_blank"
         >
-          {SIMPLE_TABLE_INFO.bundleSizeMinGzip} minified + gzipped
+          {SIMPLE_TABLE_INFO.bundleSizeMinGzip} gzipped in our React test build
         </Link>
         ). It's ideal for projects needing a simple, performant data grid without the overhead of
         enterprise features.
@@ -106,7 +106,7 @@ const SimpleVsAgGrid = () => {
         >
           Community edition
         </Link>{" "}
-        is {AG_GRID_COMMUNITY_INFO.bundleSizeMinGzip} (minified + gzipped), but several advanced
+        is {AG_GRID_COMMUNITY_INFO.bundleSizeMinGzip} (gzipped, in our React test build), but several advanced
         features (for example tree data and interactive pivot UI) require the{" "}
         <Link
           className="text-[length:inherit]"
@@ -115,7 +115,7 @@ const SimpleVsAgGrid = () => {
         >
           Enterprise edition
         </Link>{" "}
-        (typically {AG_GRID_TOTAL_SIZE} gzipped for the Enterprise package on Bundlephobia) at{" "}
+        (about {AG_GRID_TOTAL_SIZE} gzipped for Enterprise in our React test build) at{" "}
         {getPricingString(AG_GRID_ENTERPRISE_INFO)}. Bundle size and steeper learning curve make it
         better suited for complex, enterprise-level applications. Simple Table includes declarative
         matrix pivoting under the MIT license for any team.
@@ -194,7 +194,7 @@ const SimpleVsAgGrid = () => {
             >
               {AG_GRID_TOTAL_SIZE} Enterprise package
             </Link>
-            {" (minified + gzipped)"}
+            {" (gzipped, in our React test build)"}
           </>
         ),
       }}

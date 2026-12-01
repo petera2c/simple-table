@@ -47,13 +47,13 @@ const SimpleTableVsTanstackContent = () => {
         </Text>{" "}
         provides a complete solution with pre-built UI components, ready to use out of the box across{" "}
         {SIMPLE_TABLE_FRAMEWORKS_SHORT}. It's ideal for projects that need a functional data grid
-        quickly without building UI components from scratch. With a small bundle size (
+        quickly without building UI components from scratch. With the UI included (
         <Link
           className="text-[length:inherit]"
           href={SIMPLE_TABLE_INFO.bundlePhobiaUrl}
           target="_blank"
         >
-          {SIMPLE_TABLE_INFO.bundleSizeMinGzip} minified + gzipped
+          {SIMPLE_TABLE_INFO.bundleSizeMinGzip} gzipped in our React test build
         </Link>
         ) and comprehensive features, it's great for most table needs where you want to focus on
         your application logic rather than building UI components.
@@ -69,7 +69,7 @@ const SimpleTableVsTanstackContent = () => {
           rel="noopener noreferrer"
           className="text-blue-600 dark:text-blue-400 hover:underline"
         >
-          {TANSTACK_TABLE_INFO.bundleSizeMinGzip} minified + gzipped
+          {TANSTACK_TABLE_INFO.bundleSizeMinGzip} gzipped in our React test build
         </a>
         ) that gives you complete control over your table's UI. It provides hooks and utilities to
         handle table logic, but you'll need to build all UI components yourself. It's perfect for
@@ -131,7 +131,7 @@ const SimpleTableVsTanstackContent = () => {
               rel="noopener noreferrer"
               className="text-blue-600 hover:underline"
             >
-              {TANSTACK_TABLE_INFO.bundleSizeMinGzip} (minified + gzipped)
+              {TANSTACK_TABLE_INFO.bundleSizeMinGzip} (gzipped, in our React test build)
             </a>
             {" + custom UI implementation"}
           </>
