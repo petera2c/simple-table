@@ -30,7 +30,7 @@ export default function Page() {
     <CompetitorBlogLayout
       slug={simpleTableVsPrimeNgTablePost.slug}
       title={simpleTableVsPrimeNgTablePost.title}
-      subtitle="PrimeNG Table is great if you already use PrimeNG. If you're pulling in PrimeNG just for the table, Simple Table for Angular is a smaller, focused alternative—same virtualization, pinning, grouping, and editing, free for everyone (MIT)."
+      subtitle="PrimeNG Table is great if you already use PrimeNG. If you're pulling in PrimeNG just for the table, Simple Table for Angular is a smaller, focused alternative with virtualization, pinning, grouping, and editing built in, free for everyone (MIT)."
       competitorName="PrimeNG Table"
       framework="angular"
       heroBadges={["Comparison", "Bundle size", "Decision Guide"]}
@@ -42,10 +42,9 @@ export default function Page() {
         "This article compares Simple Table for Angular against PrimeNG Table on bundle size, virtualization, grouping, editing, and developer experience so you can decide if a focused grid is the better trade.",
       ]}
       comparisonRows={[
-        { feature: "License", competitor: { value: "MIT (with paid Pro)", tone: "neutral" }, simpleTable: { value: "MIT", tone: "good" } },
-        { feature: "Bundle size (gzipped)", competitor: { value: "200–400+ kB (suite + theme + icons)", tone: "bad" }, simpleTable: { value: "84.6 kB", tone: "good" } },
+        { feature: "License", competitor: { value: "PrimeUI License since v22 (free Community tier for small teams, paid otherwise)", tone: "neutral" }, simpleTable: { value: "MIT", tone: "good" } },
+        { feature: "Bundle size (gzipped)", competitor: { value: "~164 kB (p-table + Aura theme, our test build)", tone: "bad" }, simpleTable: { value: "~111 kB (JS + CSS, same test)", tone: "good" } },
         { feature: "Standalone components", competitor: { value: "Yes (Angular 17+)", tone: "good" }, simpleTable: { value: "First-class", tone: "good" } },
-        { feature: "Signals-native API", competitor: { value: "Partial", tone: "neutral" }, simpleTable: { value: "Yes", tone: "good" } },
         { feature: "Row + column virtualization", competitor: { value: "Yes (virtualScroll)", tone: "good" }, simpleTable: { value: "Yes (built-in)", tone: "good" } },
         { feature: "Column pinning (frozen columns)", competitor: { value: "Yes", tone: "good" }, simpleTable: { value: "Yes", tone: "good" } },
         { feature: "Row grouping with aggregations", competitor: { value: "Manual", tone: "neutral" }, simpleTable: { value: "Built-in", tone: "good" } },
@@ -68,7 +67,7 @@ export default function Page() {
           items: [
             "PrimeNG Table is your only PrimeNG component—you can drop the rest.",
             "Bundle size is a top-3 NFR.",
-            "You want signals-native ergonomics and modern Angular patterns.",
+            "You want a focused Angular table without pulling in a full UI suite.",
             "You want grouping with aggregations and inline editing without slot gymnastics.",
             "You also build React / Vue / Svelte / Solid surfaces and want a shared engine.",
           ],
@@ -87,14 +86,14 @@ export default function Page() {
           title: "PrimeNG used only for the data grid",
           body: "You added PrimeNG specifically for p-table, kept everything else native or Material.",
           recommendation: "simpleTable",
-          recommendationLabel: "Switch to Simple Table—you'll cut 200–400 kB of suite + theme + icons.",
+          recommendationLabel: "Switch to Simple Table: in our test build it was about 50 kB smaller than p-table with the Aura theme.",
         },
         {
           emoji: "🚀",
           title: "New Angular 19 app, lean by default",
-          body: "Greenfield, signals everywhere, want minimum runtime overhead.",
+          body: "Greenfield Angular app, want a small focused table without a UI suite.",
           recommendation: "simpleTable",
-          recommendationLabel: "Pick Simple Table for Angular—84.6 kB and idiomatic signals.",
+          recommendationLabel: "Pick Simple Table for Angular: about 111 kB gzipped, MIT, no design system required.",
         },
         {
           emoji: "🏗️",
@@ -107,7 +106,7 @@ export default function Page() {
       faqs={[
         { question: "Can I keep PrimeNG and add Simple Table just for some screens?", answer: "Yes. Many teams keep PrimeNG for forms / dialogs and switch only the data grid to Simple Table when bundle size matters on that route." },
         { question: "Does Simple Table support PrimeNG-style row expansion?", answer: "Yes. Row grouping, expandable rows, and tree data are all built-in." },
-        { question: "What about PrimeNG Pro features?", answer: "PrimeNG's Pro tier mainly adds a few advanced components and themes. The core p-table features (sort, virtualization, frozen columns) are MIT in PrimeNG and MIT-licensed in Simple Table (free for everyone)." },
+        { question: "Is PrimeNG still MIT licensed?", answer: "Not since PrimeNG 22 (July 2026). It now uses the PrimeUI License and needs a license key. Individuals and small organizations (under $1M revenue, under $3M outside funding, fewer than 5 developers, and fewer than 10 employees) can use a free Community License. Other organizations need a paid Commercial License. PrimeNG 21 and earlier were MIT. Simple Table is MIT for everyone." },
       ]}
       conclusionParagraphs={[
         "PrimeNG Table is the right call when you're invested in the PrimeNG ecosystem. Simple Table for Angular wins when the data grid is your primary need and you don't want a design system tagging along.",
@@ -119,7 +118,7 @@ export default function Page() {
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}
       ctaTitle="Drop the PrimeNG runtime, keep the data grid"
-      ctaDescription="Simple Table for Angular ships virtualization, pinning, grouping, and editing in 84.6 kB gzipped—signals-native, MIT-licensed (free for everyone), no design system required."
+      ctaDescription="Simple Table for Angular ships virtualization, pinning, grouping, and editing in about 111 kB gzipped. MIT-licensed (free for everyone), no design system required."
     />
   );
 }

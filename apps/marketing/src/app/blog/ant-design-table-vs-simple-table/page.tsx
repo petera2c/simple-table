@@ -50,7 +50,7 @@ export default function AntDesignTableVsSimpleTablePage() {
       {/* Hero Section */}
       <section className="bg-linear-to-r from-blue-50 to-indigo-50 dark:from-blue-900 dark:to-indigo-900 rounded-xl p-4 md:p-8 mb-8">
         <h1 className="text-3xl md:text-4xl font-bold mb-4 text-center text-gray-900 dark:text-gray-100">
-          Ant Design Table vs Simple Table: Component Library vs Lightweight Grid
+          Ant Design Table vs Simple Table: When to Use Each
         </h1>
 
         <div className="flex justify-center mb-4 gap-2 flex-wrap">
@@ -69,9 +69,7 @@ export default function AntDesignTableVsSimpleTablePage() {
         </div>
 
         <p className="text-lg max-w-3xl mx-auto text-center text-gray-700 dark:text-gray-300">
-          Ant Design Table comes bundled with the popular Ant Design component library. Simple Table
-          is a standalone, lightweight grid. Which should you choose? This comparison breaks down
-          bundle size, features, and when to use each.
+          Ant Design Table is part of the antd suite. Simple Table is a standalone MIT grid for React, Vue, Angular and more. Compare bundle size and fit.
         </p>
         <p className="text-base max-w-3xl mx-auto text-center text-gray-600 dark:text-gray-400 mt-4">
           <strong>Simple Table</strong> pairs a shared core with official adapters for{" "}

@@ -111,13 +111,13 @@ export const mobileCompatibilityReactTablesPost: BlogPostMetadata = {
 };
 
 export const bestReactTableLibraries2026Post: BlogPostMetadata = {
-  title: "Best React Table Libraries 2026: 7 Ranked & Compared",
+  title: "Best React Table Libraries 2026 (Ranked & Compared)",
   description:
-    "The best React table libraries for 2026, updated October: Simple Table, TanStack Table v9, AG Grid 36, Handsontable, Material React Table, and more, compared on license, bundle size, and fit.",
+    "Best React table library picks for 2026: Simple Table, TanStack Table, AG Grid, and more compared on license, bundle size, UI completeness, and fit.",
   slug: "best-react-table-libraries-2026",
   tags: ["react", "comparison", "alternatives"],
   createdAt: "2025-10-07",
-  updatedAt: "2026-10-28",
+  updatedAt: "2026-12-01",
 };
 
 export const customFooterRenderersPost: BlogPostMetadata = {
@@ -192,13 +192,13 @@ export const simpleTableMitLicensePost: BlogPostMetadata = {
 };
 
 export const agGridPricing2026Post: BlogPostMetadata = {
-  title: "AG Grid License & Pricing 2026: Community vs Enterprise",
+  title: "AG Grid License Pricing 2026: What It Costs & Who Pays",
   description:
-    "AG Grid Enterprise costs $999 per developer as a perpetual license with 1 year of updates. Community is free under MIT. See what each tier includes and who needs a license.",
+    "AG Grid Enterprise starts at $999 per developer (perpetual). Community is free under MIT. What needs Enterprise, who needs a license, team costs.",
   slug: "ag-grid-pricing-license-breakdown-2026",
   tags: ["react", "ag-grid", "pricing", "comparison"],
   createdAt: "2025-11-22",
-  updatedAt: "2026-10-29",
+  updatedAt: "2026-11-30",
 };
 
 export const tanstackVsSimpleTablePost: BlogPostMetadata = {
@@ -261,12 +261,12 @@ export const reactPivotTablePost: BlogPostMetadata = {
 };
 
 export const antDesignTableVsSimpleTablePost: BlogPostMetadata = {
-  title: "Ant Design Table vs Simple Table: Component Library vs Lightweight Grid",
-  description: `Ant Design Table comes with the Ant Design ecosystem. Simple Table is standalone and lightweight with official adapters for ${SIMPLE_TABLE_FRAMEWORKS_SHORT}. Compare bundle size, features, styling flexibility, and when to use each for your React app.`,
+  title: "Ant Design Table vs Simple Table: When to Use Each",
+  description: `Ant Design Table is part of the antd suite. Simple Table is a standalone MIT grid for React, Vue, Angular and more. Compare bundle size and fit.`,
   slug: "ant-design-table-vs-simple-table",
   tags: ["react", "comparison"],
   createdAt: "2025-12-01",
-  updatedAt: "2025-12-01",
+  updatedAt: "2026-11-30",
 };
 
 export const reactTreeDataHierarchicalPost: BlogPostMetadata = {
@@ -538,13 +538,13 @@ export const simpleTableVsNgxDatatablePost: BlogPostMetadata = {
 };
 
 export const simpleTableVsPrimeNgTablePost: BlogPostMetadata = {
-  title: "Simple Table vs PrimeNG Table: Lightweight Angular Data Grid Comparison",
+  title: "PrimeNG Table Alternative: Free MIT Angular Data Grid",
   description:
-    "PrimeNG Table is great if you already use PrimeNG. Simple Table for Angular is a smaller, focused alternative when DataTable is your only PrimeNG component—same virtualization, pinning, grouping, and editing, free for everyone (MIT).",
+    "PrimeNG 22 is no longer MIT; larger teams need a paid license. Simple Table for Angular is MIT and standalone, with virtualization, pinning, grouping.",
   slug: "simple-table-vs-primeng-table",
   tags: ["angular", "comparison", "alternatives"],
   createdAt: "2026-04-26",
-  updatedAt: "2026-04-26",
+  updatedAt: "2026-11-30",
 };
 
 export const simpleTableVsAngularMaterialTablePost: BlogPostMetadata = {
