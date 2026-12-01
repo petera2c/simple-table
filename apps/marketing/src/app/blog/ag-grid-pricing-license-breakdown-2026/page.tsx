@@ -67,7 +67,7 @@ export default function AgGridPricingPage() {
           AG Grid License Pricing 2026: What It Costs &amp; Who Pays
         </h1>
         <p className="text-lg max-w-3xl mx-auto text-center text-gray-700 dark:text-gray-300">
-          AG Grid license cost: Enterprise $999/developer perpetual, Community free MIT. What features need Enterprise, who needs a license, team costs.
+          AG Grid Enterprise starts at $999 per developer (perpetual). Community is free under MIT. What needs Enterprise, who needs a license, team costs.
         </p>
         <p className="text-sm text-center text-gray-500 dark:text-gray-400 mt-3">
           Prices checked against ag-grid.com on {LAST_CHECKED}. Always confirm on the{" "}

@@ -69,7 +69,7 @@ export default function AntDesignTableVsSimpleTablePage() {
         </div>
 
         <p className="text-lg max-w-3xl mx-auto text-center text-gray-700 dark:text-gray-300">
-          Ant Table ships with Ant Design (380+ kB). Simple Table is standalone (84.6 kB) with {SIMPLE_TABLE_FRAMEWORKS_SHORT} adapters. Bundle, features, when to pick each.
+          Ant Design Table is part of the antd suite. Simple Table is a standalone MIT grid for React, Vue, Angular and more. Compare bundle size and fit.
         </p>
         <p className="text-base max-w-3xl mx-auto text-center text-gray-600 dark:text-gray-400 mt-4">
           <strong>Simple Table</strong> pairs a shared core with official adapters for{" "}

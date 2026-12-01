@@ -80,8 +80,8 @@ export default function BestReactTableLibraries2026Page() {
           Best React table library picks for 2026: Simple Table, TanStack Table, AG Grid, and more compared on license, bundle size, UI completeness, and fit.
         </p>
         <p className="mt-3 text-sm text-center text-gray-600 dark:text-gray-400">
-          Last updated November 30, 2026. Versions checked on npm that day: Simple Table 4.3.2,
-          TanStack Table 9.3.1, AG Grid 36.2.0, Handsontable 18.1.2, Material React Table 3.2.1.
+          Last updated December 1, 2026. Versions checked on npm that day: Simple Table 4.3.4,
+          TanStack Table 9.3.1, AG Grid 36.3.0, Handsontable 19.0.0, Material React Table 3.2.1.
         </p>
       </section>
 
@@ -204,7 +204,7 @@ export default function BestReactTableLibraries2026Page() {
                     </li>
                     <li className="flex items-start gap-2">
                       <FontAwesomeIcon icon={faCheckCircle} className="text-blue-500 mt-1 shrink-0" />
-                      <span>You want the smallest possible core ({TANSTACK_TABLE_INFO.bundleSizeMinGzip}).</span>
+                      <span>You want a tiny bundle: a sort and pagination setup added about 14 kB gzipped in our test build.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <FontAwesomeIcon icon={faCheckCircle} className="text-blue-500 mt-1 shrink-0" />
@@ -255,20 +255,20 @@ export default function BestReactTableLibraries2026Page() {
                   Code comparison: Same table, different approach
                 </h3>
                 <p className="text-sm text-gray-700 dark:text-gray-300 mb-4">
-                  Here is a sortable, filterable table with pagination. TanStack requires you to build the UI; Simple Table ships it.
+                  Here is a sortable table with pagination. TanStack requires you to build the UI; Simple Table ships it.
                 </p>
                 
                 <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-2 text-sm">Simple Table (batteries-included):</h4>
                 <div className="bg-gray-900 rounded-lg p-4 mb-4 overflow-x-auto">
                   <pre className="text-sm text-gray-100">
-                    <code>{`import { SimpleTable } from "@simple-table/react";
+                    <code>{`import { SimpleTable, type ReactColumnDef } from "@simple-table/react";
 import "@simple-table/react/styles.css";
 
 function ProductTable() {
-  const columns = [
-    { accessor: "name", label: "Product", width: "1fr" },
-    { accessor: "price", label: "Price", width: 100, type: "number" },
-    { accessor: "stock", label: "Stock", width: 100, type: "number" }
+  const columns: ReactColumnDef[] = [
+    { accessor: "name", label: "Product", width: "1fr", sortable: true },
+    { accessor: "price", label: "Price", width: 100, type: "number", sortable: true },
+    { accessor: "stock", label: "Stock", width: 100, type: "number", sortable: true }
   ];
 
   const rows = [
@@ -294,54 +294,63 @@ function ProductTable() {
                 <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-2 text-sm">TanStack Table (headless):</h4>
                 <div className="bg-gray-900 rounded-lg p-4 overflow-x-auto">
                   <pre className="text-sm text-gray-100">
-                    <code>{`import { useReactTable, getCoreRowModel, getSortedRowModel,
-         getFilteredRowModel, getPaginationRowModel,
-         flexRender } from "@tanstack/react-table";
-import { useState } from "react";
+                    <code>{`import {
+  useTable, tableFeatures, rowSortingFeature, rowPaginationFeature,
+  createSortedRowModel, createPaginatedRowModel, sortFn_alphanumeric,
+  createColumnHelper, flexRender,
+} from "@tanstack/react-table";
+
+type Product = { id: number; name: string; price: number; stock: number };
+
+const features = tableFeatures({
+  rowSortingFeature,
+  rowPaginationFeature,
+  sortedRowModel: createSortedRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortFns: { alphanumeric: sortFn_alphanumeric },
+});
+
+const columnHelper = createColumnHelper<typeof features, Product>();
+const columns = columnHelper.columns([
+  columnHelper.accessor("name", { header: "Product" }),
+  columnHelper.accessor("price", { header: "Price" }),
+  columnHelper.accessor("stock", { header: "Stock" }),
+]);
+
+const data: Product[] = [
+  { id: 1, name: "Laptop", price: 999, stock: 15 },
+  { id: 2, name: "Mouse", price: 29, stock: 150 },
+  { id: 3, name: "Keyboard", price: 79, stock: 85 },
+];
 
 function ProductTable() {
-  const [data] = useState([
-    { id: 1, name: "Laptop", price: 999, stock: 15 },
-    { id: 2, name: "Mouse", price: 29, stock: 150 },
-    { id: 3, name: "Keyboard", price: 79, stock: 85 }
-  ]);
-
-  const columns = [
-    { accessorKey: "name", header: "Product" },
-    { accessorKey: "price", header: "Price" },
-    { accessorKey: "stock", header: "Stock" }
-  ];
-
-  const table = useReactTable({
-    data,
+  const table = useTable({
+    features,
     columns,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    initialState: { pagination: { pageSize: 10 } }
+    data,
+    initialState: { pagination: { pageIndex: 0, pageSize: 10 } },
   });
 
   return (
     <div>
       <table style={{ width: "100%", borderCollapse: "collapse" }}>
         <thead>
-          {table.getHeaderGroups().map(headerGroup => (
+          {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>
-              {headerGroup.headers.map(header => (
+              {headerGroup.headers.map((header) => (
                 <th key={header.id} onClick={header.column.getToggleSortingHandler()}
                     style={{ border: "1px solid #ddd", padding: "8px", cursor: "pointer" }}>
                   {flexRender(header.column.columnDef.header, header.getContext())}
-                  {{ asc: " ↑", desc: " ↓" }[header.column.getIsSorted()] ?? null}
+                  {{ asc: " ↑", desc: " ↓" }[header.column.getIsSorted() as string] ?? null}
                 </th>
               ))}
             </tr>
           ))}
         </thead>
         <tbody>
-          {table.getRowModel().rows.map(row => (
+          {table.getRowModel().rows.map((row) => (
             <tr key={row.id}>
-              {row.getVisibleCells().map(cell => (
+              {row.getAllCells().map((cell) => (
                 <td key={cell.id} style={{ border: "1px solid #ddd", padding: "8px" }}>
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
                 </td>
@@ -354,7 +363,7 @@ function ProductTable() {
         <button onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
           Previous
         </button>
-        <span>Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount()}</span>
+        <span>Page {table.state.pagination.pageIndex + 1} of {table.getPageCount()}</span>
         <button onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
           Next
         </button>

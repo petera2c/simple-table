@@ -117,7 +117,7 @@ export const bestReactTableLibraries2026Post: BlogPostMetadata = {
   slug: "best-react-table-libraries-2026",
   tags: ["react", "comparison", "alternatives"],
   createdAt: "2025-10-07",
-  updatedAt: "2026-11-30",
+  updatedAt: "2026-12-01",
 };
 
 export const customFooterRenderersPost: BlogPostMetadata = {
@@ -194,7 +194,7 @@ export const simpleTableMitLicensePost: BlogPostMetadata = {
 export const agGridPricing2026Post: BlogPostMetadata = {
   title: "AG Grid License Pricing 2026: What It Costs & Who Pays",
   description:
-    "AG Grid license cost: Enterprise $999/developer perpetual, Community free MIT. What features need Enterprise, who needs a license, team costs.",
+    "AG Grid Enterprise starts at $999 per developer (perpetual). Community is free under MIT. What needs Enterprise, who needs a license, team costs.",
   slug: "ag-grid-pricing-license-breakdown-2026",
   tags: ["react", "ag-grid", "pricing", "comparison"],
   createdAt: "2025-11-22",
@@ -262,7 +262,7 @@ export const reactPivotTablePost: BlogPostMetadata = {
 
 export const antDesignTableVsSimpleTablePost: BlogPostMetadata = {
   title: "Ant Design Table vs Simple Table: When to Use Each",
-  description: `Ant Table ships with Ant Design (380+ kB). Simple Table is standalone (84.6 kB) with ${SIMPLE_TABLE_FRAMEWORKS_SHORT} adapters. Bundle, features, when to pick each.`,
+  description: `Ant Design Table is part of the antd suite. Simple Table is a standalone MIT grid for React, Vue, Angular and more. Compare bundle size and fit.`,
   slug: "ant-design-table-vs-simple-table",
   tags: ["react", "comparison"],
   createdAt: "2025-12-01",
@@ -540,7 +540,7 @@ export const simpleTableVsNgxDatatablePost: BlogPostMetadata = {
 export const simpleTableVsPrimeNgTablePost: BlogPostMetadata = {
   title: "PrimeNG Table Alternative: Free MIT Angular Data Grid",
   description:
-    "PrimeNG Table ships with the full PrimeNG suite. Simple Table for Angular: same features (virtualization, pinning, grouping), 84.6 kB, MIT license, no suite required.",
+    "PrimeNG 22 is no longer MIT; larger teams need a paid license. Simple Table for Angular is MIT and standalone, with virtualization, pinning, grouping.",
   slug: "simple-table-vs-primeng-table",
   tags: ["angular", "comparison", "alternatives"],
   createdAt: "2026-04-26",
