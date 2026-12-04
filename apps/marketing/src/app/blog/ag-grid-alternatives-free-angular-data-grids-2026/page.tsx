@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import CompetitorBlogLayout from "@/components/blog/CompetitorBlogLayout";
 import { SEO_STRINGS } from "@/constants/strings/seo";
 import { agGridAlternativesAngularPost } from "@/constants/blogPosts";
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   title: agGridAlternativesAngularPost.title,
   description: agGridAlternativesAngularPost.description,
   keywords:
-    "ag grid alternatives angular, free angular data grid, angular data grid 2026, angular standalone components grid, ngx-datatable alternative, primeng table alternative, simple table angular",
+    "free ag grid alternatives angular, ag grid alternative angular, ag grid alternatives angular, ag grid enterprise alternative angular, ngx-datatable alternative, primeng table alternative, simple table angular",
   openGraph: {
     title: agGridAlternativesAngularPost.title,
     description: agGridAlternativesAngularPost.description,
@@ -30,16 +31,24 @@ export default function Page() {
     <CompetitorBlogLayout
       slug={agGridAlternativesAngularPost.slug}
       title={agGridAlternativesAngularPost.title}
-      subtitle="Hunting for free, MIT-licensed AG Grid alternatives for Angular in 2026? Compare Simple Table for Angular, ngx-datatable, PrimeNG Table, and Angular Material mat-table. No enterprise fees, no per-developer licensing."
+      subtitle="Free AG Grid alternatives for Angular: MIT-licensed options that cover what AG Grid Enterprise charges for. Compare Simple Table for Angular, ngx-datatable, PrimeNG Table, and Angular Material mat-table, with no per-developer licensing."
       competitorName="AG Grid (and the field)"
       framework="angular"
-      heroBadges={["Roundup", "Decision Guide", "2026"]}
+      heroBadges={["AG Grid alternatives", "Free & MIT", "2026"]}
       datePublished={agGridAlternativesAngularPost.createdAt}
       dateModified={agGridAlternativesAngularPost.updatedAt}
       introParagraphs={[
-        "AG Grid is dominant for a reason: it's powerful, well-documented, and feature-complete. But the Enterprise tier ($999 per developer, perpetual) puts the most-used features (grouping with aggregations, pivoting, master/detail, tree data, integrated charts) behind a paywall. For Angular teams looking for a free, MIT-licensed alternative in 2026 without per-developer fees, here's the field.",
-        "This guide focuses on free alternatives to AG Grid's paid features. (For a complete ranking of all Angular data grids, commercial and free, see our Best Angular Data Grids 2026 roundup.) We'll compare the best free, MIT-licensed Angular data grids in 2026: Simple Table for Angular, ngx-datatable, PrimeNG Table, and Angular Material's mat-table. Each has a sweet spot. The right pick depends on your bundle constraints, feature mix, design system, and whether you need grouping or pivoting without a commercial license.",
-        "Spoiler: Simple Table for Angular is what we ship and the focused MIT-licensed alternative we recommend for most new Angular projects that need AG Grid Enterprise features without the per-developer cost. But every Angular team's situation is a little different, so we'll walk through who each free library is for.",
+        "AG Grid is dominant for a reason: it's powerful, well-documented, and feature-complete. But the Enterprise tier ($999 per developer, perpetual) puts the most-used features (grouping with aggregations, pivoting, master/detail, tree data, integrated charts) behind a paywall. This page covers free AG Grid alternatives for Angular: libraries that are free in production and cover some or all of what Enterprise charges for.",
+        <>
+          Looking for the best Angular data grid overall, including paid options like Kendo and
+          DevExtreme? Read{" "}
+          <Link href="/blog/best-angular-data-grids-2026" className="underline">
+            Best Angular data grids in 2026
+          </Link>
+          . This page is narrower: which free grids can replace AG Grid, and when.
+        </>,
+        "We compare four free, MIT-licensed options: Simple Table for Angular, ngx-datatable, PrimeNG Table, and Angular Material's mat-table. Each has a sweet spot. The right pick depends on your bundle constraints, feature mix, design system, and whether you need grouping or pivoting without a commercial license.",
+        "Disclosure: we build Simple Table for Angular. Of these four it covers the most AG Grid Enterprise features for free, but every Angular team's situation is a little different, so we walk through who each free library is for.",
       ]}
       comparisonRows={[
         { feature: "License", competitor: { value: "Mixed (MIT + commercial Enterprise)", tone: "neutral" }, simpleTable: { value: "MIT", tone: "good" } },
@@ -66,7 +75,7 @@ export default function Page() {
           title: "Pick Simple Table for Angular when…",
           items: [
             "You want grouping with aggregations free for everyone (MIT).",
-            "You're starting greenfield with Angular 17/18/19, standalone components, and signals.",
+            "You're starting greenfield with Angular 17/18/19 and standalone components.",
             "You want a single engine across React / Vue / Svelte / Solid / Vanilla.",
             "You want grouping with aggregations, pinning, and editing without an Enterprise license.",
             "You don't want to manage license renewals.",
@@ -77,9 +86,9 @@ export default function Page() {
         {
           emoji: "🏆",
           title: "Greenfield Angular 19 SaaS, no legacy",
-          body: "Brand-new project, signals-first, lean bundle is critical.",
+          body: "Brand-new project, standalone components, free grouping and pinning needed.",
           recommendation: "simpleTable",
-          recommendationLabel: "Pick Simple Table for Angular: best fit for modern Angular and lightest bundle.",
+          recommendationLabel: "Pick Simple Table for Angular for free grouping and pinning. If bundle size matters most and you only need a basic table, ngx-datatable or mat-table are smaller.",
         },
         {
           emoji: "🎨",
@@ -121,7 +130,7 @@ export default function Page() {
         "If you're committed to a design system (Material, PrimeNG) or enterprise vendor (Kendo, AG Grid Enterprise), stay where you are and let your teammates know what's possible elsewhere when they hit a feature wall.",
       ]}
       relatedLinks={[
-        { href: "/blog/best-angular-data-grids-2026", label: "Best Angular data grids 2026 (overall ranking with commercial options)" },
+        { href: "/blog/best-angular-data-grids-2026", label: "Best Angular data grid in 2026 (all options, including commercial)" },
         { href: "/blog/simple-table-vs-ag-grid-angular", label: "Simple Table vs AG Grid Angular" },
         { href: "/blog/simple-table-vs-ngx-datatable", label: "Simple Table vs ngx-datatable" },
         { href: "/blog/simple-table-vs-primeng-table", label: "Simple Table vs PrimeNG Table" },

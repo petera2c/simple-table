@@ -8,6 +8,13 @@ import {
 import { FRAMEWORK_COMPETITORS } from "@/constants/frameworkCompetitors";
 import { SEO_STRINGS } from "@/constants/strings/seo";
 import BlogPageContent from "@/components/pages/BlogPageContent";
+import Link from "next/link";
+
+/** Pillar guide that owns the main "<framework> data grid" query, linked from the archive page. */
+const PILLAR_GUIDES: Partial<Record<HubFrameworkId, { href: string; label: string }>> = {
+  angular: { href: "/blog/best-angular-data-grids-2026", label: "Best Angular data grids in 2026" },
+  react: { href: "/blog/best-react-table-libraries-2026", label: "Best React table libraries in 2026" },
+};
 
 type PageProps = { params: Promise<{ framework: string }> };
 
@@ -25,8 +32,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const fw = FRAMEWORK_HUB_BY_ID[raw];
   const competitors = FRAMEWORK_COMPETITORS[raw];
   const lower = fw.label.toLowerCase();
-  const title = `${fw.label} data grid blog | Simple Table`;
-  const description = `${fw.label}-specific data grid tutorials, comparisons, and migration guides from Simple Table—covering ${competitors.slice(0, 3).join(", ")} alternatives, ${lower} table examples, and best practices.`;
+  // Deliberately an archive-style title: the pillar guides own the "<framework> data grid" queries.
+  const title = `${fw.label} articles | Simple Table blog`;
+  const description = `All Simple Table blog posts about ${fw.label}: tutorials, comparisons with ${competitors.slice(0, 3).join(", ")}, and migration guides.`;
   return {
     title,
     description,
@@ -60,12 +68,28 @@ export default async function BlogTopicPage({ params }: PageProps) {
   const { framework: raw } = await params;
   if (!isHubId(raw)) notFound();
   const fw = FRAMEWORK_HUB_BY_ID[raw];
+  const pillar = PILLAR_GUIDES[raw];
   return (
     <BlogPageContent
       initialFramework={raw}
       hideFrameworkFilter={false}
-      heading={`${fw.label} data grid tutorials & comparisons`}
-      intro={`Every Simple Table post tagged for ${fw.label}: tutorials, competitor comparisons, migrations, and pillar guides. New here? Start with the ${fw.label} pillar guide and the ${fw.label} integration hub.`}
+      heading={`${fw.label} articles`}
+      intro={
+        <>
+          Every Simple Table post tagged for {fw.label}: tutorials, comparisons, and migration
+          guides.
+          {pillar ? (
+            <>
+              {" "}
+              Choosing a library? Start with{" "}
+              <Link href={pillar.href} className="underline">
+                {pillar.label}
+              </Link>
+              .
+            </>
+          ) : null}
+        </>
+      }
     />
   );
 }

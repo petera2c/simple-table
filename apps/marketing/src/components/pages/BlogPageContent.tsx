@@ -69,7 +69,7 @@ interface BlogPageContentProps {
   /** Optional H1 override for landing pages. */
   heading?: string;
   /** Optional intro paragraph override. */
-  intro?: string;
+  intro?: React.ReactNode;
   /** Extra posts (e.g. Soro RSS) merged into the index. Hand-authored posts win on slug clash. */
   extraPosts?: BlogPostMetadata[];
 }
