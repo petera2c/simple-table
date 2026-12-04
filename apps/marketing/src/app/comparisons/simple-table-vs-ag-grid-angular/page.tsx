@@ -134,7 +134,7 @@ export default function SimpleTableVsAgGridAngularPage() {
             "Community MIT (pinning, Infinite Row Model, core grid). Enterprise for grouping, aggregations, tree data, pivoting, charts",
         },
         { tier: "Single dev / startup", simpleTable: "Free for everyone", competitor: "AG Grid Enterprise: per-developer license" },
-        { tier: "Team license", simpleTable: "Pro tier (predictable, team pricing)", competitor: "AG Grid Enterprise scales per dev" },
+        { tier: "Team with support needs", simpleTable: "Optional paid Pro support (no license needed, same MIT code)", competitor: "AG Grid Enterprise scales per dev" },
       ]}
       bundleSizeNote={
         <>

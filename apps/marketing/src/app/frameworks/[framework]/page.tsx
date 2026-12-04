@@ -19,7 +19,6 @@ import type { Framework } from "@/providers/FrameworkProvider";
 import { getStackBlitzUrl } from "@/utils/getStackBlitzUrl";
 import { SEO_STRINGS } from "@/constants/strings/seo";
 import BlogLayout from "@/components/BlogLayout";
-import AIVisibilityEnhancer from "@/components/AIVisibilityEnhancer";
 import InstallCommandBox from "@/components/InstallCommandBox";
 import { buildFaqPageJsonLd, buildFrameworkHubSoftwareJsonLd } from "@/utils/structuredData";
 
@@ -289,7 +288,6 @@ export default async function FrameworkHubDetailPage({ params }: PageProps) {
             </div>
           </section>
         </div>
-        <AIVisibilityEnhancer pageType="framework-hub" framework={raw} />
       </BlogLayout>
     </>
   );

@@ -23,7 +23,6 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import InfrastructureExample from "@/examples/infrastructure/InfrastructureExample";
 import { useThemeContext } from "@/providers/ThemeProvider";
-import AIVisibilityEnhancer from "@/components/AIVisibilityEnhancer";
 import IconLibrarySelector from "@/components/IconLibrarySelector";
 import ThemeSelector from "@/components/ThemeSelector";
 import { IconLibrary, getTableIcons } from "@/utils/getTableIcons";
@@ -128,7 +127,6 @@ export default function HomeContent() {
 
   return (
     <PageWrapper>
-      <AIVisibilityEnhancer pageType="home" />
 
       {/* ========== Mobile / tablet (< lg): original homepage hero ========== */}
       <div className="lg:hidden site-shell pb-12 pt-[6dvh]">
