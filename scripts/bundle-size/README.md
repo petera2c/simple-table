@@ -56,3 +56,10 @@ Subtract the `base-*` result for the same framework from each library's
 - Element Plus is imported per component (`element-plus/es/components/table`),
   because the root import does not tree-shake.
 - Numbers on the site are rounded to the nearest kB.
+
+## Added 2026-12-03
+
+`entries/muix.jsx` measures the `@mui/x-data-grid` 9.19.0 Community DataGrid
+(about 243 kB gzipped after subtracting `base-react`). The existing `rdg.jsx`
+and `rv.jsx` entries measured about 24 kB (react-data-grid 7.0.0-beta.64) and
+about 11 kB (react-virtualized 10.0.2, Table only) the same day.

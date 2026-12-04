@@ -27,7 +27,131 @@ import {
   TANSTACK_TABLE_INFO,
   AG_GRID_COMMUNITY_INFO,
   HANDSONTABLE_INFO,
+  ANT_DESIGN_TABLE_INFO,
+  MUI_X_DATA_GRID_INFO,
+  REACT_DATA_GRID_INFO,
+  REACT_VIRTUALIZED_INFO,
 } from "@/constants/packageInfo";
+
+type ComparisonRow = {
+  name: string;
+  anchor?: string;
+  version: string;
+  license: string;
+  licenseTone: "free" | "mixed" | "paid";
+  approach: string;
+  size: string;
+  downloads: string;
+  bestFor: string;
+};
+
+// Versions from the npm registry and weekly downloads from api.npmjs.org (Nov 26 to Dec 2, 2026),
+// both read on December 3, 2026. Sizes come from packageInfo.ts (scripts/bundle-size).
+const COMPARISON_ROWS: ComparisonRow[] = [
+  {
+    name: "TanStack Table",
+    anchor: "tanstack-table",
+    version: "9.3.1",
+    license: "MIT",
+    licenseTone: "free",
+    approach: "Headless logic, you build the UI",
+    size: TANSTACK_TABLE_INFO.bundleSizeMinGzip,
+    downloads: "36.3M",
+    bestFor: "Full control over markup and styling",
+  },
+  {
+    name: "AG Grid",
+    anchor: "ag-grid",
+    version: "36.3.0",
+    license: "MIT Community, paid Enterprise",
+    licenseTone: "mixed",
+    approach: "Full grid",
+    size: AG_GRID_COMMUNITY_INFO.bundleSizeMinGzip,
+    downloads: "4.7M",
+    bestFor: "Pivoting, master/detail, server-side models",
+  },
+  {
+    name: "MUI X Data Grid",
+    version: "9.19.0",
+    license: "MIT Community, paid Pro and Premium",
+    licenseTone: "mixed",
+    approach: "Full grid, Material UI",
+    size: MUI_X_DATA_GRID_INFO.bundleSizeMinGzip,
+    downloads: "4.5M",
+    bestFor: "Apps already on Material UI",
+  },
+  {
+    name: "Ant Design Table",
+    version: "6.7.2 (antd)",
+    license: "MIT",
+    licenseTone: "free",
+    approach: "Full table, Ant Design",
+    size: ANT_DESIGN_TABLE_INFO.bundleSizeMinGzip,
+    downloads: "5.2M (all of antd)",
+    bestFor: "Apps already on Ant Design",
+  },
+  {
+    name: "Simple Table",
+    anchor: "simple-table",
+    version: SIMPLE_TABLE_INFO.version ?? "4.3.4",
+    license: "MIT, every feature free",
+    licenseTone: "free",
+    approach: "Full grid, no design system needed",
+    size: SIMPLE_TABLE_INFO.bundleSizeMinGzip,
+    downloads: "1.5K",
+    bestFor: "Free grouping, pivot and editing without a UI kit",
+  },
+  {
+    name: "Material React Table",
+    anchor: "material-react-table",
+    version: "3.2.1",
+    license: "MIT",
+    licenseTone: "free",
+    approach: "TanStack Table v8 plus Material UI",
+    size: MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip,
+    downloads: "466K",
+    bestFor: "Existing MRT projects (last release March 2025)",
+  },
+  {
+    name: "react-data-grid",
+    anchor: "react-data-grid",
+    version: "7.0.0-beta.64",
+    license: "MIT",
+    licenseTone: "free",
+    approach: "Spreadsheet-style grid",
+    size: REACT_DATA_GRID_INFO.bundleSizeMinGzip,
+    downloads: "763K",
+    bestFor: "Light, keyboard-driven editable grids",
+  },
+  {
+    name: "Handsontable",
+    anchor: "handsontable",
+    version: "19.0.0",
+    license: "Custom license, paid for commercial use",
+    licenseTone: "paid",
+    approach: "Spreadsheet UI",
+    size: HANDSONTABLE_INFO.bundleSizeMinGzip,
+    downloads: "395K",
+    bestFor: "Excel-like editing",
+  },
+  {
+    name: "react-virtualized",
+    anchor: "react-virtualized",
+    version: REACT_VIRTUALIZED_INFO.version ?? "10.0.2",
+    license: "MIT",
+    licenseTone: "free",
+    approach: "Virtualization primitives",
+    size: `${REACT_VIRTUALIZED_INFO.bundleSizeMinGzip} (Table only)`,
+    downloads: "2.3M",
+    bestFor: "DIY virtualized lists and tables",
+  },
+];
+
+const LICENSE_TONE_CLASS: Record<ComparisonRow["licenseTone"], string> = {
+  free: "text-green-700 dark:text-green-400",
+  mixed: "text-amber-700 dark:text-amber-400",
+  paid: "text-red-700 dark:text-red-400",
+};
 
 export const metadata: Metadata = {
   title: SEO_STRINGS.blogPosts.bestReactTableLibraries2026.title,
@@ -58,113 +182,199 @@ export default function BestReactTableLibraries2026Page() {
       {/* Hero Section */}
       <section className="bg-linear-to-r from-blue-50 to-purple-50 dark:from-blue-900 dark:to-purple-900 rounded-xl p-4 md:p-8 mb-8">
         <h1 className="text-3xl md:text-4xl font-bold mb-4 text-center text-gray-900 dark:text-gray-100">
-          Best React Table Libraries 2026 (Ranked & Compared)
+          Best React Table Libraries in 2026
         </h1>
 
-        <div className="flex justify-center mb-4 gap-2 flex-wrap">
-          <span className="bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-2">
-            <FontAwesomeIcon icon={faTrophy} />
-            Top Picks
-          </span>
-          <span className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-2">
-            <FontAwesomeIcon icon={faChartLine} />
-            Updated 2026
-          </span>
-          <span className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-2">
-            <FontAwesomeIcon icon={faCode} />
-            License · Size · Fit
-          </span>
-        </div>
-
         <p className="text-lg max-w-3xl mx-auto text-center text-gray-700 dark:text-gray-300">
-          Best React table library picks for 2026: Simple Table, TanStack Table, AG Grid, and more compared on license, bundle size, UI completeness, and fit.
+          The right React table library depends on how much UI you want built in and whether you
+          can pay for a commercial tier. Quick picks first, then a side-by-side comparison with
+          license, measured bundle size and npm downloads.
         </p>
         <p className="mt-3 text-sm text-center text-gray-600 dark:text-gray-400">
-          Last updated December 1, 2026. Versions checked on npm that day: Simple Table 4.3.4,
-          TanStack Table 9.3.1, AG Grid 36.3.0, Handsontable 19.0.0, Material React Table 3.2.1.
+          Last updated December 3, 2026. Versions and downloads read from npm that day. We build
+          Simple Table, so it is in this list; we have tried to show its trade-offs as plainly as
+          the others.
         </p>
       </section>
 
       {/* Main Content */}
       <article className="space-y-8">
-        {/* Introduction Section */}
-        <section id="introduction">
+        {/* Quick picks */}
+        <section id="quick-picks">
           <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6 shadow-sm">
-            <div className="prose prose-gray dark:prose-invert max-w-none">
-              <p className="mb-4 text-gray-700 dark:text-gray-300">
-                Choosing a React table library usually comes down to license, bundle size, and how
-                much UI you want built in. Rankings below prioritize shipping speed and a complete
-                UI for typical CRUD and dashboard grids, not enterprise pivot/Excel depth. Looking
-                for{" "}
-                <Link
-                  href="/blog/ag-grid-alternatives-free-react-data-grids"
-                  className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
-                >
-                  AG Grid alternatives
+            <h2 className="mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100 text-2xl font-semibold">
+              <FontAwesomeIcon icon={faTrophy} className="text-gold-500" />
+              Quick picks: which React table library to use
+            </h2>
+            <ul className="space-y-3 text-gray-700 dark:text-gray-300">
+              <li>
+                <strong>You want to build the UI yourself:</strong>{" "}
+                <Link href="#tanstack-table" className="text-blue-600 dark:text-blue-400 hover:underline">
+                  TanStack Table
                 </Link>
-                ? We've got you covered. For MIT-only picks with no paid tiers, see our{" "}
-                <Link
-                  href="/blog/best-free-react-data-grid-2026"
-                  className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
-                >
-                  best free &amp; open-source React data grids
-                </Link>{" "}
-                roundup.
-              </p>
-
-              <p className="mb-4 text-gray-700 dark:text-gray-300">
-                Simple Table ranks #1 here for teams that want a batteries-included grid without an
-                AG Grid-style license: since 4.3.2 it is{" "}
-                <Link
-                  href="/blog/simple-table-is-mit-licensed"
-                  className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
-                >
-                  MIT licensed and free for everyone
+                . Headless, MIT, and the smallest option here at about{" "}
+                {TANSTACK_TABLE_INFO.bundleSizeMinGzip.replace("~", "")} gzipped. You supply the
+                markup, styles and virtualization.
+              </li>
+              <li>
+                <strong>You need pivoting, master/detail or a server-side row model and have a
+                budget:</strong>{" "}
+                <Link href="#ag-grid" className="text-blue-600 dark:text-blue-400 hover:underline">
+                  AG Grid
                 </Link>
-                . Deciding between the two most popular options? Read{" "}
-                <Link
-                  href="/blog/tanstack-table-vs-ag-grid-comparison"
-                  className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
-                >
-                  AG Grid vs TanStack Table
+                . Community is MIT; the advanced features are in the paid Enterprise edition.
+              </li>
+              <li>
+                <strong>Your app already uses Material UI:</strong> MUI X Data Grid. The Community
+                package is MIT; multi-sorting, column pinning and row grouping sit in the paid Pro
+                and Premium plans.
+              </li>
+              <li>
+                <strong>Your app already uses Ant Design:</strong> Ant Design Table. MIT, with
+                sorting, filters, pagination and virtual scrolling in the main{" "}
+                <code>antd</code> package.
+              </li>
+              <li>
+                <strong>You want a complete free grid with no design system:</strong>{" "}
+                <Link href="#simple-table" className="text-blue-600 dark:text-blue-400 hover:underline">
+                  Simple Table
                 </Link>
-                . Skim the matrix, then read the notes for each library.
-              </p>
-            </div>
+                . MIT with every feature free, including row grouping and pivot, but it adds about{" "}
+                {SIMPLE_TABLE_INFO.bundleSizeMinGzip.replace("~", "")} gzipped in React, more than
+                most options here, and it is far newer than the others.
+              </li>
+              <li>
+                <strong>You need Excel-like editing:</strong>{" "}
+                <Link href="#handsontable" className="text-blue-600 dark:text-blue-400 hover:underline">
+                  Handsontable
+                </Link>
+                . It needs a paid license for commercial use.
+              </li>
+              <li>
+                <strong>You want a small, keyboard-driven editable grid:</strong>{" "}
+                <Link href="#react-data-grid" className="text-blue-600 dark:text-blue-400 hover:underline">
+                  react-data-grid
+                </Link>
+                . MIT and about {REACT_DATA_GRID_INFO.bundleSizeMinGzip.replace("~", "")}, but its
+                latest npm release is still a 7.0.0 beta.
+              </li>
+            </ul>
+            <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">
+              Looking for{" "}
+              <Link
+                href="/blog/ag-grid-alternatives-free-react-data-grids"
+                className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
+              >
+                AG Grid alternatives
+              </Link>
+              , or only MIT picks? See the{" "}
+              <Link
+                href="/blog/best-free-react-data-grid-2026"
+                className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
+              >
+                best free and open-source React data grids
+              </Link>
+              . Torn between the two biggest names? Read{" "}
+              <Link
+                href="/blog/tanstack-table-vs-ag-grid-comparison"
+                className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
+              >
+                AG Grid vs TanStack Table
+              </Link>
+              .
+            </p>
           </div>
         </section>
 
-        {/* How we ranked */}
-        <section id="how-we-ranked">
+        {/* Comparison table */}
+        <section id="comparison-table">
           <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6 shadow-sm">
             <h2 className="mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100 text-2xl font-semibold">
               <FontAwesomeIcon icon={faBalanceScale} className="text-purple-500" />
-              How we ranked
+              React table library comparison (December 2026)
             </h2>
-            <p className="mb-4 text-gray-700 dark:text-gray-300">
-              Weight went to: time-to-first-table, UI included vs headless, license clarity, and
-              gzipped bundle size. Virtualization and TypeScript support were table stakes. We did
-              not optimize for Excel-parity pivots or dedicated spreadsheet editing.
+            <p className="mb-4 text-gray-700 dark:text-gray-300 text-sm">
+              Bundle size is the gzipped JavaScript a library added to a React test app, with React
+              itself not counted and CSS left out. Headless and DIY options are small because you
+              write the UI yourself, so compare size only between libraries that ship a similar
+              amount of UI. Downloads are npm downloads for the last full week (November 26 to
+              December 2, 2026).
             </p>
-            <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
-              <li className="flex items-start gap-2">
-                <FontAwesomeIcon icon={faCheckCircle} className="text-green-500 mt-1 shrink-0" />
-                <span>
-                  <strong>UI vs headless:</strong> Prefer a shipped UI unless you need full render
-                  control.
-                </span>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b-2 border-gray-300 dark:border-gray-600">
+                    {["Library", "Latest version", "License", "Approach", "Bundle (gzip)", "npm downloads / week", "Best for"].map((h) => (
+                      <th key={h} className="text-left p-3 font-semibold text-gray-900 dark:text-gray-100">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPARISON_ROWS.map((row) => (
+                    <tr key={row.name} className="border-b border-gray-200 dark:border-gray-700">
+                      <td className="p-3 font-medium text-gray-900 dark:text-gray-100">
+                        {row.anchor ? (
+                          <Link href={`#${row.anchor}`} className="text-blue-600 dark:text-blue-400 hover:underline">
+                            {row.name}
+                          </Link>
+                        ) : (
+                          row.name
+                        )}
+                      </td>
+                      <td className="p-3 text-gray-700 dark:text-gray-300">{row.version}</td>
+                      <td className={`p-3 ${LICENSE_TONE_CLASS[row.licenseTone]}`}>{row.license}</td>
+                      <td className="p-3 text-gray-700 dark:text-gray-300">{row.approach}</td>
+                      <td className="p-3 text-gray-700 dark:text-gray-300">{row.size}</td>
+                      <td className="p-3 text-gray-700 dark:text-gray-300">{row.downloads}</td>
+                      <td className="p-3 text-gray-700 dark:text-gray-300">{row.bestFor}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 text-xs text-gray-600 dark:text-gray-400">
+              AG Grid size is Community with all community modules registered; Handsontable is
+              measured with all modules registered; MUI X is the Community Data Grid including the
+              Material UI code it pulls in; Material React Table includes MUI and Emotion. Ant
+              Design downloads count the whole <code>antd</code> package, not just the table.
+              Handsontable&apos;s npm license field points to its own license file.
+            </p>
+          </div>
+        </section>
+
+        {/* How we compared */}
+        <section id="how-we-compared">
+          <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6 shadow-sm">
+            <h2 className="mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100 text-2xl font-semibold">
+              <FontAwesomeIcon icon={faCheckCircle} className="text-green-500" />
+              How we compared these libraries
+            </h2>
+            <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300 list-disc pl-5">
+              <li>
+                <strong>Versions and licenses:</strong> read from the npm registry on December 3,
+                2026, plus each vendor&apos;s licensing page for paid tiers.
               </li>
-              <li className="flex items-start gap-2">
-                <FontAwesomeIcon icon={faCheckCircle} className="text-green-500 mt-1 shrink-0" />
-                <span>
-                  <strong>License:</strong> MIT/Community vs commercial per-developer pricing.
-                </span>
+              <li>
+                <strong>Bundle size:</strong> measured by us with esbuild in December 2026. The
+                scripts are in the{" "}
+                <a
+                  href="https://github.com/petera2c/simple-table/tree/main/scripts/bundle-size"
+                  className="text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                  Simple Table repository
+                </a>{" "}
+                so you can rerun them.
               </li>
-              <li className="flex items-start gap-2">
-                <FontAwesomeIcon icon={faCheckCircle} className="text-green-500 mt-1 shrink-0" />
-                <span>
-                  <strong>Bundle:</strong> Prefer less gzipped JavaScript when features are comparable.
-                </span>
+              <li>
+                <strong>Downloads:</strong> npm download counts are a rough popularity signal, and
+                automated installs inflate some of them.
+              </li>
+              <li>
+                <strong>Fit:</strong> the question that matters most is how much UI you want to
+                write yourself versus configure with props. Validate with a spike against your row
+                count and column complexity before committing.
               </li>
             </ul>
           </div>
@@ -386,118 +596,6 @@ function ProductTable() {
           </div>
         </section>
 
-        {/* Rankings Section */}
-        <section id="rankings">
-          <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6 shadow-sm">
-            <h2 className="mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100 text-2xl font-semibold">
-              <FontAwesomeIcon icon={faTrophy} className="text-gold-500" />
-              The Rankings: Our Top React Table Picks
-            </h2>
-            <p className="mb-4 text-gray-700 dark:text-gray-300 text-sm">
-              Skim the field, then dig into each pick below. Bundle sizes are the gzipped JavaScript each library added
-              to a React test app in December 2026 (React itself not counted).
-            </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b-2 border-gray-300 dark:border-gray-600">
-                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-gray-100">
-                      Library
-                    </th>
-                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-gray-100">
-                      License
-                    </th>
-                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-gray-100">
-                      UI included
-                    </th>
-                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-gray-100">
-                      Bundle
-                    </th>
-                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-gray-100">
-                      Best for
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b border-gray-200 dark:border-gray-700 bg-green-50/50 dark:bg-green-900/10">
-                    <td className="p-3 font-medium text-gray-900 dark:text-gray-100">
-                      1. Simple Table
-                    </td>
-                    <td className="p-3 text-green-600 dark:text-green-400">
-                      MIT
-                    </td>
-                    <td className="p-3 text-green-600 dark:text-green-400">Yes</td>
-                    <td className="p-3 text-green-600 dark:text-green-400 font-bold">
-                      {SIMPLE_TABLE_INFO.bundleSizeMinGzip}
-                    </td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">Fast shipping</td>
-                  </tr>
-                  <tr className="border-b border-gray-200 dark:border-gray-700">
-                    <td className="p-3 font-medium text-gray-900 dark:text-gray-100">
-                      2. TanStack Table
-                    </td>
-                    <td className="p-3 text-green-600 dark:text-green-400">MIT</td>
-                    <td className="p-3 text-red-600 dark:text-red-400">No (headless)</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">
-                      {TANSTACK_TABLE_INFO.bundleSizeMinGzip}
-                    </td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">Custom UIs</td>
-                  </tr>
-                  <tr className="border-b border-gray-200 dark:border-gray-700">
-                    <td className="p-3 font-medium text-gray-900 dark:text-gray-100">3. AG Grid</td>
-                    <td className="p-3 text-amber-600 dark:text-amber-400">MIT + paid</td>
-                    <td className="p-3 text-green-600 dark:text-green-400">Yes</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">
-                      {AG_GRID_COMMUNITY_INFO.bundleSizeMinGzip}+
-                    </td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">Enterprise depth</td>
-                  </tr>
-                  <tr className="border-b border-gray-200 dark:border-gray-700">
-                    <td className="p-3 font-medium text-gray-900 dark:text-gray-100">
-                      4. Handsontable
-                    </td>
-                    <td className="p-3 text-amber-600 dark:text-amber-400">Commercial</td>
-                    <td className="p-3 text-green-600 dark:text-green-400">Yes</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">
-                      {HANDSONTABLE_INFO.bundleSizeMinGzip}
-                    </td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">Spreadsheet UX</td>
-                  </tr>
-                  <tr className="border-b border-gray-200 dark:border-gray-700">
-                    <td className="p-3 font-medium text-gray-900 dark:text-gray-100">
-                      5. Material React Table
-                    </td>
-                    <td className="p-3 text-green-600 dark:text-green-400">MIT</td>
-                    <td className="p-3 text-green-600 dark:text-green-400">Yes (MUI)</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">
-                      {MATERIAL_REACT_TABLE_INFO.bundleSizeMinGzip}
-                    </td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">MUI apps</td>
-                  </tr>
-                  <tr className="border-b border-gray-200 dark:border-gray-700">
-                    <td className="p-3 font-medium text-gray-900 dark:text-gray-100">
-                      6. React Data Grid
-                    </td>
-                    <td className="p-3 text-green-600 dark:text-green-400">MIT</td>
-                    <td className="p-3 text-green-600 dark:text-green-400">Yes</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">~24 kB</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">Huge datasets</td>
-                  </tr>
-                  <tr className="border-b border-gray-200 dark:border-gray-700">
-                    <td className="p-3 font-medium text-gray-900 dark:text-gray-100">
-                      7. React Virtualized
-                    </td>
-                    <td className="p-3 text-green-600 dark:text-green-400">MIT</td>
-                    <td className="p-3 text-red-600 dark:text-red-400">Primitives</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">~11 kB (Table only)</td>
-                    <td className="p-3 text-gray-700 dark:text-gray-300">DIY virtualization</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
         <aside className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
           <p className="text-gray-700 dark:text-gray-300">
             <strong>Only want free options?</strong> Our{" "}
@@ -517,7 +615,7 @@ function ProductTable() {
           <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6 shadow-sm">
             <h2 className="mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100 text-2xl font-semibold">
               <FontAwesomeIcon icon={faTrophy} className="text-gold-500" />
-              1. Simple Table
+              Simple Table
             </h2>
 
             <p className="mb-6 text-gray-700 dark:text-gray-300">
@@ -639,7 +737,7 @@ function ProductTable() {
           <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6 shadow-sm">
             <h2 className="mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100 text-2xl font-semibold">
               <FontAwesomeIcon icon={faCode} className="text-blue-500" />
-              2. TanStack Table
+              TanStack Table
             </h2>
 
             <p className="mb-6 text-gray-700 dark:text-gray-300">
@@ -730,7 +828,7 @@ function ProductTable() {
           <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6 shadow-sm">
             <h2 className="mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100 text-2xl font-semibold">
               <FontAwesomeIcon icon={faDollarSign} className="text-green-500" />
-              3. AG Grid
+              AG Grid
             </h2>
 
             <p className="mb-6 text-gray-700 dark:text-gray-300">
@@ -827,7 +925,7 @@ function ProductTable() {
           <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6 shadow-sm">
             <h2 className="mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100 text-2xl font-semibold">
               <FontAwesomeIcon icon={faTable} className="text-orange-500" />
-              4. Handsontable
+              Handsontable
             </h2>
 
             <p className="mb-6 text-gray-700 dark:text-gray-300">
@@ -913,7 +1011,7 @@ function ProductTable() {
           <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6 shadow-sm">
             <h2 className="mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100 text-2xl font-semibold">
               <FontAwesomeIcon icon={faPalette} className="text-indigo-500" />
-              5. Material React Table
+              Material React Table
             </h2>
 
             <p className="mb-6 text-gray-700 dark:text-gray-300">
@@ -1012,7 +1110,7 @@ function ProductTable() {
           <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6 shadow-sm">
             <h2 className="mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100 text-2xl font-semibold">
               <FontAwesomeIcon icon={faRocket} className="text-purple-500" />
-              6. React Data Grid
+              react-data-grid
             </h2>
 
             <p className="mb-6 text-gray-700 dark:text-gray-300">
@@ -1099,7 +1197,7 @@ function ProductTable() {
           <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6 shadow-sm">
             <h2 className="mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100 text-2xl font-semibold">
               <FontAwesomeIcon icon={faRocket} className="text-cyan-500" />
-              7. React Virtualized
+              react-virtualized
             </h2>
 
             <p className="mb-6 text-gray-700 dark:text-gray-300">
@@ -1256,10 +1354,12 @@ function ProductTable() {
 
             <div className="prose prose-gray dark:prose-invert max-w-none">
               <p className="mb-4 text-gray-700 dark:text-gray-300">
-                Pick by constraint: absolute UI control → TanStack; Excel-like editing →
-                Handsontable; enterprise pivots/Excel → AG Grid Enterprise; ship a normal dashboard
-                or admin grid quickly → Simple Table. Validate with a spike against your row count
-                and column complexity before committing.
+                Pick by constraint. Absolute UI control: TanStack Table. Already on Material UI or
+                Ant Design: MUI X Data Grid or Ant Design Table. Enterprise pivots and Excel export
+                with a budget: AG Grid Enterprise. Excel-like editing: Handsontable. A complete
+                MIT grid with no design system and every feature free: Simple Table, accepting a
+                larger bundle and a much smaller community. Validate with a spike against your row
+                count and column complexity before committing.
               </p>
             </div>
           </div>

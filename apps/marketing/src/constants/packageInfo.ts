@@ -174,6 +174,51 @@ export const MATERIAL_REACT_TABLE_INFO: PackageInfo = {
   officialWebsite: "https://www.material-react-table.com",
 };
 
+// MUI X Data Grid (Community)
+export const MUI_X_DATA_GRID_INFO: PackageInfo = {
+  name: "MUI X Data Grid",
+  npmPackage: "@mui/x-data-grid",
+  version: "9.19.0",
+  // Measured 2026-12-03: @mui/x-data-grid 9.19 Community DataGrid with pagination, including the
+  // @mui/material and Emotion code it pulls in. Pro and Premium are separate commercial packages.
+  bundleSizeMinGzip: "~243 kB",
+  bundleSizeMinGzipKB: 243,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/@mui/x-data-grid",
+  pricing: {
+    free: true,
+    hasFreeTier: true,
+  },
+  officialWebsite: "https://mui.com/x/introduction/licensing/",
+};
+
+// react-data-grid (Adazzle)
+export const REACT_DATA_GRID_INFO: PackageInfo = {
+  name: "react-data-grid",
+  npmPackage: "react-data-grid",
+  version: "7.0.0-beta.64",
+  // Measured 2026-12-03: basic DataGrid with two columns. 7.0.0-beta.64 is the npm "latest" tag.
+  bundleSizeMinGzip: "~24 kB",
+  bundleSizeMinGzipKB: 24,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/react-data-grid",
+  pricing: {
+    free: true,
+  },
+};
+
+// react-virtualized
+export const REACT_VIRTUALIZED_INFO: PackageInfo = {
+  name: "react-virtualized",
+  npmPackage: "react-virtualized",
+  version: "10.0.2",
+  // Measured 2026-12-03: Table and Column only.
+  bundleSizeMinGzip: "~11 kB",
+  bundleSizeMinGzipKB: 11,
+  bundlePhobiaUrl: "https://www.npmjs.com/package/react-virtualized",
+  pricing: {
+    free: true,
+  },
+};
+
 // Ant Design Table
 export const ANT_DESIGN_TABLE_INFO: PackageInfo = {
   name: "Ant Design Table",

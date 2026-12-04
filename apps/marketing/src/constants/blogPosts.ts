@@ -111,13 +111,13 @@ export const mobileCompatibilityReactTablesPost: BlogPostMetadata = {
 };
 
 export const bestReactTableLibraries2026Post: BlogPostMetadata = {
-  title: "Best React Table Libraries 2026 (Ranked & Compared)",
+  title: "Best React Table Libraries in 2026: Sizes, Licenses and Fit",
   description:
-    "Best React table library picks for 2026: Simple Table, TanStack Table, AG Grid, and more compared on license, bundle size, UI completeness, and fit.",
+    "Which React table library should you use? Quick picks, then TanStack Table, AG Grid, MUI X, Ant Design, Simple Table and more compared on license, measured bundle size and npm downloads.",
   slug: "best-react-table-libraries-2026",
   tags: ["react", "comparison", "alternatives"],
   createdAt: "2025-10-07",
-  updatedAt: "2026-12-01",
+  updatedAt: "2026-12-03",
 };
 
 export const customFooterRenderersPost: BlogPostMetadata = {
