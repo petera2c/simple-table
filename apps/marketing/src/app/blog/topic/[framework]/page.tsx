@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const competitors = FRAMEWORK_COMPETITORS[raw];
   const lower = fw.label.toLowerCase();
   // Deliberately an archive-style title: the pillar guides own the "<framework> data grid" queries.
-  const title = `${fw.label} articles | Simple Table blog`;
+  const title = `${fw.label} articles`;
   const description = `All Simple Table blog posts about ${fw.label}: tutorials, comparisons with ${competitors.slice(0, 3).join(", ")}, and migration guides.`;
   return {
     title,
