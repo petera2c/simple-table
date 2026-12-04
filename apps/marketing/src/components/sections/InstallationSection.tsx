@@ -7,6 +7,7 @@ import { Button } from "antd";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useFramework, FRAMEWORK_LABELS } from "@/providers/FrameworkProvider";
+import InstallCommandBox from "@/components/InstallCommandBox";
 import { FRAMEWORK_INSTALL_COMMANDS } from "@/constants/strings/technical";
 
 export default function InstallationSection() {
@@ -43,15 +44,17 @@ export default function InstallationSection() {
       </div>
 
       <div className="max-w-3xl mx-auto">
-        <div className="bg-footer text-footer-ink p-3 sm:p-4 lg:p-6 rounded-lg mb-6 font-mono text-sm overflow-x-auto">
-          <div className="mb-4">
-            <div className="text-footer-muted mb-1"># Install via npm</div>
-            <code className="text-footer-ink">{commands.npm}</code>
-          </div>
-          <div>
-            <div className="text-footer-muted mb-1"># Or via yarn</div>
-            <code className="text-footer-ink">{commands.yarn}</code>
-          </div>
+        <div className="mb-6 flex flex-col gap-3">
+          <InstallCommandBox
+            command={commands.npm}
+            framework={framework}
+            analyticsLocation="home_install"
+          />
+          <InstallCommandBox
+            command={commands.yarn}
+            framework={framework}
+            analyticsLocation="home_install"
+          />
         </div>
 
         <div className="text-center">

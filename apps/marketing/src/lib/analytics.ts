@@ -11,17 +11,34 @@ function getAnalyticsWindow(): GtagWindow | null {
   return window as GtagWindow;
 }
 
-/** Fire a GA4 / dataLayer event. Safe no-op on the server or when gtag is absent. */
+/**
+ * Fire a GA4 event. Safe no-op on the server. Uses window.gtag when it has loaded. The GA
+ * script loads lazily, so before that this queues the call on dataLayer in the same
+ * `arguments` shape gtag.js expects, and it is sent as soon as gtag.js finishes loading.
+ */
 export function trackEvent(eventName: string, params: Record<string, unknown> = {}): void {
   const w = getAnalyticsWindow();
   if (!w) return;
 
-  if (typeof w.gtag === "function") {
-    w.gtag("event", eventName, params);
+  // Drop undefined params so GA4 never receives the literal string "undefined".
+  const cleaned: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== null && value !== "") cleaned[key] = value;
   }
 
-  if (Array.isArray(w.dataLayer)) {
-    w.dataLayer.push({ event: eventName, ...params });
+  try {
+    if (typeof w.gtag === "function") {
+      w.gtag("event", eventName, cleaned);
+      return;
+    }
+    w.dataLayer = w.dataLayer || [];
+    // gtag.js only reads `arguments` objects from dataLayer, not plain objects.
+    (function queue(..._args: unknown[]) {
+      // eslint-disable-next-line prefer-rest-params
+      w.dataLayer!.push(arguments as unknown as Record<string, unknown>);
+    })("event", eventName, cleaned);
+  } catch {
+    // Analytics must never break the page.
   }
 }
 
@@ -109,18 +126,27 @@ export function getPageLocation(): string {
 
 const INSTALL_COMMAND_PATTERN = /^(npm (install|i)|yarn (add|install)|pnpm (add|install|i)|bun (add|install))\b/i;
 
-/** "npm" | "yarn" | "pnpm" | "bun" when the snippet is an install command, else null. */
+/** First line of a snippet that is an install command (skips blank lines, # comments, "$ " prompts). */
+export function findInstallLine(code: string): string | null {
+  for (const raw of code.split("\n")) {
+    const line = raw.trim().replace(/^\$\s+/, "");
+    if (!line || line.startsWith("#")) continue;
+    if (INSTALL_COMMAND_PATTERN.test(line)) return line;
+  }
+  return null;
+}
+
+/** "npm" | "yarn" | "pnpm" | "bun" when the snippet contains an install command, else null. */
 export function detectPackageManager(code: string): string | null {
-  const trimmed = code.trim();
-  const match = trimmed.match(INSTALL_COMMAND_PATTERN);
-  if (!match) return null;
-  return match[1].split(" ")[0].toLowerCase();
+  const line = findInstallLine(code);
+  if (!line) return null;
+  return line.split(" ")[0].toLowerCase();
 }
 
 /** Packages named in an install command, for example "@simple-table/react". */
 export function parseInstallPackages(code: string): string {
-  const firstLine = code.trim().split("\n")[0] ?? "";
-  return firstLine
+  const line = findInstallLine(code) ?? code.trim().split("\n")[0] ?? "";
+  return line
     .split(/\s+/)
     .slice(2)
     .filter((token) => token && !token.startsWith("-"))
@@ -147,6 +173,11 @@ export function inferFrameworkFromPackages(packages: string): string | undefined
   return undefined;
 }
 
+/**
+ * An install command was copied, by a copy button or by selecting the text and copying it.
+ * `framework` and `package` are registered GA4 custom dimensions, so both are always derived
+ * from the command when the caller does not know them.
+ */
 export function trackCopyInstallCommand(params: {
   package_manager: string;
   framework?: string;

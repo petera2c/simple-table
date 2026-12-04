@@ -88,7 +88,7 @@ const CodePane = ({
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(code).then(() => {
+    const done = () => {
       const packageManager = detectPackageManager(code);
       if (packageManager) {
         trackCopyInstallCommand({
@@ -106,7 +106,14 @@ const CodePane = ({
       }
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    });
+    };
+    // Count the click even when the Clipboard API is missing or rejected (insecure context,
+    // permissions policy, in-app browsers); the user still pressed Copy.
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(code).then(done, done);
+    } else {
+      done();
+    }
   };
 
   const selectedTheme = theme === "dark" ? themes.nightOwl : themes.nightOwlLight;

@@ -1,3 +1,4 @@
+import InstallCommandBox from "@/components/InstallCommandBox";
 import { ReactNode } from "react";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -289,9 +290,12 @@ export default function FrameworkVsCompetitorLayout(props: FrameworkVsCompetitor
             </code>
             .
           </p>
-          <pre className="rounded-lg bg-gray-900 text-gray-100 p-4 text-sm overflow-x-auto mb-4">
-            <code>{props.installCommand}</code>
-          </pre>
+          <InstallCommandBox
+            className="mb-4"
+            command={props.installCommand}
+            framework={props.framework}
+            analyticsLocation="comparison_install"
+          />
           {props.migrationSnippet ? (
             <pre className="rounded-lg bg-gray-900 text-gray-100 p-4 text-sm overflow-x-auto">
               <code>{props.migrationSnippet}</code>
