@@ -599,13 +599,13 @@ export const simpleTableVsVuetifyDataTablePost: BlogPostMetadata = {
 };
 
 export const simpleTableVsPrimeVueDatatablePost: BlogPostMetadata = {
-  title: "PrimeVue DataTable vs Simple Table (2026): Size, Features, License",
+  title: "PrimeVue DataTable Alternative: Free MIT Vue Data Grid (2026)",
   description:
-    "PrimeVue DataTable compared with Simple Table for Vue 3: bundle and theme cost, virtualization, pinning, grouping, editing, and licensing. Which Vue data grid fits your app?",
+    "Looking for a PrimeVue DataTable alternative? Simple Table for Vue is MIT-licensed with built-in virtualization, pinning, grouping, and editing. Compare bundle size, features, and licensing.",
   slug: "simple-table-vs-primevue-datatable",
   tags: ["vue", "comparison", "alternatives"],
   createdAt: "2026-04-26",
-  updatedAt: "2026-07-29",
+  updatedAt: "2026-12-07",
 };
 
 export const simpleTableVsVueGoodTablePost: BlogPostMetadata = {
@@ -680,13 +680,13 @@ export const simpleTableVsFlowbiteSvelteTablePost: BlogPostMetadata = {
 };
 
 export const bestFreeSvelteDataGridPost: BlogPostMetadata = {
-  title: "Best Free Svelte Data Grid 2026: Top Picks Compared",
+  title: "Best Svelte Data Grid Libraries in 2026, Compared",
   description:
-    "The best free Svelte data grids in 2026 — Simple Table, svelte-headless-table, SVAR DataGrid, and more — compared on bundle size, features, and Svelte 5 support.",
+    "Which Svelte data grid should you use? Quick picks, then TanStack Svelte Table, SVAR DataGrid, svelte-headless-table, Flowbite Svelte, Simple Table and more compared on license, Svelte 5 support and npm downloads.",
   slug: "best-free-svelte-data-grid-2026",
   tags: ["svelte", "comparison", "alternatives", "best-practices"],
   createdAt: "2026-04-26",
-  updatedAt: "2026-10-28",
+  updatedAt: "2026-12-07",
 };
 
 // Solid

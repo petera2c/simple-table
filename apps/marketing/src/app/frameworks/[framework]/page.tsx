@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
   const fw = FRAMEWORK_HUB_BY_ID[raw];
   const competitors = FRAMEWORK_COMPETITORS[raw];
-  const title = `${fw.label} data grid setup | Simple Table`;
+  const title = `${fw.label} data grid setup`;
   const description = `Install ${fw.npmPackage} for ${fw.label}: npm command, styles import, peers (${fw.peerSummary}), FAQs, pillar guide, and links to runnable examples and docs. Free MIT-licensed alternative to ${competitors.slice(0, 3).join(", ")}.`;
   const lowerLabel = fw.label.toLowerCase();
   return {

@@ -14,6 +14,7 @@ import Link from "next/link";
 const PILLAR_GUIDES: Partial<Record<HubFrameworkId, { href: string; label: string }>> = {
   angular: { href: "/blog/best-angular-data-grids-2026", label: "Best Angular data grids in 2026" },
   react: { href: "/blog/best-react-table-libraries-2026", label: "Best React table libraries in 2026" },
+  svelte: { href: "/blog/best-free-svelte-data-grid-2026", label: "Best Svelte data grid libraries in 2026" },
 };
 
 type PageProps = { params: Promise<{ framework: string }> };

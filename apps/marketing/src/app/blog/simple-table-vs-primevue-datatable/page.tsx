@@ -4,21 +4,21 @@ import { SEO_STRINGS } from "@/constants/strings/seo";
 import { simpleTableVsPrimeVueDatatablePost } from "@/constants/blogPosts";
 
 export const metadata: Metadata = {
-  title: simpleTableVsPrimeVueDatatablePost.title,
-  description: simpleTableVsPrimeVueDatatablePost.description,
+  title: "PrimeVue DataTable Alternative: Free MIT Vue Data Grid (2026)",
+  description: "Looking for a PrimeVue DataTable alternative? Simple Table for Vue is MIT-licensed with built-in virtualization, pinning, grouping, and editing. Compare bundle size, features, and licensing.",
   keywords:
-    "primevue datatable alternative, prime vue alternative, vue 3 data grid, nuxt 3 data grid, primevue vs simple table, simple table vue, composition api data grid",
+    "primevue datatable alternative, primevue table alternative, primevue alternative, vue 3 data grid, nuxt 3 data grid, primevue vs simple table, simple table vue, composition api data grid",
   openGraph: {
-    title: simpleTableVsPrimeVueDatatablePost.title,
-    description: simpleTableVsPrimeVueDatatablePost.description,
+    title: "PrimeVue DataTable Alternative: Free MIT Vue Data Grid (2026)",
+    description: "Looking for a PrimeVue DataTable alternative? Simple Table for Vue is MIT-licensed with built-in virtualization, pinning, grouping, and editing. Compare bundle size, features, and licensing.",
     type: "article",
     images: [SEO_STRINGS.site.ogImage],
     siteName: SEO_STRINGS.site.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: simpleTableVsPrimeVueDatatablePost.title,
-    description: simpleTableVsPrimeVueDatatablePost.description,
+    title: "PrimeVue DataTable Alternative: Free MIT Vue Data Grid (2026)",
+    description: "Looking for a PrimeVue DataTable alternative? Simple Table for Vue is MIT-licensed with built-in virtualization, pinning, grouping, and editing. Compare bundle size, features, and licensing.",
     creator: SEO_STRINGS.site.creator,
     images: SEO_STRINGS.site.ogImage.url,
   },
