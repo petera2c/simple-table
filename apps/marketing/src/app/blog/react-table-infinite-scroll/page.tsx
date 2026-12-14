@@ -19,6 +19,8 @@ import { SEO_STRINGS } from "@/constants/strings/seo";
 import BlogLayout from "@/components/BlogLayout";
 import CallToActionCard from "@/components/CallToActionCard";
 import CodeBlock from "@/components/CodeBlock";
+import InstallCommandBox from "@/components/InstallCommandBox";
+import { getStackBlitzUrl } from "@/utils/getStackBlitzUrl";
 import InfiniteScrollDemoWrapper from "@/components/blog/InfiniteScrollDemoWrapper";
 import Link from "next/link";
 
@@ -51,7 +53,7 @@ export default function ReactTableInfiniteScrollPage() {
       {/* Hero Section */}
       <section className="bg-linear-to-r from-purple-50 to-indigo-50 dark:from-purple-900 dark:to-indigo-900 rounded-xl p-4 md:p-8 mb-8">
         <h1 className="text-3xl md:text-4xl font-bold mb-4 text-center text-gray-900 dark:text-gray-100">
-          React Table Infinite Scroll & Lazy Loading: Complete Guide
+          React Table Lazy Loading and Infinite Scroll
         </h1>
 
         <div className="flex justify-center mb-4 gap-2 flex-wrap">
@@ -71,8 +73,8 @@ export default function ReactTableInfiniteScrollPage() {
 
         <p className="text-lg max-w-3xl mx-auto text-center text-gray-700 dark:text-gray-300">
           Loading 50,000 rows at once kills performance and overwhelms users. Learn how to load data
-          progressively in React data grids—infinite scroll with <code>onLoadMore</code>, window vs
-          container scrolling, row virtualization, and server-side pagination—with production-ready
+          progressively in React data grids: infinite scroll with <code>onLoadMore</code>, window vs
+          container scrolling, row virtualization, and server-side pagination, with production-ready
           code.
         </p>
       </section>
@@ -94,7 +96,7 @@ export default function ReactTableInfiniteScrollPage() {
                 <strong>The fix is to load data progressively.</strong> Instead of everything at
                 once, you fetch a first slice, then load more as the user scrolls toward the bottom.
                 Combined with row virtualization, the browser only ever holds a manageable number of
-                rows in the DOM—so the grid stays smooth whether you have 200 rows or 2 million.
+                rows in the DOM, so the grid stays smooth whether you have 200 rows or 2 million.
               </p>
 
               <p className="mb-4 text-gray-700 dark:text-gray-300">
@@ -113,6 +115,42 @@ export default function ReactTableInfiniteScrollPage() {
           </div>
         </section>
 
+        {/* Quick answer */}
+        <section id="quick-answer">
+          <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6 shadow-sm">
+            <h2 className="mb-4 flex items-center gap-2 text-gray-900 dark:text-gray-100 text-2xl font-semibold">
+              <FontAwesomeIcon icon={faBolt} className="text-amber-500" />
+              Quick answer: how to lazy load a React table
+            </h2>
+            <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-700 dark:text-gray-300">
+              <li>
+                <strong>Infinite scroll:</strong> give the table a scroll container (
+                <code>height</code>, <code>maxHeight</code> or <code>scrollParent</code>), pass{" "}
+                <code>onLoadMore</code>, fetch the next batch there and append it to{" "}
+                <code>rows</code>. Guard the callback with a <code>useRef</code> so fast scrolling
+                cannot fire duplicate requests.
+              </li>
+              <li>
+                <strong>Server-side pagination:</strong> set <code>serverSidePagination</code>,{" "}
+                <code>totalRowCount</code> and <code>onPageChange</code>, and pass only the current
+                page as <code>rows</code>.
+              </li>
+              <li>
+                <strong>Lots of rows already in memory:</strong> you may not need lazy loading at
+                all. Row virtualization keeps only the visible rows in the DOM.
+              </li>
+            </ul>
+            <InstallCommandBox
+              command="npm install @simple-table/react"
+              framework="react"
+              stackBlitzUrl={getStackBlitzUrl("infinite-scroll", "react")}
+              stackBlitzLabel="Open the infinite scroll example in StackBlitz"
+              npmUrl="https://www.npmjs.com/package/@simple-table/react"
+              analyticsLocation="blog_react_table_infinite_scroll"
+            />
+          </div>
+        </section>
+
         {/* Live Demo */}
         <section id="live-demo">
           <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 md:p-6 shadow-sm">
@@ -124,7 +162,7 @@ export default function ReactTableInfiniteScrollPage() {
             <div className="prose prose-gray dark:prose-invert max-w-none mb-4">
               <p className="text-gray-700 dark:text-gray-300">
                 Scroll to the bottom of the table below. As you approach the end, the grid calls{" "}
-                <code>onLoadMore</code>, fetches the next batch, and appends it seamlessly—until
+                <code>onLoadMore</code>, fetches the next batch, and appends it seamlessly, until
                 there is no more data to load.
               </p>
             </div>
@@ -261,7 +299,7 @@ export default function ReactTableInfiniteScrollPage() {
               <p className="mb-4 text-gray-700 dark:text-gray-300">
                 Simple Table fires <code>onLoadMore</code> when the user scrolls within{" "}
                 <code>infiniteScrollThreshold</code> pixels of the bottom (200px by default). The
-                table doesn't fetch or store data for you—you own that. Your job is three steps:
+                table doesn't fetch or store data for you; you own that. Your job is three steps:
               </p>
 
               <ol className="list-decimal pl-5 mb-6 space-y-2 text-gray-700 dark:text-gray-300">
@@ -341,7 +379,7 @@ export default function OrdersTable() {
                 <p className="text-gray-700 dark:text-gray-300">
                   <strong>The two bugs everyone hits:</strong> (1) a stale closure lets multiple
                   scroll ticks fire <code>onLoadMore</code> before your <code>loading</code> state
-                  commits—use a synchronous <code>useRef</code> guard. (2) Computing the next batch
+                  commits, so use a synchronous <code>useRef</code> guard. (2) Computing the next batch
                   from a stale variable instead of the <code>prev</code> value inside{" "}
                   <code>setRows</code> produces duplicate rows. Both are solved above.
                 </p>
@@ -367,7 +405,7 @@ export default function OrdersTable() {
             <div className="prose prose-gray dark:prose-invert max-w-none">
               <p className="mb-4 text-gray-700 dark:text-gray-300">
                 There are two ways to give the table a scroll context. They are mutually
-                exclusive—and one of them is the most common real-app layout.
+                exclusive, and one of them is the most common real-app layout.
               </p>
 
               <h3 className="text-xl font-semibold mb-3 text-gray-900 dark:text-gray-100">
@@ -383,7 +421,7 @@ export default function OrdersTable() {
                 2. Page scroll with <code>scrollParent="window"</code>
               </h3>
               <p className="mb-4 text-gray-700 dark:text-gray-300">
-                Want the table to grow to its natural height and let the page scroll—like a normal
+                Want the table to grow to its natural height and let the page scroll, like a normal
                 article section? Drop <code>height</code>/<code>maxHeight</code> and pass{" "}
                 <code>scrollParent</code>. The window's scroll position then drives both
                 virtualization and <code>onLoadMore</code>.
@@ -413,7 +451,7 @@ export default function OrdersTable() {
               </p>
               <ul className="list-disc pl-5 space-y-2 text-gray-700 dark:text-gray-300 mb-6">
                 <li>
-                  <strong>Virtualizes against the parent</strong>—only rows in the parent's viewport
+                  <strong>Virtualizes against the parent</strong>: only rows in the parent's viewport
                   render, even with tens of thousands of rows.
                 </li>
                 <li>
@@ -442,7 +480,7 @@ export default function OrdersTable() {
                   </li>
                   <li>
                     With <strong>no</strong> <code>height</code>/<code>maxHeight</code> and{" "}
-                    <strong>no</strong> <code>scrollParent</code>, the table renders every row—no
+                    <strong>no</strong> <code>scrollParent</code>, the table renders every row, no
                     virtualization and <code>onLoadMore</code> never fires.
                   </li>
                 </ul>
@@ -462,7 +500,7 @@ export default function OrdersTable() {
             <div className="prose prose-gray dark:prose-invert max-w-none">
               <p className="mb-4 text-gray-700 dark:text-gray-300">
                 When users need stable pages instead of an endless list, use server-side pagination.
-                Set <code>serverSidePagination</code> so the table stops slicing rows internally—you
+                Set <code>serverSidePagination</code> so the table stops slicing rows internally; you
                 supply exactly one page of <code>rows</code>, and the table renders the footer
                 controls and tells you when the page changes via <code>onPageChange</code>. Provide{" "}
                 <code>totalRowCount</code> so it can compute the number of pages.
@@ -556,7 +594,7 @@ export default function ServerPaginatedTable() {
 
               <p className="mb-4 text-gray-700 dark:text-gray-300">
                 Virtualization turns on automatically the moment you give the table a scroll
-                context—<code>height</code>, <code>maxHeight</code>, or <code>scrollParent</code>.
+                context: <code>height</code>, <code>maxHeight</code>, or <code>scrollParent</code>.
                 That's the same prop that enables infinite scroll, so you get both together. To see
                 how far this scales, read{" "}
                 <Link
@@ -611,7 +649,7 @@ export default function ServerPaginatedTable() {
                   <FontAwesomeIcon icon={faCheckCircle} className="text-green-500 mt-1 shrink-0" />
                   <span>
                     <strong>Pick a scroll mode:</strong> <code>height</code> for container scroll or{" "}
-                    <code>scrollParent="window"</code> for page scroll—never expect infinite scroll
+                    <code>scrollParent="window"</code> for page scroll, and never expect infinite scroll
                     without one of them.
                   </span>
                 </li>
@@ -634,7 +672,7 @@ export default function ServerPaginatedTable() {
 
               <p className="text-gray-700 dark:text-gray-300">
                 Whether you're building activity feeds, log viewers, or admin dashboards, Simple
-                Table gives you progressive loading and virtualization for free—no enterprise
+                Table gives you progressive loading and virtualization for free, no enterprise
                 license required.
               </p>
             </div>

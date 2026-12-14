@@ -350,13 +350,13 @@ export const reactCustomCellRendererPost: BlogPostMetadata = {
 };
 
 export const reactTableInfiniteScrollPost: BlogPostMetadata = {
-  title: "React Table Infinite Scroll & Lazy Loading: Complete Guide (2026)",
+  title: "React Table Lazy Loading and Infinite Scroll, With Code",
   description:
-    "Implement infinite scroll and lazy loading in React data grids. Learn Simple Table's onLoadMore callback, window vs container scroll, row virtualization, and server-side pagination—with production-ready code and pitfalls to avoid.",
+    "How to lazy load rows in a React table: infinite scroll with onLoadMore, server-side pagination, and virtualization for large datasets. Working code plus the bug that causes duplicate fetches.",
   slug: "react-table-infinite-scroll",
   tags: ["react", "infinite-scroll", "performance", "tutorials"],
   createdAt: "2026-06-22",
-  updatedAt: "2026-06-22",
+  updatedAt: "2026-12-14",
 };
 
 export const handsontablePricing2026Post: BlogPostMetadata = {
@@ -1031,7 +1031,19 @@ export const vanillaTreeDataTablesPost: BlogPostMetadata = {
 };
 
 // Array of all blog posts using the individual objects
+// JavaScript (framework-agnostic) pillar
+export const bestJavascriptDataGridsPost: BlogPostMetadata = {
+  title: "Best JavaScript Data Grids in 2026, Compared",
+  description:
+    "AG Grid, TanStack Table, Handsontable, Tabulator, RevoGrid, Grid.js, SlickGrid and Simple Table compared on license, measured bundle size and npm downloads, with quick picks.",
+  slug: "best-javascript-data-grids",
+  tags: ["vanilla", "comparison", "alternatives", "best-practices"],
+  createdAt: "2026-08-05",
+  updatedAt: "2026-12-14",
+};
+
 export const BLOG_POSTS: BlogPostMetadata[] = [
+  bestJavascriptDataGridsPost,
   simpleTableMitLicensePost,
   // Tier 2 framework-specific competitor comparisons
   simpleTableVsAgGridAngularPost,

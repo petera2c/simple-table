@@ -1010,9 +1010,9 @@ export const SEO_STRINGS = {
       "simple-table, data-grid, datagrid, data table, cell highlighting, table selection, typescript table, data analysis, javascript data grid",
   },
   cellRenderer: {
-    title: "Custom Cell Renderers with Simple Table",
+    title: "Custom Cell Renderer for React and JavaScript Tables",
     description:
-      "Create custom cell renderers for your data grid with Simple Table. Display rich content in your datagrid or data table in React, Vue, Angular, Svelte, Solid, or vanilla TypeScript.",
+      "Render badges, links, buttons and progress bars inside table cells with a cellRenderer function. Examples for React, Vue, Angular, Svelte, Solid and vanilla TypeScript.",
     keywords:
       "simple-table, data-grid, datagrid, data table, cell renderer, custom table cells, typescript table, data visualization, javascript data grid",
   },
