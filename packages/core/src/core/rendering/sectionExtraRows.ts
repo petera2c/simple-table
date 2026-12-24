@@ -172,12 +172,17 @@ export function renderNestedGridRows(
         // 2x rAF so the browser commits the initial height frame before we
         // flip in the transition + final height — without this the change
         // collapses into a single paint and there's nothing to animate.
-        requestAnimationFrame(() => {
+        const growSpacer = () => {
+          spacer.style.transition = transitionStyle;
+          spacer.style.height = `${finalWrapperHeight}px`;
+        };
+        if (animationCoordinator) {
+          animationCoordinator.schedulePaintThen(growSpacer);
+        } else {
           requestAnimationFrame(() => {
-            spacer.style.transition = transitionStyle;
-            spacer.style.height = `${finalWrapperHeight}px`;
+            requestAnimationFrame(growSpacer);
           });
-        });
+        }
       }
     } else {
       nestedContext.depth = tableRow.depth > 0 ? tableRow.depth - 1 : 0;
@@ -201,12 +206,17 @@ export function renderNestedGridRows(
         lastWrapperHeight: finalWrapperHeight,
       });
       if (animationsActive && initialHeight !== finalWrapperHeight) {
-        requestAnimationFrame(() => {
+        const growRow = () => {
+          element.style.transition = transitionStyle;
+          element.style.height = `${finalWrapperHeight}px`;
+        };
+        if (animationCoordinator) {
+          animationCoordinator.schedulePaintThen(growRow);
+        } else {
           requestAnimationFrame(() => {
-            element.style.transition = transitionStyle;
-            element.style.height = `${finalWrapperHeight}px`;
+            requestAnimationFrame(growRow);
           });
-        });
+        }
       }
     }
   });
@@ -298,12 +308,17 @@ export function renderStateRows(
       // 2x rAF: the browser must paint the initial height=0 frame before
       // the transition starts, otherwise the change collapses into one
       // paint and there's nothing to animate from.
-      requestAnimationFrame(() => {
+      const growStateRow = () => {
+        rowElement.style.transition = transitionStyle;
+        rowElement.style.height = `${context.rowHeight}px`;
+      };
+      if (animationCoordinator) {
+        animationCoordinator.schedulePaintThen(growStateRow);
+      } else {
         requestAnimationFrame(() => {
-          rowElement.style.transition = transitionStyle;
-          rowElement.style.height = `${context.rowHeight}px`;
+          requestAnimationFrame(growStateRow);
         });
-      });
+      }
     } else {
       section.appendChild(rowElement);
     }

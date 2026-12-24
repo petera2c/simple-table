@@ -134,6 +134,7 @@ const renderRowSeparators = (
   context: CellRenderContext,
   renderedSeparators: Map<number, HTMLElement>,
   allRows?: TableRow[],
+  animationCoordinator?: AnimationCoordinator,
 ): void => {
   const viewport = getHorizontalScrollViewport(container);
   const host = getHorizontalScrollContentHost(viewport);
@@ -272,7 +273,22 @@ const renderRowSeparators = (
 
         // Update transform only if the rendered top pixel changed
         if (!cachedMetadata || cachedMetadata.topPx !== topPx) {
-          separator.style.transform = `translate3d(0, ${topPx}px, 0)`;
+          const shouldFlip =
+            Boolean(cachedMetadata) &&
+            Boolean(animationCoordinator?.isEnabled()) &&
+            Boolean(animationCoordinator?.hasSnapshot());
+          if (shouldFlip && cachedMetadata && animationCoordinator) {
+            separator.style.transition = "none";
+            separator.style.transform = `translate3d(0, ${cachedMetadata.topPx}px, 0)`;
+            animationCoordinator.schedulePaintThen(() => {
+              if (!separator.isConnected) return;
+              separator.style.transition = `transform ${animationCoordinator.getDuration()}ms ${animationCoordinator.getEasing()}`;
+              separator.style.transform = `translate3d(0, ${topPx}px, 0)`;
+            });
+          } else {
+            separator.style.transition = "";
+            separator.style.transform = `translate3d(0, ${topPx}px, 0)`;
+          }
         }
 
         // Update cached metadata
@@ -423,7 +439,17 @@ export const renderBodyCells = (
         return;
       }
 
-      const newPos = newCellLayout?.get(cellId);
+      let newPos = newCellLayout?.get(cellId);
+      if (!newPos && newCellLayout && animationCoordinator?.shouldRetain(cellId)) {
+        const height = parseFloat(element.style.height || "0");
+        const width = parseFloat(element.style.width || "0");
+        newPos = {
+          left: parseFloat(element.style.left || "0"),
+          top: parseFloat(element.style.top || "0") + (viewport.clientHeight || height),
+          width,
+          height,
+        };
+      }
       if (animationCoordinator && animationCoordinator.shouldRetain(cellId) && newPos) {
         const oldTop = parseFloat(element.style.top || "0");
         const oldLeft = parseFloat(element.style.left || "0");
@@ -816,19 +842,17 @@ export const renderBodyCells = (
   // `.st-accordion-animating` CSS class transitions `width`/`height` between
   // them. Mirrors the double-rAF pattern in `bodyCell/expansion.ts` for
   // chevron rotation.
-  if (accordionAxis && accordionGrowFromZero.length > 0) {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        for (const { element, cell } of accordionGrowFromZero) {
-          if (!element.isConnected) continue;
-          if (accordionAxis === "vertical") {
-            element.style.height = `${cell.height}px`;
-          } else {
-            element.style.width = `${cell.width}px`;
-          }
-          delete element.dataset.stAccordionGrow;
+  if (accordionAxis && accordionGrowFromZero.length > 0 && animationCoordinator) {
+    animationCoordinator.schedulePaintThen(() => {
+      for (const { element, cell } of accordionGrowFromZero) {
+        if (!element.isConnected) continue;
+        if (accordionAxis === "vertical") {
+          element.style.height = `${cell.height}px`;
+        } else {
+          element.style.width = `${cell.width}px`;
         }
-      });
+        delete element.dataset.stAccordionGrow;
+      }
     });
   }
 
@@ -837,7 +861,14 @@ export const renderBodyCells = (
   // is cheap on scroll renders: it iterates `allRows` (one viewport-sized
   // band) and only touches the DOM for separators whose top/strong-border/
   // section-width actually changed (see `SeparatorMetadata` cache).
-  renderRowSeparators(viewport, cellsToRender, context, renderedSeparators, allRows);
+  renderRowSeparators(
+    viewport,
+    cellsToRender,
+    context,
+    renderedSeparators,
+    allRows,
+    animationCoordinator,
+  );
 
   // Drop row elements that no longer hold any cells (retained animation ghosts
   // keep their row alive until they finish and remove themselves).

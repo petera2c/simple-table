@@ -4,7 +4,7 @@ import { setFlipCompensationEnabled } from "../utils/setAbsoluteCellPosition";
 import { CellSlideAnimator } from "./CellSlideAnimator";
 import { getHorizontalScrollViewport } from "./horizontalScroll/scrollLayer";
 
-const DEFAULT_DURATION = 400;
+const DEFAULT_DURATION = 240;
 /** After the last window resize, skip cell motion for this long. */
 const LAYOUT_BUSY_MS = 250;
 /**
@@ -14,7 +14,7 @@ const LAYOUT_BUSY_MS = 250;
  * viewport and settling into its final spot), so a decelerating curve
  * reads naturally as the cell "arriving".
  */
-const DEFAULT_EASING = "ease-out";
+const DEFAULT_EASING = "cubic-bezier(0.2, 0.8, 0.2, 1)";
 /**
  * Easing for outgoing (retained) cells. Accelerating curve: the cell
  * leaves slowly and exits quickly. The visible portion of an outgoing
@@ -210,11 +210,19 @@ export class AnimationCoordinator {
   /** Outgoing cells the renderer handed off; keyed per container so play() finds them. */
   private retainedCells: Map<HTMLElement, Map<string, HTMLElement>> = new Map();
   private prefersReducedMotion: boolean;
+  private reducedMotionMedia: MediaQueryList | null = null;
+  private onReducedMotionChange = (): void => {
+    this.prefersReducedMotion = this.reducedMotionMedia?.matches ?? readPrefersReducedMotion();
+    if (this.prefersReducedMotion) {
+      this.cancel();
+    }
+  };
   /** Skip cell motion while the window or parent size is still changing. */
   private layoutBusyUntil = 0;
   private onWindowResize = (): void => {
     this.noteLayoutBusy();
   };
+  private paintThenRafs: number[] = [];
   /**
    * Per-render cache of scroller layout metrics. Reading
    * `scrollHeight`/`clientHeight`/etc. after a style mutation forces a sync
@@ -276,8 +284,17 @@ export class AnimationCoordinator {
     this.easing = opts.easing ?? DEFAULT_EASING;
     this.prefersReducedMotion = readPrefersReducedMotion();
     this.cellSlideAnimator.setDuration(this.duration);
+    this.cellSlideAnimator.setEasing(this.easing);
     if (typeof window !== "undefined") {
       window.addEventListener("resize", this.onWindowResize, { passive: true });
+      if (typeof window.matchMedia === "function") {
+        try {
+          this.reducedMotionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
+          this.reducedMotionMedia.addEventListener("change", this.onReducedMotionChange);
+        } catch {
+          this.reducedMotionMedia = null;
+        }
+      }
     }
   }
 
@@ -307,6 +324,7 @@ export class AnimationCoordinator {
   setEasing(easing: string): void {
     if (typeof easing === "string" && easing.length > 0) {
       this.easing = easing;
+      this.cellSlideAnimator.setEasing(easing);
     }
   }
 
@@ -586,6 +604,28 @@ export class AnimationCoordinator {
    */
   hasSnapshotEntry(cellId: string): boolean {
     return Boolean(this.snapshot?.has(cellId));
+  }
+
+  hasSnapshot(): boolean {
+    return this.snapshot !== null;
+  }
+
+  schedulePaintThen(fn: () => void): void {
+    const outer = requestAnimationFrame(() => {
+      const inner = requestAnimationFrame(() => {
+        this.paintThenRafs = this.paintThenRafs.filter((id) => id !== outer && id !== inner);
+        fn();
+      });
+      this.paintThenRafs.push(inner);
+    });
+    this.paintThenRafs.push(outer);
+  }
+
+  cancelPaintThen(): void {
+    for (const id of this.paintThenRafs) {
+      cancelAnimationFrame(id);
+    }
+    this.paintThenRafs = [];
   }
 
   /**
@@ -960,25 +1000,21 @@ export class AnimationCoordinator {
 
     map.set(cellId, element);
 
-    // The accordion CSS transition (width/height) is on `.st-cell` /
-    // `.st-header-cell` while `.st-accordion-animating` is set on the root.
-    // We don't get a `transitionend` handle to it from the FLIP transform
-    // listener, so use a duration-based timeout for cleanup.
+    const transitionEndHandler = (event: TransitionEvent) => {
+      if (event.propertyName !== "width" && event.propertyName !== "height") return;
+      if (!this.inFlight.has(cellId)) return;
+      this.finalizeCell(cellId, element);
+    };
+    element.addEventListener("transitionend", transitionEndHandler);
+
     const cleanupTimeout = window.setTimeout(() => {
-      const m = this.retainedCells.get(container);
-      if (m && m.get(cellId) === element) {
-        m.delete(cellId);
-      }
-      this.onHostDiscard?.(element);
-      element.remove();
+      this.finalizeCell(cellId, element);
     }, this.duration + SAFETY_TIMEOUT_SLACK);
 
-    // Reuse the inFlight bookkeeping so cancel() and discardRetainedIfPresent
-    // can tear the timeout down cleanly.
     this.inFlight.set(cellId, {
       element,
       cleanupTimeout,
-      transitionEndHandler: () => {},
+      transitionEndHandler,
       isRetained: true,
     });
   }
@@ -1390,6 +1426,8 @@ export class AnimationCoordinator {
     this.incomingOrigins = null;
     this.accordionPreVisibleAccessors = null;
     this.clearScrollerMetricsCache();
+    this.cancelPaintThen();
+    this.cellSlideAnimator.cancelAll();
     if (this.scheduledFlip) {
       cancelAnimationFrame(this.scheduledFlip.rafId);
       this.scheduledFlip = null;
@@ -1416,6 +1454,10 @@ export class AnimationCoordinator {
   destroy(): void {
     if (typeof window !== "undefined") {
       window.removeEventListener("resize", this.onWindowResize);
+    }
+    if (this.reducedMotionMedia) {
+      this.reducedMotionMedia.removeEventListener("change", this.onReducedMotionChange);
+      this.reducedMotionMedia = null;
     }
     this.setColumnReordering(false);
     this.cellSlideAnimator.destroy();

@@ -338,6 +338,9 @@ export class SimpleTableVanilla<TData extends RowData = Row> {
         this.render("sortManager");
       },
       onFilterNotify: (filteredRows) => {
+        if (!this.suppressNextAnimationSnapshot) {
+          this.accordionController.captureSnapshot();
+        }
         this.syncPivotPipeline(filteredRows);
         this.render("filterManager");
       },
@@ -675,9 +678,13 @@ export class SimpleTableVanilla<TData extends RowData = Row> {
   }
 
   update(config: Partial<SimpleTableConfigInput<TData>>): void {
+    const previousQuickFilter = this.config.quickFilter;
     this.isUpdating = true;
     applyTableUpdate(this.getLiveHost(), config);
     this.isUpdating = false;
+    if (quickFilterChanged(previousQuickFilter, this.config.quickFilter)) {
+      this.accordionController.captureSnapshot();
+    }
     this.render("update");
   }
 
@@ -785,6 +792,9 @@ export class SimpleTableVanilla<TData extends RowData = Row> {
       },
       getCurrentPage: () => this.currentPage,
       setCurrentPage: (page) => {
+        if (page !== this.currentPage) {
+          this.accordionController.captureSnapshot();
+        }
         if (
           page !== this.currentPage &&
           this.config.enablePagination &&
@@ -888,3 +898,10 @@ export class SimpleTableVanilla<TData extends RowData = Row> {
     return this.liveHost;
   }
 }
+
+const quickFilterChanged = (
+  previous: SimpleTableConfig["quickFilter"],
+  next: SimpleTableConfig["quickFilter"],
+): boolean =>
+  (previous?.text ?? "") !== (next?.text ?? "") ||
+  (previous?.mode ?? "simple") !== (next?.mode ?? "simple");

@@ -197,7 +197,6 @@ export const attachDragHandlers = (
     draggedHeaderRef.current = null;
     hoveredHeaderRef.current = null;
     cellElement.classList.remove("st-dragging");
-    context.animationCoordinator?.setColumnReordering(false);
 
     // Keep pass-through header paint until in-flight FLIPs finish; individual
     // cells also carry `.st-flip-active` as a belt-and-suspenders. If the user
@@ -223,6 +222,8 @@ export const attachDragHandlers = (
       dragEndCommitTimeoutId = null;
       if (draggedHeaderRef.current) return;
       context.setHeaders((prev) => [...prev]);
+      context.animationCoordinator?.setColumnReordering(false);
+      requestAnimationFrame(clearReorderClass);
       if (context.onColumnOrderChange) {
         context.onColumnOrderChange(deepClone(context.getHeaders()));
       }

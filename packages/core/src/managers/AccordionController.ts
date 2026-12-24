@@ -91,12 +91,6 @@ export class AccordionController {
       root.style.removeProperty(ACCORDION_DURATION_VAR);
       root.style.removeProperty(ACCORDION_EASING_VAR);
       this.pendingAccordionAxis = null;
-      this.captureSnapshot();
-      const duration = animationCoordinator.getDuration();
-      this.accordionCleanupTimerId = window.setTimeout(() => {
-        this.accordionCleanupTimerId = null;
-      }, duration + ACCORDION_CLEANUP_BUFFER_MS);
-      return;
     }
 
     this.captureSnapshot();

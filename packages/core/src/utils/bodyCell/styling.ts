@@ -483,7 +483,7 @@ export const createBodyCellElement = (
               );
               setTimeout(() => {
                 cellElement.classList.remove("st-cell-updating-first", "st-cell-updating");
-              }, 800);
+              }, 600);
             }
           }
         },

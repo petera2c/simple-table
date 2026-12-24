@@ -25,6 +25,7 @@ const parsePx = (value: string): number => {
 
 export type CellSlideAnimatorOptions = {
   duration?: number;
+  easing?: string;
 };
 
 export type CellSlideKeyframe = {
@@ -78,16 +79,24 @@ const clearTransform = (el: HTMLElement): void => {
 export class CellSlideAnimator {
   private active = false;
   private duration: number;
+  private easing: string;
   /** Snapshot taken at beginOrderChange — visual before style.left/top rewrites. */
   private pendingSnap: Map<string, VisualSnap> | null = null;
-  private running = new Set<string>();
+  private running = new Map<string, HTMLElement>();
 
   constructor(opts: CellSlideAnimatorOptions = {}) {
-    this.duration = opts.duration ?? 400;
+    this.duration = opts.duration ?? 240;
+    this.easing = opts.easing ?? "cubic-bezier(0.2, 0.8, 0.2, 1)";
   }
 
   setDuration(duration: number): void {
     this.duration = duration;
+  }
+
+  setEasing(easing: string): void {
+    if (typeof easing === "string" && easing.length > 0) {
+      this.easing = easing;
+    }
   }
 
   setActive(active: boolean): void {
@@ -236,8 +245,8 @@ export class CellSlideAnimator {
         fromY: 0,
         toX: remain.toX,
         toY: 0,
-        easing: "linear",
-        duration: Math.max(this.duration, Math.min(2500, Math.round(Math.abs(remain.fromX) * 3))),
+        easing: this.easing,
+        duration: this.duration,
       });
     }
 
@@ -247,7 +256,8 @@ export class CellSlideAnimator {
       if (el.classList.contains("st-header-cell")) continue;
       const accessor = el.getAttribute("data-accessor");
       if (!accessor || !remains.has(accessor)) continue;
-      const remain = remains.get(accessor)!;
+      const remain = remains.get(accessor);
+      if (!remain) continue;
       this.animate({
         element: el,
         id: `body:${accessor}:${i}`,
@@ -255,8 +265,8 @@ export class CellSlideAnimator {
         fromY: 0,
         toX: remain.toX,
         toY: 0,
-        easing: "linear",
-        duration: Math.max(this.duration, Math.min(2500, Math.round(Math.abs(remain.fromX) * 3))),
+        easing: this.easing,
+        duration: this.duration,
       });
     }
   }
@@ -292,7 +302,7 @@ export class CellSlideAnimator {
     }
 
     const duration = slide.duration ?? this.duration;
-    const easing = slide.easing ?? "ease-out";
+    const easing = slide.easing ?? this.easing;
     const from = `translate3d(${fromX}px, ${fromY}px, 0)`;
     const to = `translate3d(${toX}px, ${toY}px, 0)`;
 
@@ -300,7 +310,7 @@ export class CellSlideAnimator {
     el.style.willChange = "transform";
     el.style.pointerEvents = "none";
     el.classList.add(FLIP_ACTIVE_CLASS);
-    this.running.add(id);
+    this.running.set(id, el);
 
     if (typeof el.animate !== "function") {
       window.setTimeout(() => {
@@ -360,16 +370,28 @@ export class CellSlideAnimator {
         .find((a) => (a as Animation & { id?: string }).id === CELL_SLIDE_ANIM_ID);
       if (current && current !== anim) return;
       finished = true;
+      if (Math.abs(toX) < MIN_DELTA && Math.abs(toY) < MIN_DELTA) {
+        clearTransform(el);
+      } else {
+        el.style.transform = to;
+      }
       this.running.delete(id);
       slide.onFinish?.();
     });
     return true;
   }
 
+  cancelAll(): void {
+    this.running.forEach((el) => {
+      cancelCellSlideAnims(el);
+      clearTransform(el);
+    });
+    this.running.clear();
+  }
+
   destroy(): void {
     this.active = false;
     this.pendingSnap = null;
-    this.running.clear();
+    this.cancelAll();
   }
 }
-

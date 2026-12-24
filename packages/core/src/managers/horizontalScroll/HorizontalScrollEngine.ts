@@ -102,7 +102,7 @@ export class HorizontalScrollEngine {
     const isFollower = role === "header" || role === "body" || role === "sticky";
     const layer = isFollower ? ensureHorizontalScrollLayer(element) : null;
     if (isFollower) {
-      element.style.overflowX = "clip";
+      element.style.overflow = "clip";
     }
 
     const pane: RegisteredPane = {

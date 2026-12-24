@@ -705,7 +705,7 @@ export class SelectionManager {
         setTimeout(() => {
           this.warningFlashCells = new Set();
           this.updateCellFlashClasses();
-        }, 800);
+        }, 600);
       }
     } catch (error) {
       console.warn("Failed to paste from clipboard:", error);

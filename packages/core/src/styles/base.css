@@ -237,9 +237,7 @@
 .st-body-main,
 .st-body-pinned-left,
 .st-body-pinned-right {
-  overflow-x: hidden;
-  overflow-x: clip;
-  overflow-y: hidden;
+  overflow: clip;
   position: relative;
   min-width: 0;
 }
@@ -328,8 +326,7 @@
 .st-sticky-section-left,
 .st-sticky-section-main,
 .st-sticky-section-right {
-  overflow: hidden;
-  overflow-x: clip;
+  overflow: clip;
   position: relative;
 }
 
@@ -1191,9 +1188,14 @@
   z-index: 10;
   height: 100%;
   background-color: var(--st-column-editor-popout-background-color);
-  transition: width var(--st-transition-duration) var(--st-transition-ease);
+  transition:
+    width var(--st-transition-duration) var(--st-transition-ease),
+    transform var(--st-transition-duration) var(--st-transition-ease),
+    opacity var(--st-transition-duration) var(--st-transition-ease);
   overflow: hidden;
   width: 0;
+  opacity: 0;
+  transform: translateX(12px);
   cursor: default;
 }
 .st-column-editor-popout-content {
@@ -1538,6 +1540,8 @@
 .st-column-editor-popout.open {
   min-width: 240px;
   width: auto;
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .st-column-editor-popout.left {
@@ -1664,7 +1668,8 @@
   }
 }
 
-.st-cell-updating {
+.st-cell-updating,
+.st-cell-updating-first {
   animation: cell-flash 0.6s ease-in-out;
 }
 
@@ -2340,4 +2345,22 @@
 .st-line-area-chart,
 .st-bar-chart {
   overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simple-table-root {
+    --st-transition-duration: 0s;
+    --st-accordion-duration: 0s;
+  }
+
+  .simple-table-root .st-loading-skeleton,
+  .simple-table-root .st-cell-updating,
+  .simple-table-root .st-cell-updating-first,
+  .simple-table-root .st-cell-copy-flash,
+  .simple-table-root .st-cell-copy-flash-first,
+  .simple-table-root .st-cell-warning-flash,
+  .simple-table-root .st-cell-warning-flash-first,
+  .simple-table-root .st-tooltip {
+    animation: none;
+  }
 }
