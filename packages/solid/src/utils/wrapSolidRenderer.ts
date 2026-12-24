@@ -6,6 +6,17 @@ import type { MountRegistry } from "../MountRegistry";
 
 const ST_RENDERER_GENERATION = Symbol.for("simple-table.rendererGeneration");
 
+function renderSolid(
+  registry: MountRegistry,
+  code: () => ReturnType<Component<any>>,
+  element: HTMLElement,
+) {
+  if (registry.owner) {
+    return render(code, element, undefined, { owner: registry.owner });
+  }
+  return render(code, element);
+}
+
 /**
  * Wraps a Solid component into a function that returns an HTMLElement, matching
  * the vanilla renderer contract expected by simple-table-core.
@@ -20,7 +31,7 @@ export function wrapSolidRenderer<P extends object>(
 ): (props: P) => HTMLElement {
   return (props: P): HTMLElement => {
     const el = document.createElement("div");
-    const dispose = render(() => createComponent(component, props as any), el);
+    const dispose = renderSolid(registry, () => createComponent(component, props as any), el);
     registry.register(el, dispose);
     return el;
   };
@@ -42,7 +53,7 @@ function mountReusableSolidHost<P extends object>(
   const host = document.createElement("div");
   const [store, setStore] = createStore(props as object);
   const [comp, setComp] = createSignal<Component<P>>(getComponent());
-  const dispose = render(() => {
+  const dispose = renderSolid(registry, () => {
     return createComponent(Dynamic as any, mergeProps(store, {
       get component() {
         return comp();
@@ -112,7 +123,7 @@ export function wrapCachedSolidRenderer<P extends object>(
 
   const wrapped = (props: P): HTMLElement => {
     const el = document.createElement("div");
-    const dispose = render(() => createComponent(slot.component, props as any), el);
+    const dispose = renderSolid(registry, () => createComponent(slot.component, props as any), el);
     registry.register(el, dispose);
     return el;
   };
@@ -153,7 +164,7 @@ export function wrapSolidColumnEditorRowRenderer(
  */
 export function wrapSolidNode(registry: MountRegistry, node: any): HTMLElement {
   const el = document.createElement("div");
-  const dispose = render(() => node, el);
+  const dispose = renderSolid(registry, () => node, el);
   registry.register(el, dispose);
   return el;
 }

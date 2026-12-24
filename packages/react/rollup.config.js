@@ -47,6 +47,7 @@ export default {
           format: "esm",
           sourcemap: true,
           entryFileNames: "index.es.js",
+          banner: '"use client";',
         },
       ]
     : [
@@ -57,6 +58,7 @@ export default {
           entryFileNames: "[name].js",
           chunkFileNames: "[name]-[hash].js",
           exports: "named",
+          banner: '"use client";',
         },
         {
           dir: "dist",
@@ -64,6 +66,7 @@ export default {
           sourcemap: true,
           entryFileNames: "index.es.js",
           chunkFileNames: "[name]-[hash].js",
+          banner: '"use client";',
         },
       ],
 
@@ -138,5 +141,16 @@ export default {
           comments: false,
         },
       }),
+
+    {
+      name: "use-client-banner",
+      generateBundle(_options, bundle) {
+        for (const file of Object.values(bundle)) {
+          if (file.type !== "chunk") continue;
+          if (file.code.startsWith('"use client"')) continue;
+          file.code = `"use client";\n${file.code}`;
+        }
+      },
+    },
   ].filter(Boolean),
 };

@@ -1,4 +1,13 @@
-import { defineComponent, onMounted, onUnmounted, watch, ref, h, camelize } from "vue";
+import {
+  defineComponent,
+  getCurrentInstance,
+  onMounted,
+  onUnmounted,
+  watch,
+  ref,
+  h,
+  camelize,
+} from "vue";
 import type { DefineComponent } from "vue";
 import {
   SimpleTableVanilla,
@@ -8,6 +17,14 @@ import {
 import type { SimpleTableConfig, TableAPI } from "simple-table-core";
 import { buildVanillaConfig, resolveVueColumns } from "./buildVanillaConfig";
 import { MountRegistry } from "./MountRegistry";
+import { VuePortalBridge, renderVuePortals } from "./VuePortalBridge";
+import {
+  collectVueSlots,
+  hasContentSlots,
+  SIMPLE_TABLE_VUE_EMITS,
+  simpleTableVueProps,
+  slotsFingerprint,
+} from "./vueProps";
 import type {
   SimpleTableExposed,
   SimpleTableVueProps,
@@ -15,40 +32,18 @@ import type {
   VueDefaultRowData,
 } from "./types";
 
-/**
- * SimpleTable — Vue 3 adapter for simple-table-core.
- *
- * Accepts the same props as SimpleTableProps (the vanilla user-facing API) but
- * with Vue component types for all renderer props.
- *
- * `TData` is typed on `SimpleTableVueProps` / `VueColumnDef`; prefer typed
- * `rows` / `columns` in script. Template attrs inference may be weaker than
- * React/Solid JSX.
- *
- * Use Vue's template ref to access the full TableAPI imperative interface:
- *
- * @example
- * <template>
- *   <SimpleTable ref="tableRef" :rows="rows" :columns="headers" :get-row-id="getRowId" />
- * </template>
- *
- * <script setup lang="ts">
- * import { ref } from 'vue'
- * import type { SimpleTableExposed } from '@simple-table/vue'
- * const tableRef = ref<SimpleTableExposed<HREmployee> | null>(null)
- * </script>
- */
-/**
- * Vue preserves the original casing of attrs for undeclared props.
- * Template authors use kebab-case (:columns, :enable-pagination),
- * which the compiler outputs as "columns" etc. in the VNode props.
- * Since our props option is empty, these land in attrs with hyphens.
- * We camelize here so buildVanillaConfig receives the expected camelCase keys.
- */
 function camelizeAttrs(attrs: Record<string, unknown>): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const key in attrs) {
     out[camelize(key)] = attrs[key] === "" ? true : attrs[key];
+  }
+  return out;
+}
+
+function definedProps(props: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const key of Object.keys(props)) {
+    if (props[key] !== undefined) out[key] = props[key];
   }
   return out;
 }
@@ -68,28 +63,107 @@ function shallowTablePropsChanged(
   return false;
 }
 
+function emitOrProp<T extends unknown[]>(
+  handler: ((...args: T) => unknown) | undefined,
+  emit: (event: string, ...args: unknown[]) => void,
+  event: string,
+  args: T,
+): unknown {
+  if (handler) return handler(...args);
+  emit(event, ...args);
+  return undefined;
+}
+
+function withEmits(
+  props: SimpleTableVueProps,
+  emit: (event: string, ...args: unknown[]) => void,
+): SimpleTableVueProps {
+  return {
+    ...props,
+    onCellClick: (event) => {
+      emitOrProp(props.onCellClick, emit, "cellClick", [event]);
+    },
+    onCellEdit: (event) => {
+      emitOrProp(props.onCellEdit, emit, "cellEdit", [event]);
+    },
+    onSortChange: (sort) => {
+      emitOrProp(props.onSortChange, emit, "sortChange", [sort]);
+    },
+    onFilterChange: (filters) => {
+      emitOrProp(props.onFilterChange, emit, "filterChange", [filters]);
+    },
+    onRowSelectionChange: (event) => {
+      emitOrProp(props.onRowSelectionChange, emit, "rowSelectionChange", [event]);
+    },
+    onRowGroupExpand: (event) => {
+      if (props.onRowGroupExpand) return props.onRowGroupExpand(event);
+      emit("rowGroupExpand", event);
+    },
+    onColumnOrderChange: (headers) => {
+      emitOrProp(props.onColumnOrderChange, emit, "columnOrderChange", [headers]);
+    },
+    onColumnVisibilityChange: (state) => {
+      emitOrProp(props.onColumnVisibilityChange, emit, "columnVisibilityChange", [state]);
+    },
+    onColumnWidthChange: (headers) => {
+      emitOrProp(props.onColumnWidthChange, emit, "columnWidthChange", [headers]);
+    },
+    onPageChange: (page) => {
+      if (props.onPageChange) return props.onPageChange(page);
+      emit("pageChange", page);
+    },
+    onLoadMore: () => {
+      emitOrProp(props.onLoadMore, emit, "loadMore", []);
+    },
+    onHeaderEdit: (header, newLabel) => {
+      if (props.onHeaderEdit) props.onHeaderEdit(header, newLabel);
+      else emit("headerEdit", { header, newLabel });
+    },
+    onColumnSelect: (header) => {
+      emitOrProp(props.onColumnSelect, emit, "columnSelect", [header]);
+    },
+    onPivotChange: (pivot) => {
+      emitOrProp(props.onPivotChange, emit, "pivotChange", [pivot]);
+    },
+    onTableReady: () => {
+      emitOrProp(props.onTableReady, emit, "tableReady", []);
+    },
+  };
+}
+
 const SimpleTableInner = defineComponent({
   name: "SimpleTable",
-
-  props: {
-    // All SimpleTableVueProps are passed through. Vue requires props to be
-    // declared; we declare a catch-all via inheritAttrs: false and pass
-    // $attrs to buildVanillaConfig so consumers can use any prop.
-  },
-
+  props: simpleTableVueProps(),
+  emits: SIMPLE_TABLE_VUE_EMITS,
   inheritAttrs: false,
 
-  setup(_props, { attrs, expose }) {
+  setup(props, { attrs, emit, expose, slots }) {
     const containerRef = ref<HTMLDivElement | null>(null);
     let instance: TableInstance | null = null;
     const registry = new MountRegistry();
+    const bridge = new VuePortalBridge();
+    registry.portalBridge = bridge;
+    registry.parent = getCurrentInstance();
     let syncedDefaultHeaders: ReadonlyArray<
       NonNullable<SimpleTableVueProps["columns"]>[number]
     > | undefined;
     let syncedRows: SimpleTableVueProps["rows"] | undefined;
     let lastSyncedProps: SimpleTableVueProps | null = null;
+    let syncedSlotsKey = "";
     let wasLoading = false;
     let didInitialAutoSize = false;
+
+    function currentSlots() {
+      return collectVueSlots(slots);
+    }
+
+    function currentProps(): SimpleTableVueProps {
+      const merged = {
+        ...camelizeAttrs(attrs as Record<string, unknown>),
+        ...definedProps(props as Record<string, unknown>),
+      };
+      return merged as unknown as SimpleTableVueProps;
+    }
 
     function maybeRefitAutoSizeColumns(leftLoading: boolean) {
       if (!instance) return;
@@ -97,50 +171,53 @@ const SimpleTableInner = defineComponent({
         instance.refitAutoSizeColumns?.();
         return;
       }
-      // Vue mounts are synchronous, so custom renderer DOM is already present
-      // after the first paint that registered mounts (mirrors React's
-      // first-portals refit).
       if (!didInitialAutoSize && registry.size > 0) {
         didInitialAutoSize = true;
         instance.refitAutoSizeColumns?.();
       }
     }
 
-    function syncFromAttrs() {
+    function syncFromProps() {
       if (!instance) return;
-      const props = camelizeAttrs(attrs) as unknown as SimpleTableVueProps;
+      const nextProps = currentProps();
+      const nextSlots = currentSlots();
+      const nextSlotsKey = slotsFingerprint(nextSlots);
 
-      // Same guard as React: skip when parent re-rendered with identical
-      // top-level bindings (new attrs object, same values).
-      if (lastSyncedProps !== null && !shallowTablePropsChanged(lastSyncedProps, props)) {
+      if (
+        lastSyncedProps !== null &&
+        !shallowTablePropsChanged(lastSyncedProps, nextProps) &&
+        nextSlotsKey === syncedSlotsKey
+      ) {
         return;
       }
-      lastSyncedProps = props;
+      lastSyncedProps = nextProps;
 
-      const fullConfig = buildVanillaConfig(props, registry);
+      const fullConfig = buildVanillaConfig(withEmits(nextProps, emit), registry, nextSlots);
       const patch: Partial<SimpleTableConfig> = { ...fullConfig };
-      const resolvedColumns = resolveVueColumns(props);
+      const resolvedColumns = resolveVueColumns(nextProps);
 
       const headersUnchanged = headersStructurallyEqual(
         syncedDefaultHeaders,
         resolvedColumns,
       );
       syncedDefaultHeaders = resolvedColumns;
-      if (headersUnchanged) {
+      const slotsChanged = nextSlotsKey !== syncedSlotsKey;
+      syncedSlotsKey = nextSlotsKey;
+      if (headersUnchanged && !slotsChanged && !hasContentSlots(nextSlots)) {
         delete patch.columns;
       }
 
       const rowsUnchanged = rowsShallowUnchanged(
         syncedRows as ReadonlyArray<object> | undefined,
-        props.rows as ReadonlyArray<object>,
-        props.getRowId as Parameters<typeof rowsShallowUnchanged>[2],
+        nextProps.rows as ReadonlyArray<object>,
+        nextProps.getRowId as Parameters<typeof rowsShallowUnchanged>[2],
       );
-      syncedRows = props.rows;
+      syncedRows = nextProps.rows;
       if (rowsUnchanged) {
         delete patch.rows;
       }
 
-      const isLoading = Boolean(props.isLoading);
+      const isLoading = Boolean(nextProps.isLoading);
       const leftLoading = wasLoading && !isLoading;
       wasLoading = isLoading;
 
@@ -151,26 +228,37 @@ const SimpleTableInner = defineComponent({
     onMounted(() => {
       if (!containerRef.value) return;
 
-      const props = camelizeAttrs(attrs) as unknown as SimpleTableVueProps;
+      const nextProps = currentProps();
+      const nextSlots = currentSlots();
       instance = new SimpleTableVanilla(
         containerRef.value,
-        buildVanillaConfig(props, registry),
+        buildVanillaConfig(withEmits(nextProps, emit), registry, nextSlots),
       ) as unknown as TableInstance;
       instance.mount();
-      // Seed sync refs so the first attrs watch run is a no-op (React does the
-      // same after mount-once).
-      lastSyncedProps = props;
-      syncedDefaultHeaders = resolveVueColumns(props);
-      syncedRows = props.rows;
-      wasLoading = Boolean(props.isLoading);
+      lastSyncedProps = nextProps;
+      syncedDefaultHeaders = resolveVueColumns(nextProps);
+      syncedRows = nextProps.rows;
+      syncedSlotsKey = slotsFingerprint(nextSlots);
+      wasLoading = Boolean(nextProps.isLoading);
       maybeRefitAutoSizeColumns(false);
     });
 
-    // setup() attrs is a Proxy over a plain object — NOT a reactive watch
-    // source — so `watch(attrs, …)` never fires (issue #128). Spreading in a
-    // getter tracks attrs' "" key; Vue triggers that key whenever fallthrough
-    // attrs change.
-    watch(() => ({ ...attrs }), syncFromAttrs);
+    watch(
+      () => ({
+        ...camelizeAttrs(attrs as Record<string, unknown>),
+        ...definedProps(props as Record<string, unknown>),
+        slotsKey: slotsFingerprint(currentSlots()),
+      }),
+      syncFromProps,
+    );
+
+    watch(
+      () => bridge.version.value,
+      () => {
+        maybeRefitAutoSizeColumns(false);
+      },
+      { flush: "post" },
+    );
 
     onUnmounted(() => {
       instance?.destroy();
@@ -181,19 +269,17 @@ const SimpleTableInner = defineComponent({
       registry.clear();
     });
 
-    // Expose TableAPI via template ref. Type the ref as
-    // `SimpleTableExposed<TData>` for a typed `getAPI()` return.
     expose({
       getAPI: (): TableAPI | null => instance?.getAPI() ?? null,
     } satisfies SimpleTableExposed);
 
-    return () => h("div", { ref: containerRef });
+    return () => {
+      void bridge.version.value;
+      return [h("div", { ref: containerRef }), ...renderVuePortals(bridge)];
+    };
   },
 });
 
-// No default on `TData`: TypeScript should infer it from `rows` / `columns`
-// for `h(SimpleTable, { … })` callers. (`SimpleTableVueProps` still defaults
-// for untyped prop bags / helpers.)
 type SimpleTableComponent = <TData extends VueDefaultRowData>(
   props: SimpleTableVueProps<TData>,
 ) => ReturnType<typeof h>;

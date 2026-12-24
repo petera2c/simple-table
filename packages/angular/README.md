@@ -32,7 +32,7 @@ Simple Table is available for the most popular frameworks:
 npm install @simple-table/angular
 ```
 
-**Peer dependencies:** `@angular/core >=17.0.0 <22.0.0`, `@angular/common >=17.0.0 <22.0.0`
+**Peer dependencies:** `@angular/core >=17.0.0 <23.0.0`, `@angular/common >=17.0.0 <23.0.0`
 
 **[Follow our Quick Start Guide](https://www.simple-table.com/docs/quick-start?utm_source=npm&utm_medium=readme&utm_campaign=simple-table-angular)** for step-by-step instructions and live examples.
 

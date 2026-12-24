@@ -40,6 +40,7 @@ npm install @simple-table/solid
 
 - Signals-friendly API; updates flow through Solid's fine-grained reactivity
 - Use Solid components for cell renderers, header renderers, footer renderers, and more
+- Custom cells stay under the host owner, so `useContext` sees parent providers
 - Access the imperative `TableAPI` via a ref callback for sorting, filtering, pagination, export, and more
 - Types and APIs are exported from this package; works with Solid Start, Vite, and TypeScript strict mode
 

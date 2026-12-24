@@ -40,6 +40,8 @@ npm install @simple-table/vue
 
 - First-class `<script setup>` and Composition API ergonomics — `ref`, `reactive`, `computed`, and `watch` work the way you expect
 - Use Vue components for cell renderers, header renderers, footer renderers, and more
+- Custom cells stay in the host tree, so `provide` / `inject` works. Named slots `#cell-status`, `#header-status`, `#empty`, `#footer`, `#loading`, and `#error` are supported
+- Listen with `@sort-change` or keep passing `onSortChange`. Both still work
 - Access the imperative `TableAPI` via a template ref for sorting, filtering, pagination, export, and more
 - Types and APIs are exported from this package; works with Vite, Nuxt 3+, and `<script setup lang="ts">`
 

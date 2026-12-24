@@ -18,6 +18,8 @@ export class MountRegistry {
   readonly cellRendererCache = new Map<string, CachedRendererSlot>();
   /** Per-accessor cached headerRenderer wrappers. */
   readonly headerRendererCache = new Map<string, CachedRendererSlot>();
+  /** Host context map from `<SimpleTable>`, passed into imperative cell mounts. */
+  context: Map<unknown, unknown> | null = null;
 
   /**
    * Register a dispose callback for a mount container. Tags the container so

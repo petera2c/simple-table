@@ -15,6 +15,8 @@ export class MountRegistry {
 
   readonly cellRendererCache = new Map<string, CachedRendererSlot>();
   readonly headerRendererCache = new Map<string, CachedRendererSlot>();
+  /** Host owner from `<SimpleTable>`, so cell `useContext` sees parent providers. */
+  owner: unknown = null;
 
   register(container: HTMLElement, dispose: () => void): void {
     const id = `st-mount-${this.nextId++}`;

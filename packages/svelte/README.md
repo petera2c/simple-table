@@ -40,6 +40,7 @@ npm install @simple-table/svelte
 
 - Works with Svelte 5 (runes); SvelteKit is fully supported
 - Use Svelte components for cell renderers, header renderers, footer renderers, and more
+- Custom cells stay in the host tree, so `setContext` / `getContext` works. Snippets `cell`, `header`, `empty`, `footer`, `loading`, and `error` are supported
 - Access the imperative `TableAPI` via `bind:this` for sorting, filtering, pagination, export, and more
 - Types and APIs are exported from this package
 

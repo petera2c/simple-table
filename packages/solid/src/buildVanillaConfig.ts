@@ -206,7 +206,9 @@ export function buildVanillaConfig<TData extends SolidDefaultRowData = SolidDefa
 
   if (tableEmptyStateRenderer !== undefined) {
     vanillaConfig.tableEmptyStateRenderer =
-      tableEmptyStateRenderer === null ? null : wrapSolidNode(registry, tableEmptyStateRenderer);
+      tableEmptyStateRenderer === null
+        ? null
+        : () => wrapSolidNode(registry, tableEmptyStateRenderer);
   }
 
   if (headerDropdown !== undefined) {

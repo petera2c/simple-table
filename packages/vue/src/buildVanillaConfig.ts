@@ -1,6 +1,6 @@
 import type { SimpleTableConfig, ColumnDef, ColumnEditorConfig } from "simple-table-core";
 import { asRows, collectHeaderAccessors } from "simple-table-core";
-import type { VNode } from "vue";
+import type { Slot, VNode } from "vue";
 import type {
   SimpleTableVueProps,
   VueColumnDef,
@@ -12,11 +12,23 @@ import type { MountRegistry } from "./MountRegistry";
 import {
   wrapVueRenderer,
   wrapCachedVueRenderer,
+  wrapCachedVueSlot,
+  wrapVueSlot,
   wrapVueColumnEditorRowRenderer,
   wrapVueNode,
   vueNodeToHtmlString,
   isVueComponent,
 } from "./utils/wrapVueRenderer";
+
+/** Named slots from the page that hosts `<SimpleTable>`. */
+export type VueContentSlots = {
+  cellSlots?: ReadonlyMap<string, Slot>;
+  headerSlots?: ReadonlyMap<string, Slot>;
+  emptySlot?: Slot;
+  footerSlot?: Slot;
+  loadingSlot?: Slot;
+  errorSlot?: Slot;
+};
 
 function transformIcons(icons: VueIconsConfig): NonNullable<SimpleTableConfig["icons"]> {
   const result: NonNullable<SimpleTableConfig["icons"]> = {};
@@ -51,13 +63,17 @@ function transformColumnEditorConfig(
 function transformHeader<TData extends VueDefaultRowData>(
   header: VueColumnDef<TData, any>,
   registry: MountRegistry,
+  slots?: VueContentSlots,
 ): ColumnDef {
   const { cellRenderer, headerRenderer, children, nestedTable, ...rest } = header;
   const accessor = String(header.accessor);
 
   const transformed: ColumnDef = { ...(rest as any) };
 
-  if (cellRenderer) {
+  const cellSlot = slots?.cellSlots?.get(accessor);
+  if (cellSlot) {
+    transformed.cellRenderer = wrapCachedVueSlot(registry, accessor, "cell", cellSlot) as any;
+  } else if (cellRenderer) {
     // Function and object Vue components both need wrapping for the vanilla
     // HTMLElement contract (`h()`-style renderers return VNodes).
     transformed.cellRenderer = wrapCachedVueRenderer(
@@ -68,7 +84,15 @@ function transformHeader<TData extends VueDefaultRowData>(
     ) as any;
   }
 
-  if (headerRenderer) {
+  const headerSlot = slots?.headerSlots?.get(accessor);
+  if (headerSlot) {
+    transformed.headerRenderer = wrapCachedVueSlot(
+      registry,
+      accessor,
+      "header",
+      headerSlot,
+    ) as any;
+  } else if (headerRenderer) {
     transformed.headerRenderer = wrapCachedVueRenderer(
       registry,
       accessor,
@@ -78,7 +102,7 @@ function transformHeader<TData extends VueDefaultRowData>(
   }
 
   if (children) {
-    transformed.children = children.map((child) => transformHeader(child, registry));
+    transformed.children = children.map((child) => transformHeader(child, registry, slots));
   }
 
   if (nestedTable) {
@@ -105,6 +129,7 @@ export function resolveVueColumns<TData extends VueDefaultRowData = VueDefaultRo
 export function buildVanillaConfig<TData extends VueDefaultRowData = VueDefaultRowData>(
   config: SimpleTableVueProps<TData>,
   registry: MountRegistry,
+  slots?: VueContentSlots,
 ): SimpleTableConfig {
   const {
     columns: _columns,
@@ -143,7 +168,7 @@ export function buildVanillaConfig<TData extends VueDefaultRowData = VueDefaultR
   const vanillaConfig: SimpleTableConfig = {
     ...shared,
     rows: asRows(rows),
-    columns: columns.map((header) => transformHeader(header, registry)),
+    columns: columns.map((header) => transformHeader(header, registry, slots)),
     enableColumnEditor,
     enableColumnEditorInitOpen,
     enablePagination,
@@ -174,7 +199,9 @@ export function buildVanillaConfig<TData extends VueDefaultRowData = VueDefaultR
       onColumnSelect(header as unknown as VueColumnDef<TData, any>);
   }
 
-  if (footerRenderer !== undefined) {
+  if (slots?.footerSlot) {
+    vanillaConfig.footerRenderer = wrapVueSlot(registry, slots.footerSlot) as any;
+  } else if (footerRenderer !== undefined) {
     vanillaConfig.footerRenderer = wrapVueRenderer(registry, footerRenderer) as any;
   }
 
@@ -187,7 +214,9 @@ export function buildVanillaConfig<TData extends VueDefaultRowData = VueDefaultR
     }
   }
 
-  if (errorStateRenderer !== undefined) {
+  if (slots?.errorSlot) {
+    vanillaConfig.errorStateRenderer = wrapVueSlot(registry, slots.errorSlot) as any;
+  } else if (errorStateRenderer !== undefined) {
     if (isVueComponent(errorStateRenderer)) {
       vanillaConfig.errorStateRenderer = wrapVueRenderer(registry, errorStateRenderer) as any;
     } else {
@@ -196,7 +225,9 @@ export function buildVanillaConfig<TData extends VueDefaultRowData = VueDefaultR
     }
   }
 
-  if (loadingStateRenderer !== undefined) {
+  if (slots?.loadingSlot) {
+    vanillaConfig.loadingStateRenderer = wrapVueSlot(registry, slots.loadingSlot) as any;
+  } else if (loadingStateRenderer !== undefined) {
     if (isVueComponent(loadingStateRenderer)) {
       vanillaConfig.loadingStateRenderer = wrapVueRenderer(registry, loadingStateRenderer) as any;
     } else {
@@ -205,7 +236,10 @@ export function buildVanillaConfig<TData extends VueDefaultRowData = VueDefaultR
     }
   }
 
-  if (tableEmptyStateRenderer !== undefined) {
+  if (slots?.emptySlot) {
+    const renderEmpty = wrapVueSlot(registry, slots.emptySlot);
+    vanillaConfig.tableEmptyStateRenderer = () => renderEmpty({});
+  } else if (tableEmptyStateRenderer !== undefined) {
     if (tableEmptyStateRenderer === null) {
       vanillaConfig.tableEmptyStateRenderer = null;
     } else if (tableEmptyStateRenderer instanceof HTMLElement) {
@@ -213,7 +247,8 @@ export function buildVanillaConfig<TData extends VueDefaultRowData = VueDefaultR
     } else if (typeof tableEmptyStateRenderer === "string") {
       vanillaConfig.tableEmptyStateRenderer = tableEmptyStateRenderer;
     } else {
-      vanillaConfig.tableEmptyStateRenderer = wrapVueNode(registry, tableEmptyStateRenderer);
+      vanillaConfig.tableEmptyStateRenderer = () =>
+        wrapVueNode(registry, tableEmptyStateRenderer);
     }
   }
 

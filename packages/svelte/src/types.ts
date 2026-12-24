@@ -1,4 +1,4 @@
-import type { Component } from "svelte";
+import type { Component, Snippet } from "svelte";
 import type {
   SimpleTableProps,
   SimpleTableConfig,
@@ -47,11 +47,17 @@ export interface TableInstance {
 export type SvelteCellRenderer<
   TData extends SvelteDefaultRowData = SvelteDefaultRowData,
   TValue = CellValue,
-> = CellRenderer<TData, TValue> | Component<CellRendererProps<TData, TValue>>;
+> =
+  | CellRenderer<TData, TValue>
+  | Component<CellRendererProps<TData, TValue>>
+  | Snippet<[CellRendererProps<TData, TValue>]>;
 export type SvelteHeaderRenderer<TData extends SvelteDefaultRowData = SvelteDefaultRowData> =
   | HeaderRenderer<TData>
-  | Component<HeaderRendererProps<TData>>;
-export type SvelteFooterRenderer = Component<FooterRendererProps>;
+  | Component<HeaderRendererProps<TData>>
+  | Snippet<[HeaderRendererProps<TData>]>;
+export type SvelteFooterRenderer =
+  | Component<FooterRendererProps>
+  | Snippet<[FooterRendererProps]>;
 export type SvelteHeaderDropdown = Component<HeaderDropdownProps>;
 export type SvelteColumnEditorRowRenderer = Component<ColumnEditorRowRendererProps>;
 export type SvelteColumnEditorCustomRenderer = Component<ColumnEditorCustomRendererProps>;
@@ -61,11 +67,14 @@ export type SvelteRowButton<TData extends SvelteDefaultRowData = SvelteDefaultRo
 
 // State renderers: Svelte components (static markup via a wrapper component or HTMLElement).
 export type SvelteLoadingStateRenderer<TData extends SvelteDefaultRowData = SvelteDefaultRowData> =
-  Component<LoadingStateRendererProps<TData>>;
+  | Component<LoadingStateRendererProps<TData>>
+  | Snippet<[LoadingStateRendererProps<TData>]>;
 export type SvelteErrorStateRenderer<TData extends SvelteDefaultRowData = SvelteDefaultRowData> =
-  Component<ErrorStateRendererProps<TData>>;
+  | Component<ErrorStateRendererProps<TData>>
+  | Snippet<[ErrorStateRendererProps<TData>]>;
 export type SvelteEmptyStateRenderer<TData extends SvelteDefaultRowData = SvelteDefaultRowData> =
-  Component<EmptyStateRendererProps<TData>>;
+  | Component<EmptyStateRendererProps<TData>>
+  | Snippet<[EmptyStateRendererProps<TData>]>;
 
 // ─── Icon overrides ───────────────────────────────────────────────────────────
 export type SvelteIconElement = Component<Record<string, never>>;
@@ -160,7 +169,13 @@ export interface SimpleTableSvelteProps<
   errorStateRenderer?: SvelteErrorStateRenderer<TData>;
   emptyStateRenderer?: SvelteEmptyStateRenderer<TData>;
   /** Svelte component (no props) or plain markup — adapter mounts components for the vanilla table slot. */
-  tableEmptyStateRenderer?: Component | HTMLElement | string | null;
+  tableEmptyStateRenderer?: Component | Snippet | HTMLElement | string | null;
+  cell?: Snippet<[CellRendererProps<TData>]>;
+  header?: Snippet<[HeaderRendererProps<TData>]>;
+  empty?: Snippet;
+  footer?: Snippet<[FooterRendererProps]>;
+  loading?: Snippet<[LoadingStateRendererProps<TData>]>;
+  error?: Snippet<[ErrorStateRendererProps<TData>]>;
   headerDropdown?: SvelteHeaderDropdown;
   columnEditorConfig?: SvelteColumnEditorConfig;
   icons?: SvelteIconsConfig;

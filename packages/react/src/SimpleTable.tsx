@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useLayoutEffect, useRef } from "react";
 import { SimpleTableVanilla } from "simple-table-core";
 import type { SimpleTableConfig, TableAPI } from "simple-table-core";

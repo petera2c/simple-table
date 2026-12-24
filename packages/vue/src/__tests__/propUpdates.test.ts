@@ -93,4 +93,35 @@ describe("SimpleTable (Vue adapter) — prop updates after mount", () => {
 
     expect(cellTexts(el, "name")).toEqual(["A", "B", "C"]);
   });
+
+  it("keeps virtualization on when enableVirtualization is omitted", async () => {
+    const manyRows = Array.from({ length: 80 }, (_, i) => ({ name: `Row ${i}` }));
+    const el = document.createElement("div");
+    document.body.appendChild(el);
+    host = el;
+
+    app = createApp({
+      setup() {
+        return () =>
+          h(SimpleTable as never, {
+            columns,
+            rows: manyRows,
+            getRowId: (p: { row: Row }) => p.row.name,
+            height: "200px",
+            theme: "light",
+          });
+      },
+    });
+    app.mount(el);
+
+    await waitFor(
+      () => cellTexts(el, "name").includes("Row 0"),
+      3000,
+      "first virtualized row",
+    );
+
+    const rendered = cellTexts(el, "name").length;
+    expect(rendered).toBeGreaterThan(0);
+    expect(rendered).toBeLessThan(manyRows.length);
+  });
 });

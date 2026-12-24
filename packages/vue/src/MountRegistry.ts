@@ -15,6 +15,10 @@ export class MountRegistry {
 
   readonly cellRendererCache = new Map<string, CachedRendererSlot>();
   readonly headerRendererCache = new Map<string, CachedRendererSlot>();
+  /** Set by `<SimpleTable>` so custom cells render in the host Vue tree. */
+  portalBridge: import("./VuePortalBridge").VuePortalBridge | null = null;
+  /** Host component instance, used to copy appContext on the isolated render path. */
+  parent: import("vue").ComponentInternalInstance | null = null;
 
   register(container: HTMLElement, dispose: () => void): void {
     const id = `st-mount-${this.nextId++}`;
@@ -54,6 +58,7 @@ export class MountRegistry {
       dispose();
     }
     this.entries.clear();
+    this.portalBridge?.clear();
   }
 
   pruneRendererCaches(liveAccessors: ReadonlySet<string>): void {

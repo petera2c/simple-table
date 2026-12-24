@@ -1,28 +1,60 @@
-import { render, h, type Component, type VNode } from "vue";
+import {
+  render,
+  h,
+  type Component,
+  type ComponentInternalInstance,
+  type Slot,
+  type VNode,
+} from "vue";
 import type { ColumnEditorRowRendererProps as VanillaColumnEditorRowRendererProps } from "simple-table-core";
 import type { MountRegistry } from "../MountRegistry";
 
 const ST_RENDERER_GENERATION = Symbol.for("simple-table.rendererGeneration");
 
+function withAppContext(vnode: VNode, parent: ComponentInternalInstance | null): VNode {
+  if (parent) vnode.appContext = parent.appContext;
+  return vnode;
+}
+
+function mountVueNode(
+  registry: MountRegistry,
+  vnode: VNode,
+  existing?: HTMLElement | null,
+): HTMLElement {
+  const bridge = registry.portalBridge;
+  if (existing && registry.isRegistered(existing)) {
+    if (bridge) {
+      bridge.update(existing, vnode);
+      return existing;
+    }
+    render(withAppContext(vnode, registry.parent), existing);
+    return existing;
+  }
+
+  const host = existing ?? document.createElement("div");
+  if (bridge) {
+    bridge.register(vnode, host);
+    registry.register(host, () => bridge.unregisterContainer(host));
+    return host;
+  }
+  render(withAppContext(vnode, registry.parent), host);
+  registry.register(host, () => render(null, host));
+  return host;
+}
+
+function componentVNode(component: Component, props: object): VNode {
+  return h(component, props);
+}
+
 /**
  * Wraps a Vue 3 component into a function that returns an HTMLElement, matching
  * the vanilla renderer contract expected by simple-table-core.
- *
- * Uses Vue 3's low-level render() + h() which is synchronous, so the element
- * is fully populated before it is returned to the vanilla rendering pipeline.
- * The mount is registered so core's `onRendererHostDiscard` can unmount it
- * (including any `<Teleport>` / floating UI) when the host is discarded.
  */
 export function wrapVueRenderer<P extends object>(
   registry: MountRegistry,
   component: Component,
 ): (props: P) => HTMLElement {
-  return (props: P): HTMLElement => {
-    const el = document.createElement("div");
-    render(h(component, props as any), el);
-    registry.register(el, () => render(null, el));
-    return el;
-  };
+  return (props: P): HTMLElement => mountVueNode(registry, componentVNode(component, props));
 }
 
 /**
@@ -43,8 +75,10 @@ export function wrapCachedVueRenderer<P extends object>(
   if (existing) {
     if (kind === "cell" && existing.component !== component) {
       existing.component = component;
-      const current = (existing.wrapped as any)[ST_RENDERER_GENERATION];
-      (existing.wrapped as any)[ST_RENDERER_GENERATION] =
+      const current = (existing.wrapped as { [ST_RENDERER_GENERATION]?: number })[
+        ST_RENDERER_GENERATION
+      ];
+      (existing.wrapped as { [ST_RENDERER_GENERATION]?: number })[ST_RENDERER_GENERATION] =
         (typeof current === "number" ? current : 0) + 1;
     } else {
       existing.component = component;
@@ -60,14 +94,7 @@ export function wrapCachedVueRenderer<P extends object>(
   if (kind === "header") {
     let host: HTMLElement | null = null;
     const wrapped = (props: P): HTMLElement => {
-      const vnode = h(slot.component, props as any);
-      if (host && registry.isRegistered(host)) {
-        render(vnode, host);
-        return host;
-      }
-      host = document.createElement("div");
-      render(vnode, host);
-      registry.register(host, () => render(null, host!));
+      host = mountVueNode(registry, componentVNode(slot.component, props), host);
       return host;
     };
     slot.wrapped = wrapped;
@@ -75,16 +102,42 @@ export function wrapCachedVueRenderer<P extends object>(
     return wrapped;
   }
 
-  const wrapped = (props: P): HTMLElement => {
-    const el = document.createElement("div");
-    render(h(slot.component, props as any), el);
-    registry.register(el, () => render(null, el));
-    return el;
-  };
+  const wrapped = (props: P): HTMLElement =>
+    mountVueNode(registry, componentVNode(slot.component, props));
   slot.wrapped = wrapped;
-  (wrapped as any)[ST_RENDERER_GENERATION] = 0;
+  (wrapped as { [ST_RENDERER_GENERATION]?: number })[ST_RENDERER_GENERATION] = 0;
   cache.set(accessor, slot);
   return wrapped;
+}
+
+export function wrapCachedVueSlot<P extends object>(
+  registry: MountRegistry,
+  accessor: string,
+  kind: "cell" | "header",
+  slotFn: Slot,
+): (props: P) => HTMLElement {
+  const component: Component = {
+    name: "StVueSlot",
+    inheritAttrs: false,
+    setup(_props, { attrs }) {
+      return () => slotFn(attrs);
+    },
+  };
+  return wrapCachedVueRenderer(registry, accessor, kind, component);
+}
+
+export function wrapVueSlot(
+  registry: MountRegistry,
+  slotFn: Slot,
+): (props: object) => HTMLElement {
+  const component: Component = {
+    name: "StVueSlot",
+    inheritAttrs: false,
+    setup(_props, { attrs }) {
+      return () => slotFn(attrs);
+    },
+  };
+  return wrapVueRenderer(registry, component);
 }
 
 /**
@@ -98,15 +151,8 @@ export function wrapVueColumnEditorRowRenderer(
   const hosts = new Map<string, HTMLElement>();
   return (props: VanillaColumnEditorRowRendererProps): HTMLElement => {
     const key = String(props.accessor);
-    const existing = hosts.get(key);
-    const vnode = h(component, props as any);
-    if (existing && registry.isRegistered(existing)) {
-      render(vnode, existing);
-      return existing;
-    }
-    const host = document.createElement("div");
-    render(vnode, host);
-    registry.register(host, () => render(null, host));
+    const existing = hosts.get(key) ?? null;
+    const host = mountVueNode(registry, componentVNode(component, props), existing);
     hosts.set(key, host);
     return host;
   };
@@ -117,10 +163,7 @@ export function wrapVueColumnEditorRowRenderer(
  * Used for props like tableEmptyStateRenderer that are not called with arguments.
  */
 export function wrapVueNode(registry: MountRegistry, node: VNode): HTMLElement {
-  const el = document.createElement("div");
-  render(node, el);
-  registry.register(el, () => render(null, el));
-  return el;
+  return mountVueNode(registry, node);
 }
 
 /**
@@ -131,7 +174,6 @@ export function vueNodeToHtmlString(node: VNode): string {
   const el = document.createElement("div");
   render(node, el);
   const html = el.innerHTML;
-  // Unmount by rendering null into the container.
   render(null, el);
   return html;
 }

@@ -39,7 +39,7 @@ npm install @simple-table/react
 ## Building with React
 
 - Use React components for cell renderers, header renderers, footer renderers, and more
-- Works with React 18+, React 19, Next.js (Pages and App Router), Remix, and Vite
+- Works with React 18+, React 19, Next.js (Pages and App Router), Remix, and Vite. The package ships a `"use client"` banner for the App Router
 - Access the full imperative `TableAPI` via a ref for sorting, filtering, pagination, export, and more
 - Types and APIs are exported from this package
 

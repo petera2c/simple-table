@@ -1,4 +1,4 @@
-import { createEffect, onCleanup, onMount } from "solid-js";
+import { createEffect, getOwner, onCleanup, onMount } from "solid-js";
 import {
   SimpleTableVanilla,
   headersStructurallyEqual,
@@ -41,6 +41,7 @@ export function SimpleTable<TData extends SolidDefaultRowData>(
   let containerEl!: HTMLDivElement;
   let instance: TableInstance | null = null;
   const registry = new MountRegistry();
+  registry.owner = getOwner();
   let syncedDefaultHeaders: ReadonlyArray<
     NonNullable<SimpleTableSolidProps<TData>["columns"]>[number]
   > | undefined;

@@ -1,8 +1,9 @@
 import { mount, unmount } from "svelte";
 import { createClassComponent } from "svelte/legacy";
-import type { Component, SvelteComponent } from "svelte";
+import type { Component, Snippet, SvelteComponent } from "svelte";
 import type { ColumnEditorRowRendererProps as VanillaColumnEditorRowRendererProps } from "simple-table-core";
 import type { MountRegistry } from "../MountRegistry";
+import SnippetHost from "../SnippetHost.svelte";
 
 const ST_RENDERER_GENERATION = Symbol.for("simple-table.rendererGeneration");
 
@@ -14,7 +15,13 @@ type ClassInstance = SvelteComponent & { $set: (props: Record<string, any>) => v
  * `mount` with a reactive props proxy — works for both runes and legacy
  * components without a `.svelte.ts` `$state` helper (rollup cannot compile those).
  */
+function mountContext(registry: MountRegistry): Map<unknown, unknown> | undefined {
+  if (!registry.context) return undefined;
+  return registry.context;
+}
+
 function mountUpdatable(
+  registry: MountRegistry,
   component: Component<any>,
   target: HTMLElement,
   props: Record<string, any>,
@@ -23,10 +30,24 @@ function mountUpdatable(
     component,
     target,
     props,
+    context: mountContext(registry),
     // Avoid an extra flushSync here — template DOM is sync; callers that need
     // onMount can flush in tests.
     intro: false,
   }) as ClassInstance;
+}
+
+function mountWithContext(
+  registry: MountRegistry,
+  component: Component<any>,
+  target: HTMLElement,
+  props: Record<string, any>,
+) {
+  return mount(component, {
+    target,
+    props,
+    context: mountContext(registry),
+  });
 }
 
 /**
@@ -41,7 +62,7 @@ export function wrapSvelteRenderer<P extends Record<string, any>>(
 ): (props: P) => HTMLElement {
   return (props: P): HTMLElement => {
     const el = document.createElement("div");
-    const instance = mount(component, { target: el, props });
+    const instance = mountWithContext(registry, component, el, props);
     registry.register(el, () => {
       unmount(instance);
     });
@@ -97,7 +118,7 @@ export function wrapCachedSvelteRenderer<P extends Record<string, any>>(
         registry.disposeHost(host);
       }
       host = document.createElement("div");
-      instance = mountUpdatable(Comp, host, props as Record<string, any>);
+      instance = mountUpdatable(registry, Comp, host, props as Record<string, any>);
       mountedComponent = Comp;
       registry.register(host, () => {
         instance?.$destroy();
@@ -114,7 +135,7 @@ export function wrapCachedSvelteRenderer<P extends Record<string, any>>(
 
   const wrapped = (props: P): HTMLElement => {
     const el = document.createElement("div");
-    const instance = mount(slot.component, { target: el, props });
+    const instance = mountWithContext(registry, slot.component, el, props);
     registry.register(el, () => {
       unmount(instance);
     });
@@ -144,7 +165,7 @@ export function wrapSvelteColumnEditorRowRenderer(
       return existing.host;
     }
     const host = document.createElement("div");
-    const instance = mountUpdatable(component, host, props as Record<string, any>);
+    const instance = mountUpdatable(registry, component, host, props as Record<string, any>);
     registry.register(host, () => {
       instance.$destroy();
       hosts.delete(key);
@@ -157,7 +178,7 @@ export function wrapSvelteColumnEditorRowRenderer(
 /** Mount a Svelte component into a div for vanilla-only slots (e.g. table empty state). */
 export function wrapSvelteStatic(registry: MountRegistry, component: Component): HTMLElement {
   const el = document.createElement("div");
-  const instance = mount(component, { target: el, props: {} });
+  const instance = mountWithContext(registry, component, el, {});
   registry.register(el, () => {
     unmount(instance);
   });
@@ -182,4 +203,61 @@ export function svelteComponentToHtmlString(
 /** Returns true if the value looks like a Svelte component (function or class). */
 export function isSvelteComponent(value: unknown): value is Component<any> {
   return typeof value === "function";
+}
+
+/**
+ * Snippets are not components: `{@render}` is required, and DEV `toString()`
+ * throws. Prod snippets compile to arrows whose first argument is `$$anchor`.
+ */
+export function isSvelteSnippet(value: unknown): value is Snippet<[Record<string, any>]> {
+  if (typeof value !== "function") return false;
+  try {
+    const src = value.toString();
+    if (src.includes("$$props")) return false;
+    return src.includes("$$anchor");
+  } catch {
+    return true;
+  }
+}
+
+export function wrapSvelteSnippet(
+  registry: MountRegistry,
+  snippet: Snippet<[Record<string, any>]> | Snippet,
+): (props: Record<string, any>) => HTMLElement {
+  return (props: Record<string, any>): HTMLElement => {
+    const el = document.createElement("div");
+    const instance = mountWithContext(registry, SnippetHost as Component<Record<string, any>>, el, {
+      snippet,
+      rendererProps: props,
+    });
+    registry.register(el, () => {
+      unmount(instance);
+    });
+    return el;
+  };
+}
+
+export function wrapCachedSvelteSnippet(
+  registry: MountRegistry,
+  accessor: string,
+  kind: "cell" | "header",
+  snippet: Snippet<[Record<string, any>]>,
+): (props: Record<string, any>) => HTMLElement {
+  const cache = kind === "cell" ? registry.cellRendererCache : registry.headerRendererCache;
+  const existing = cache.get(accessor);
+  if (existing) {
+    existing.component = snippet;
+    return existing.wrapped as (props: Record<string, any>) => HTMLElement;
+  }
+
+  const slot: {
+    component: Snippet<[Record<string, any>]>;
+    wrapped: (props: Record<string, any>) => HTMLElement;
+  } = {
+    component: snippet,
+    wrapped: (props: Record<string, any>): HTMLElement =>
+      wrapSvelteSnippet(registry, slot.component)(props),
+  };
+  cache.set(accessor, slot);
+  return slot.wrapped;
 }

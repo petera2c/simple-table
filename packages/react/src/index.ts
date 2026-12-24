@@ -1,3 +1,5 @@
+"use client";
+
 // Component
 export { default as SimpleTable } from "./SimpleTable";
 export { asRows } from "simple-table-core";
