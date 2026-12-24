@@ -597,6 +597,12 @@
   overflow: hidden;
 }
 
+.st-header-label[role="button"]:focus-visible {
+  outline: 1px solid var(--st-focus-ring-color);
+  outline-offset: -1px;
+  border-radius: var(--st-border-radius);
+}
+
 .st-header-label-text,
 .st-cell-content {
   flex: 1;

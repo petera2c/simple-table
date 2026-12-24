@@ -154,6 +154,34 @@ const renderHeaderRendererContent = (
   }
 };
 
+/**
+ * Keep the header label keyboard-operable while its column is sortable but not
+ * active. Once the column is sorted, its sort icon is the single keyboard
+ * control; custom headers own their own interactive markup.
+ */
+const syncHeaderSortControl = (
+  labelElement: HTMLElement,
+  header: AbsoluteCell["header"],
+  sortIcon: HTMLElement | null,
+): void => {
+  const useLabelAsSortControl =
+    Boolean(header.sortable) &&
+    !header.headerRenderer &&
+    !header.isSelectionColumn &&
+    !sortIcon;
+
+  if (!useLabelAsSortControl) {
+    labelElement.removeAttribute("role");
+    labelElement.removeAttribute("tabindex");
+    labelElement.removeAttribute("aria-label");
+    return;
+  }
+
+  labelElement.setAttribute("role", "button");
+  labelElement.setAttribute("tabindex", "0");
+  labelElement.setAttribute("aria-label", `Sort ${header.label ?? ""} ascending`);
+};
+
 export const createHeaderCellElement = (
   cell: AbsoluteCell,
   context: HeaderRenderContext,
@@ -237,6 +265,7 @@ export const createHeaderCellElement = (
 
   const labelElement = document.createElement("div");
   labelElement.className = "st-header-label";
+  syncHeaderSortControl(labelElement, header, sortIcon);
 
   if (header.headerRenderer) {
     renderHeaderRendererContent(labelElement, header, colIndex, context, {
@@ -266,6 +295,21 @@ export const createHeaderCellElement = (
   };
 
   addTrackedEventListener(labelElement, "dblclick", handleDoubleClick as EventListener);
+
+  const handleLabelKeyDown = (event: Event) => {
+    if (event.target !== labelElement) return;
+    if (labelElement.getAttribute("role") !== "button") return;
+
+    const keyEvent = event as KeyboardEvent;
+    if (keyEvent.key !== "Enter" && keyEvent.key !== " ") return;
+
+    const live = findHeaderByAccessor(context.getHeaders(), header.accessor) ?? header;
+    if (!live.sortable || live.isSelectionColumn) return;
+
+    keyEvent.preventDefault();
+    context.onSort(live.accessor);
+  };
+  addTrackedEventListener(labelElement, "keydown", handleLabelKeyDown as EventListener);
 
   attachDragHandlers(labelElement, cellElement, header, context);
 
@@ -330,14 +374,15 @@ export const refreshHeaderCellIcons = (
   // freshly built icons and replace the label content. Without this, a custom
   // header's `components.sortIcon` never appears when the sort toggles after the
   // cell was first created (the sort icon only exists for the active column).
+  const labelElement = cellElement.querySelector<HTMLElement>(".st-header-label");
   if (header.headerRenderer) {
-    const labelElement = cellElement.querySelector(".st-header-label") as HTMLElement | null;
     if (labelElement) {
       renderHeaderRendererContent(labelElement, header, colIndex, context, {
         sortIcon,
         filterIcon,
         collapseIcon,
       });
+      syncHeaderSortControl(labelElement, header, sortIcon);
     }
     return;
   }
@@ -381,6 +426,10 @@ export const refreshHeaderCellIcons = (
         cellElement.appendChild(collapseIcon);
       }
     }
+  }
+
+  if (labelElement) {
+    syncHeaderSortControl(labelElement, header, sortIcon);
   }
 };
 
