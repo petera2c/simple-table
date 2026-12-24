@@ -1152,17 +1152,6 @@ export const getBlogPostBySlug = (slug: string): BlogPostMetadata | undefined =>
   return BLOG_POSTS.find((post) => post.slug === slug);
 };
 
-// Helper function to search blog posts
-export const searchBlogPosts = (query: string): BlogPostMetadata[] => {
-  const lowercaseQuery = query.toLowerCase();
-  return BLOG_POSTS.filter(
-    (post) =>
-      post.title.toLowerCase().includes(lowercaseQuery) ||
-      post.description.toLowerCase().includes(lowercaseQuery) ||
-      post.tags.some((tag) => tag.toLowerCase().includes(lowercaseQuery))
-  );
-};
-
 /**
  * Detect the canonical framework hub id from blog tags.
  * Returns the first match in tag order, so primary frameworks should appear
@@ -1177,14 +1166,4 @@ export function getFrameworkIdFromTags(
     if (id) return id;
   }
   return null;
-}
-
-/**
- * Detect the canonical framework hub id a registry blog post targets from its tags.
- */
-export function getPostFrameworkId(slug: string): HubFrameworkId | null {
-  if (!slug) return null;
-  const post = getBlogPostBySlug(slug);
-  if (!post) return null;
-  return getFrameworkIdFromTags(post.tags);
 }

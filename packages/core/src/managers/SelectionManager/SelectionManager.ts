@@ -1,6 +1,5 @@
 import type Cell from "../../types/Cell";
 import type ColumnDef from "../../types/ColumnDef";
-import type TableRowType from "../../types/TableRow";
 import { findLeafHeaders } from "../../utils/headerWidthUtils";
 import { rowIdToString } from "../../utils/rowUtils";
 import { scrollCellIntoView } from "../../utils/cellScrollUtils";

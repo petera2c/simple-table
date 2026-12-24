@@ -2,7 +2,7 @@ import { SimpleTableConfig } from "../../types/SimpleTableConfig";
 import { CustomTheme } from "../../types/CustomTheme";
 import ColumnDef from "../../types/ColumnDef";
 import Row from "../../types/Row";
-import { DimensionManager, type DimensionManagerState } from "../../managers/DimensionManager";
+import type { DimensionManagerState } from "../../managers/DimensionManager";
 import type { CellPosition } from "../../managers/AnimationCoordinator";
 import { TableRenderer } from "./TableRenderer";
 import type { HeaderScrollLiveSelection } from "./SectionRenderer";

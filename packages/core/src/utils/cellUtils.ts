@@ -1,40 +1,9 @@
-import ColumnDef, { Accessor } from "../types/ColumnDef";
-import { Pinned } from "../types/Pinned";
+import { Accessor } from "../types/ColumnDef";
 import { RowId } from "../types/RowId";
-import { shouldHideWhenParentCollapsed } from "./collapseUtils";
-import { isHeaderExcludedFromLayout } from "./headerLayoutUtils";
 
 export { isHeaderExcludedFromLayout } from "./headerLayoutUtils";
 
 export const getCellId = ({ accessor, rowId }: { accessor: Accessor; rowId: RowId }) => {
   return `${rowId}-${accessor}`;
-};
-
-export const displayCell = ({
-  header,
-  pinned,
-  headers,
-  collapsedHeaders,
-  rootPinned,
-}: {
-  header: ColumnDef;
-  pinned?: Pinned;
-  headers?: ColumnDef[];
-  collapsedHeaders?: Set<Accessor>;
-  rootPinned?: Pinned;
-}) => {
-  // Check if manually hidden or excluded from render
-  if (isHeaderExcludedFromLayout(header) || rootPinned !== pinned) return null;
-
-  // Check if parent is collapsed and this child should be hidden
-  if (
-    headers &&
-    collapsedHeaders &&
-    shouldHideWhenParentCollapsed(header, headers, collapsedHeaders)
-  ) {
-    return null;
-  }
-
-  return true;
 };
 

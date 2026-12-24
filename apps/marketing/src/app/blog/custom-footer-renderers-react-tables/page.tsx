@@ -10,7 +10,6 @@ import {
   faWrench,
   faShieldAlt,
   faBolt,
-  faArrowRight,
   faExclamationTriangle,
   faThumbsUp,
   faBalanceScale,

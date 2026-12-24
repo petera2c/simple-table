@@ -7,10 +7,8 @@ import {
   faBalanceScale,
   faLightbulb,
   faBolt,
-  faCode,
   faTrophy,
   faRocket,
-  faPalette,
   faLayerGroup,
   faCubes,
 } from "@fortawesome/free-solid-svg-icons";

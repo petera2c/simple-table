@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { SimpleTable } from "@simple-table/react";
-import type { ReactColumnDef, Accessor, TableFilterState, Theme, CellRendererProps } from "@simple-table/react";
+import type { ReactColumnDef, TableFilterState, Theme, CellRendererProps } from "@simple-table/react";
 import "@simple-table/react/styles.css";
 
 // Type for our sample data

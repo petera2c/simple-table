@@ -7,7 +7,6 @@ import {
   faCheckCircle,
   faBalanceScale,
   faStar,
-  faChartLine,
   faDollarSign,
   faLightbulb,
   faTrophy,

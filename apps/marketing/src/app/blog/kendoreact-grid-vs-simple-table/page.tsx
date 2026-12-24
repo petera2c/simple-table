@@ -3,15 +3,10 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faTable,
   faCheckCircle,
-  faTimesCircle,
   faBalanceScale,
   faLightbulb,
-  faBolt,
-  faCode,
   faTrophy,
   faRocket,
-  faPalette,
-  faLayerGroup,
   faDollarSign,
   faGift,
 } from "@fortawesome/free-solid-svg-icons";

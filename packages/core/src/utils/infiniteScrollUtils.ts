@@ -364,41 +364,6 @@ export const getViewportCalculations = ({
   };
 };
 
-/**
- * Get visible rows with pixel-based overscan
- * Uses the viewport calculations internally and returns the rendered rows
- * Maintains backward compatibility with existing code
- */
-export const getVisibleRows = ({
-  bufferRowCount,
-  contentHeight,
-  rowHeight,
-  scrollTop,
-  tableRows,
-  scrollDirection,
-  heightMap,
-}: {
-  bufferRowCount: number;
-  contentHeight: number;
-  rowHeight: number;
-  scrollTop: number;
-  tableRows: TableRow[];
-  scrollDirection?: "up" | "down" | "none";
-  heightMap?: CumulativeHeightMap;
-}): TableRow[] => {
-  const calculations = getViewportCalculations({
-    bufferRowCount,
-    contentHeight,
-    rowHeight,
-    scrollTop,
-    tableRows,
-    scrollDirection,
-    heightMap,
-  });
-
-  return calculations.rendered.rows;
-};
-
 export const calculateSeparatorTopPosition = ({
   position,
   rowHeight,

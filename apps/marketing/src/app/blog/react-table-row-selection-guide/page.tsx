@@ -3,12 +3,10 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCheckSquare,
   faCheckCircle,
-  faMousePointer,
   faKeyboard,
   faCode,
   faLightbulb,
   faBolt,
-  faList,
   faTrophy,
   faRocket,
   faExclamationTriangle,

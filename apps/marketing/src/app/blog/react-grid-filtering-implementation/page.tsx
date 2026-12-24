@@ -8,9 +8,7 @@ import {
   faServer,
   faRocket,
   faBolt,
-  faTable,
   faSearch,
-  faExclamationTriangle,
   faThumbsUp,
   faThumbsDown,
 } from "@fortawesome/free-solid-svg-icons";

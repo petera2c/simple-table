@@ -339,4 +339,3 @@ export function generateInfluencerData(startIndex = 0, count = 26): Influencer[]
   });
 }
 
-export const influencerData = generateInfluencerData(0, 26);

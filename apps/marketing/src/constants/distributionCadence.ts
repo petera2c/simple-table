@@ -163,7 +163,3 @@ export const EARNED_OUTREACH_TARGETS = [
   "One strong Product Hunt launch — not weekly spam",
   "Newsletter ads only with disclosure + sponsored links",
 ] as const;
-
-export function getCadenceForWeek(week: number): CadenceItem[] {
-  return DISTRIBUTION_CADENCE.filter((item) => item.week === week);
-}

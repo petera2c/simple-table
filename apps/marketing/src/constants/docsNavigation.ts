@@ -1,5 +1,4 @@
 import {
-  faTable,
   faCode,
   faPaintBrush,
   faColumns,

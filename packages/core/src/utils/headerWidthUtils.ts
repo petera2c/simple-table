@@ -291,12 +291,6 @@ function buildSectionWidthMap(
   return widthMap;
 }
 
-function sumWidthMap(map: Map<string, number>): number {
-  let sum = 0;
-  map.forEach((w) => (sum += w));
-  return sum;
-}
-
 /**
  * Normalize header widths so that fr and % are converted to pixels.
  * Call this as soon as headers are received so the rest of the code can assume numeric widths.

@@ -12,7 +12,7 @@ import { SimpleTableVanilla } from "../../../src/index";
 import type { ColumnDef } from "../../../src/index";
 import type { CellRendererProps } from "../../../src/index";
 import { defaultVanillaArgs, type UniversalVanillaArgs } from "../../vanillaStoryConfig";
-import { generateMusicData, getMusicThemeColors, METRICS } from "./music-window.data";
+import { generateMusicData, getMusicThemeColors } from "./music-window.data";
 import type { MusicArtist } from "./music-window.data";
 
 const POSITIVE = { bg: "#ecfdf5", text: "#047857" };
@@ -603,6 +603,3 @@ export function renderMusicWindowScrollExample(args?: Partial<UniversalVanillaAr
 
   return wrapper;
 }
-
-// Re-exported so the data generator's column list stays in sync if reused.
-export { METRICS };

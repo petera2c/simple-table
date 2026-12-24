@@ -14,7 +14,6 @@ import {
   isRowSelected as utilIsRowSelected,
   findRowById,
   selectRowRange,
-  toggleRowSelection,
 } from "../utils/rowSelectionUtils";
 
 export interface RowSelectionManagerConfig {

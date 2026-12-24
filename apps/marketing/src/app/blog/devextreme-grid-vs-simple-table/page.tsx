@@ -6,11 +6,8 @@ import {
   faTimesCircle,
   faBalanceScale,
   faLightbulb,
-  faBolt,
-  faCode,
   faTrophy,
   faRocket,
-  faPalette,
   faLayerGroup,
   faDollarSign,
 } from "@fortawesome/free-solid-svg-icons";

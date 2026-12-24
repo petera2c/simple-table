@@ -3,7 +3,6 @@
 import { Select } from "antd";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import ThemeSelector from "@/components/ThemeSelector";
-import type { Theme } from "@simple-table/react";
 import IconLibrarySelector from "@/components/IconLibrarySelector";
 import { useExamplesContext } from "@/providers/ExamplesProvider";
 import { EXAMPLE_NAV_ITEMS } from "@/constants/examplesNav";

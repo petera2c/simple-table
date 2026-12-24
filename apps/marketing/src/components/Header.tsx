@@ -158,10 +158,8 @@ const GitHubLink = ({
 // Discord link component with member count
 const DiscordLink = ({
   isMobile = false,
-  onMobileClick,
 }: {
   isMobile?: boolean;
-  onMobileClick?: () => void;
 }) => {
   const { memberCount, isLoading } = useDiscordMembers("RvKHCfg3PC");
 
@@ -478,7 +476,7 @@ const Header = () => {
                 <Divider className="my-2" />
 
                 <GitHubLink isMobile={true} onMobileClick={() => setIsMenuOpen(false)} />
-                <DiscordLink isMobile={true} onMobileClick={() => setIsMenuOpen(false)} />
+                <DiscordLink isMobile={true} />
 
                 {externalLinks.map((link) => (
                   <LinkButton

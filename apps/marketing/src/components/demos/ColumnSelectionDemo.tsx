@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { SimpleTable } from "@simple-table/react";
 import type { ReactColumnDef, Theme } from "@simple-table/react";
 import "@simple-table/react/styles.css";
@@ -127,17 +126,10 @@ const ColumnSelectionDemo = ({
   height?: string | number;
   theme?: Theme;
 }) => {
-  const [selectedColumn, setSelectedColumn] = useState<ReactColumnDef | null>(null);
-
-  const handleColumnSelect = (header: ReactColumnDef) => {
-    setSelectedColumn(header);
-  };
-
   return (
     <SimpleTable
       columns={headers}
       height={height}
-      onColumnSelect={handleColumnSelect}
       rows={EMPLOYEE_DATA}
       selectableColumns={true}
       theme={theme}

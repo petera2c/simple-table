@@ -1,10 +1,7 @@
 import { mount, unmount } from "svelte";
 import { createClassComponent } from "svelte/legacy";
 import type { Component, SvelteComponent } from "svelte";
-import type {
-  ColumnEditorRowRendererProps as VanillaColumnEditorRowRendererProps,
-  HeaderRendererProps as VanillaHeaderRendererProps,
-} from "simple-table-core";
+import type { ColumnEditorRowRendererProps as VanillaColumnEditorRowRendererProps } from "simple-table-core";
 import type { MountRegistry } from "../MountRegistry";
 
 const ST_RENDERER_GENERATION = Symbol.for("simple-table.rendererGeneration");
@@ -49,35 +46,6 @@ export function wrapSvelteRenderer<P extends Record<string, any>>(
       unmount(instance);
     });
     return el;
-  };
-}
-
-/**
- * Header renderer wrapper that reuses one host element so sort/filter icon
- * refreshes update props in place instead of remounting the Svelte subtree
- * and wiping local state. Mirrors Vue's {@link wrapVueHeaderRenderer} /
- * React's {@link wrapReactHeaderRenderer}.
- */
-export function wrapSvelteHeaderRenderer(
-  registry: MountRegistry,
-  component: Component<VanillaHeaderRendererProps>,
-): (props: VanillaHeaderRendererProps) => HTMLElement {
-  let host: HTMLElement | null = null;
-  let instance: ClassInstance | null = null;
-
-  return (props: VanillaHeaderRendererProps): HTMLElement => {
-    if (host && instance && registry.isRegistered(host)) {
-      instance.$set(props as Record<string, any>);
-      return host;
-    }
-    host = document.createElement("div");
-    instance = mountUpdatable(component, host, props as Record<string, any>);
-    registry.register(host, () => {
-      instance?.$destroy();
-      instance = null;
-      host = null;
-    });
-    return host;
   };
 }
 

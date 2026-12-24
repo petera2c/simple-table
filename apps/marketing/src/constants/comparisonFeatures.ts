@@ -864,9 +864,3 @@ export function getFeatureStatus(packageName: string, feature: string): FeatureS
   const packageFeatures = tablePackageFeatures[packageName];
   return packageFeatures?.[feature];
 }
-
-// Helper function to check if a feature is available for a package
-export function hasFeature(packageName: string, feature: string): boolean {
-  const status = getFeatureStatus(packageName, feature);
-  return status === "free" || status === "paid";
-}

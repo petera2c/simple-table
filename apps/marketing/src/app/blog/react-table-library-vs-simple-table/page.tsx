@@ -10,7 +10,6 @@ import {
   faCode,
   faTrophy,
   faRocket,
-  faPalette,
   faLayerGroup,
   faPuzzlePiece,
 } from "@fortawesome/free-solid-svg-icons";

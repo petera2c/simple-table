@@ -7,10 +7,7 @@ import {
   type ComponentRef,
   type Type,
 } from "@angular/core";
-import type {
-  ColumnEditorRowRendererProps as VanillaColumnEditorRowRendererProps,
-  HeaderRendererProps as VanillaHeaderRendererProps,
-} from "simple-table-core";
+import type { ColumnEditorRowRendererProps as VanillaColumnEditorRowRendererProps } from "simple-table-core";
 import type { MountRegistry } from "../MountRegistry";
 
 /** Shared createComponent options for every Angular renderer mount. */
@@ -114,31 +111,6 @@ export function wrapAngularRenderer<P extends object>(
   };
   return (props: Partial<P>): HTMLElement => {
     return mountAngularComponent(component, props, options).host;
-  };
-}
-
-/**
- * Header renderer wrapper that reuses one host element so sort/filter icon
- * refreshes update props in place instead of remounting the Angular subtree
- * and wiping local state. Mirrors Vue's {@link wrapVueHeaderRenderer} /
- * React's wrapReactHeaderRenderer.
- */
-export function wrapAngularHeaderRenderer(
-  component: Type<object>,
-  options: AngularMountOptions,
-): (props: VanillaHeaderRendererProps) => HTMLElement {
-  const registry = options.registry;
-  let host: HTMLElement | null = null;
-  let componentRef: ComponentRef<object> | null = null;
-  return (props: VanillaHeaderRendererProps): HTMLElement => {
-    if (host && componentRef && registry?.isRegistered(host)) {
-      applyComponentProps(componentRef, props as object);
-      return host;
-    }
-    const mounted = mountAngularComponent(component, props as object, options);
-    host = mounted.host;
-    componentRef = mounted.componentRef;
-    return host;
   };
 }
 

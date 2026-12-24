@@ -1,24 +1,16 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faTable,
-  faCode,
   faCheckCircle,
   faBalanceScale,
   faChartLine,
-  faDollarSign,
   faLightbulb,
   faTrophy,
-  faExclamationTriangle,
   faThumbsUp,
   faThumbsDown,
   faCrown,
-  faBolt,
-  faShieldAlt,
-  faGraduationCap,
   faClock,
   faRocket,
-  faTimesCircle,
 } from "@fortawesome/free-solid-svg-icons";
 import { Metadata } from "next";
 import { SEO_STRINGS } from "@/constants/strings/seo";

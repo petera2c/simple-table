@@ -39,19 +39,6 @@ export const SIMPLE_TABLE_SIZES = {
   cssKB: 9,
 } as const;
 
-/** Simple Table size per framework hub id (same keys as HubFrameworkId). */
-export const SIMPLE_TABLE_SIZE_BY_FRAMEWORK: Record<
-  "react" | "vue" | "angular" | "svelte" | "solid" | "vanilla",
-  string
-> = {
-  react: SIMPLE_TABLE_SIZES.react,
-  vue: SIMPLE_TABLE_SIZES.vue,
-  angular: SIMPLE_TABLE_SIZES.angular,
-  svelte: SIMPLE_TABLE_SIZES.svelte,
-  solid: SIMPLE_TABLE_SIZES.solid,
-  vanilla: SIMPLE_TABLE_SIZES.core,
-};
-
 export interface PackageInfo {
   name: string;
   npmPackage: string;
@@ -279,7 +266,6 @@ export const REACT_TABULATOR_INFO: PackageInfo = {
 
 /** react-tabulator plus tabulator-tables in a React test build. */
 export const TABULATOR_TOTAL_SIZE = "~113 kB";
-export const TABULATOR_TOTAL_SIZE_KB = 113;
 
 // ka-table
 export const KA_TABLE_INFO: PackageInfo = {
@@ -408,12 +394,6 @@ export const SMART_GRID_INFO: PackageInfo = {
   },
   officialWebsite: "https://www.htmlelements.com/react/grid/",
 };
-
-// Helper function to get total bundle size
-export function getTotalBundleSize(packages: PackageInfo[]): string {
-  const totalKB = packages.reduce((sum, pkg) => sum + pkg.bundleSizeMinGzipKB, 0);
-  return `~${Math.round(totalKB)} kB`;
-}
 
 // Helper function to get pricing info
 export function getPricingString(packageInfo: PackageInfo): string {

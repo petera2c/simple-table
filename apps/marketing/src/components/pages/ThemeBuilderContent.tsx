@@ -49,7 +49,7 @@ import ThemeInput from "@/components/ThemeInput";
 import MobileUnsupportedPage from "@/components/MobileUnsupported";
 
 import { SimpleTable } from "@simple-table/react";
-import type { CellChangeProps, Row, Theme } from "@simple-table/react";
+import type { CellChangeProps, Row } from "@simple-table/react";
 import { SALES_HEADERS } from "@/examples/sales/sales-headers";
 import { useExampleHeight } from "@/hooks/useExampleHeight";
 import "@simple-table/react/styles.css";

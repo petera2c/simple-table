@@ -4,7 +4,7 @@ import { Button, Tooltip } from "antd";
 import { ReactNode, useState } from "react";
 import CodeBlock from "./CodeBlock";
 import { useThemeContext } from "@/providers/ThemeProvider";
-import { useFramework, FRAMEWORK_LABELS } from "@/providers/FrameworkProvider";
+import { useFramework } from "@/providers/FrameworkProvider";
 import PageWrapper from "./PageWrapper";
 import { mapWebsiteThemeToTableTheme } from "@/utils/themeMapper";
 import type { Theme } from "@simple-table/react";

@@ -1,8 +1,5 @@
 import { render, h, type Component, type VNode } from "vue";
-import type {
-  ColumnEditorRowRendererProps as VanillaColumnEditorRowRendererProps,
-  HeaderRendererProps as VanillaHeaderRendererProps,
-} from "simple-table-core";
+import type { ColumnEditorRowRendererProps as VanillaColumnEditorRowRendererProps } from "simple-table-core";
 import type { MountRegistry } from "../MountRegistry";
 
 const ST_RENDERER_GENERATION = Symbol.for("simple-table.rendererGeneration");
@@ -25,30 +22,6 @@ export function wrapVueRenderer<P extends object>(
     render(h(component, props as any), el);
     registry.register(el, () => render(null, el));
     return el;
-  };
-}
-
-/**
- * Header renderer wrapper that reuses one host element so sort/filter icon
- * refreshes update props in place (via `render` patch) instead of remounting
- * the Vue subtree and wiping local state. Mirrors React's
- * {@link wrapReactHeaderRenderer}.
- */
-export function wrapVueHeaderRenderer(
-  registry: MountRegistry,
-  component: Component,
-): (props: VanillaHeaderRendererProps) => HTMLElement {
-  let host: HTMLElement | null = null;
-  return (props: VanillaHeaderRendererProps): HTMLElement => {
-    const vnode = h(component, props as any);
-    if (host && registry.isRegistered(host)) {
-      render(vnode, host);
-      return host;
-    }
-    host = document.createElement("div");
-    render(vnode, host);
-    registry.register(host, () => render(null, host!));
-    return host;
   };
 }
 

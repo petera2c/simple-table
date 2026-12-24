@@ -10,7 +10,6 @@ import {
   faTableCells,
   faGaugeHigh,
   faThumbsUp,
-  faThumbsDown,
   faWandMagicSparkles,
 } from "@fortawesome/free-solid-svg-icons";
 import { Metadata } from "next";

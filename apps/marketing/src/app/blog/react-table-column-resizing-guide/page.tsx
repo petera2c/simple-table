@@ -3,7 +3,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faLeftRight,
   faCheckCircle,
-  faTimesCircle,
   faBalanceScale,
   faLightbulb,
   faBolt,

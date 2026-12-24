@@ -373,5 +373,3 @@ export class CellSlideAnimator {
   }
 }
 
-/** @deprecated Use {@link CellSlideAnimator}. */
-export const ColumnReorderAnimator = CellSlideAnimator;

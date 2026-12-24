@@ -1,6 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
 import { getThemeColors } from "./theme";
-import { formatSignedPercent } from "./format";
 
 type TagColor = "green" | "red" | "blue" | "yellow" | "neutral";
 
@@ -45,39 +44,6 @@ export const Pill = ({
     >
       {children}
     </span>
-  );
-};
-
-/**
- * A value with a colored, arrowed percentage-change badge underneath. Used for
- * "metric + growth" cells across the dashboards.
- */
-export const GrowthMetric = ({
-  value,
-  changePercent,
-  theme,
-  align = "left",
-  changeLabel,
-}: {
-  value: ReactNode;
-  changePercent: number;
-  theme?: string;
-  align?: "left" | "right" | "center";
-  /** Optional explicit text for the badge (defaults to the formatted percent). */
-  changeLabel?: string;
-}) => {
-  const c = getThemeColors(theme);
-  const isPositive = changePercent >= 0;
-  const alignItems =
-    align === "right" ? "flex-end" : align === "center" ? "center" : "flex-start";
-
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "4px", alignItems }}>
-      <div style={{ fontSize: "14px", fontWeight: 600, color: c.text }}>{value}</div>
-      <Pill color={isPositive ? "green" : "red"} theme={theme}>
-        {isPositive ? "\u25B2" : "\u25BC"} {changeLabel ?? formatSignedPercent(changePercent)}
-      </Pill>
-    </div>
   );
 };
 
@@ -216,54 +182,6 @@ export const CompactIdentity = ({
       >
         {text}
       </span>
-    </div>
-  );
-};
-
-export interface Segment {
-  value: number;
-  color: string;
-  label?: string;
-}
-
-/** Stacked horizontal bar made of proportional colored segments. */
-export const SegmentedBar = ({
-  segments,
-  theme,
-  caption,
-  height = 8,
-}: {
-  segments: Segment[];
-  theme?: string;
-  caption?: ReactNode;
-  height?: number;
-}) => {
-  const c = getThemeColors(theme);
-  const total = segments.reduce((sum, s) => sum + s.value, 0) || 1;
-
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "4px", width: "100%" }}>
-      {caption !== undefined && (
-        <span style={{ fontSize: "12px", color: c.muted }}>{caption}</span>
-      )}
-      <div
-        style={{
-          display: "flex",
-          width: "100%",
-          height,
-          borderRadius: height,
-          overflow: "hidden",
-          backgroundColor: c.track,
-        }}
-      >
-        {segments.map((s, i) => (
-          <div
-            key={i}
-            title={s.label}
-            style={{ width: `${(s.value / total) * 100}%`, backgroundColor: s.color }}
-          />
-        ))}
-      </div>
     </div>
   );
 };

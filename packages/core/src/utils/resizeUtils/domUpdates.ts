@@ -1,7 +1,7 @@
 import type ColumnDef from "../../types/ColumnDef";
 import type { Pinned } from "../../types/Pinned";
 import { DEFAULT_SHOW_WHEN } from "../../types/ColumnDef";
-import { findLeafHeaders, getHeaderWidthInPixels } from "../headerWidthUtils";
+import { getHeaderWidthInPixels } from "../headerWidthUtils";
 import { findParentHeader } from "../collapseUtils";
 import { getCellId, isHeaderExcludedFromLayout } from "../cellUtils";
 import { getElementByIdInTable, queryAllInTable, queryInTable, resolveTableRoot, escapeTableAttrValue } from "../tableDomScope";

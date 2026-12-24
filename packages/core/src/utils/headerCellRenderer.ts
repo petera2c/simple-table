@@ -11,7 +11,6 @@ import {
 import {
   createHeaderCellElement,
   calculateHeaderCellClasses,
-  getLastHeaderIndex,
   refreshHeaderCellIcons,
   syncHeaderCellLabel,
   syncHeaderDragAttribute,
@@ -112,7 +111,6 @@ export const renderHeaderCells = (
       ? absoluteCells
       : getVisibleCells(absoluteCells, scrollLeft, viewportWidth);
 
-  const lastHeaderIndex = getLastHeaderIndex(absoluteCells);
   const renderedCells = getRenderedCells(viewport);
 
   // Build set of cell IDs that should be visible
@@ -365,19 +363,17 @@ export const renderHeaderCells = (
     });
   });
 
-  if (accordionAxis && accordionGrowFromZero.length > 0) {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        for (const { element, cell } of accordionGrowFromZero) {
-          if (!element.isConnected) continue;
-          if (accordionAxis === "vertical") {
-            element.style.height = `${cell.height}px`;
-          } else {
-            element.style.width = `${cell.width}px`;
-          }
-          delete element.dataset.stAccordionGrow;
+  if (accordionAxis && accordionGrowFromZero.length > 0 && context.animationCoordinator) {
+    context.animationCoordinator.schedulePaintThen(() => {
+      for (const { element, cell } of accordionGrowFromZero) {
+        if (!element.isConnected) continue;
+        if (accordionAxis === "vertical") {
+          element.style.height = `${cell.height}px`;
+        } else {
+          element.style.width = `${cell.width}px`;
         }
-      });
+        delete element.dataset.stAccordionGrow;
+      }
     });
   }
 

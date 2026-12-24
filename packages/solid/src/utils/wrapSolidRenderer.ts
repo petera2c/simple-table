@@ -1,10 +1,7 @@
 import { mergeProps, createSignal, type Component } from "solid-js";
 import { createStore, reconcile } from "solid-js/store";
 import { render, createComponent, Dynamic } from "solid-js/web";
-import type {
-  ColumnEditorRowRendererProps as VanillaColumnEditorRowRendererProps,
-  HeaderRendererProps as VanillaHeaderRendererProps,
-} from "simple-table-core";
+import type { ColumnEditorRowRendererProps as VanillaColumnEditorRowRendererProps } from "simple-table-core";
 import type { MountRegistry } from "../MountRegistry";
 
 const ST_RENDERER_GENERATION = Symbol.for("simple-table.rendererGeneration");
@@ -59,30 +56,6 @@ function mountReusableSolidHost<P extends object>(
       setComp(() => getComponent());
       setStore(reconcile(p as object));
     },
-  };
-}
-
-/**
- * Header renderer wrapper that reuses one host element so sort/filter icon
- * refreshes update props in place (via a reactive props store) instead of
- * remounting the Solid subtree and wiping local state. Mirrors Vue's
- * {@link wrapVueHeaderRenderer} / React's {@link wrapReactHeaderRenderer}.
- */
-export function wrapSolidHeaderRenderer(
-  registry: MountRegistry,
-  component: Component<VanillaHeaderRendererProps>,
-): (props: VanillaHeaderRendererProps) => HTMLElement {
-  let host: HTMLElement | null = null;
-  let setProps: ((p: VanillaHeaderRendererProps) => void) | null = null;
-  return (props: VanillaHeaderRendererProps): HTMLElement => {
-    if (host && registry.isRegistered(host) && setProps) {
-      setProps(props);
-      return host;
-    }
-    const mounted = mountReusableSolidHost(registry, () => component, props);
-    host = mounted.host;
-    setProps = mounted.setProps;
-    return host;
   };
 }
 
