@@ -413,6 +413,7 @@ export const createBodyCellElement = (
         // Re-render to show updated value
         renderCellContent();
         registerCellInRegistry();
+        cellElement.focus();
       }, cellElement);
       if (editor) {
         // Dropdown positions itself absolutely, no need to add to cell
