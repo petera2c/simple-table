@@ -127,9 +127,8 @@ export class SimpleTableVanilla<TData extends RowData = Row> {
   private scrollCoalescer: ScrollRenderCoalescer;
   private unvirtualizedRowsWarning: UnvirtualizedRowsWarning;
   /**
-   * When true, the sort subscriber skips `captureAnimationSnapshot` so
-   * live-update-driven reorder/visibility changes don't FLIP-animate.
-   * User-initiated sorts leave this false and keep FLIP.
+   * When true, the filter subscriber skips `captureSnapshot` so
+   * live-update-driven visibility changes don't FLIP-animate.
    */
   private suppressNextAnimationSnapshot = false;
   /** Lazily created once — callers often invoke getAPI() every live tick. */
@@ -335,10 +334,6 @@ export class SimpleTableVanilla<TData extends RowData = Row> {
       onSortNotify: () => {
         if (this.config.enablePagination && !this.config.serverSidePagination) {
           this.currentPage = 1;
-        }
-        if (this.suppressNextAnimationSnapshot) {
-          this.render("live-sort");
-          return;
         }
         this.accordionController.captureSnapshot();
         this.render("sortManager");
@@ -677,9 +672,9 @@ export class SimpleTableVanilla<TData extends RowData = Row> {
     this.accordionController.clearPendingAxis();
     this.accordionController.rememberRenderedHeaders(this.headers);
 
-    // Position-only scroll and live-sort skip play. While the parent size is
+    // Position-only scroll skips play. While the parent size is
     // still changing, drop any pending snapshot instead of sliding cells.
-    if (source !== "scroll-raf" && source !== "live-sort") {
+    if (source !== "scroll-raf") {
       if (columnDragging || this.animationCoordinator.isColumnReordering()) {
         const root = elements.rootElement ?? this.container;
         this.animationCoordinator.commitColumnReorder(root);
