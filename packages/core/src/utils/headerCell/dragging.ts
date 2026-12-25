@@ -55,8 +55,9 @@ export const handleColumnHeaderClick = (
   if (context.selectableColumns) {
     const columnsToSelect = getHeaderLeafIndices(header, colIndex);
 
+    const selectedColumns = context.getSelectedColumns?.() ?? context.selectedColumns;
     const isHeaderAlreadySelected = columnsToSelect.some((columnIndex) =>
-      context.selectedColumns.has(columnIndex),
+      selectedColumns.has(columnIndex),
     );
 
     if (context.enableHeaderEditing && isHeaderAlreadySelected && !event.shiftKey) {

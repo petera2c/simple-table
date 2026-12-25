@@ -25,6 +25,12 @@ export const buildHeaderCellContext = (
     reverse: false,
     collapsedHeaders: deps.collapsedHeaders,
     getCollapsedHeaders: deps.getCollapsedHeaders,
+    getSelectedColumns: () => {
+      if (deps.config.selectableColumns && deps.selectionManager) {
+        return deps.selectionManager.getSelectedColumns();
+      }
+      return new Set<number>();
+    },
     columnBorders: deps.config.columnBorders ?? false,
     columnReordering: deps.config.columnReordering ?? false,
     columnResizing: deps.config.columnResizing ?? false,
