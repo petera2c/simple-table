@@ -127,6 +127,8 @@ export const createTableFooter = (options: CreateTableFooterOptions) => {
 
     const paginationDiv = document.createElement("div");
     paginationDiv.className = "st-footer-pagination";
+    paginationDiv.setAttribute("role", "navigation");
+    paginationDiv.setAttribute("aria-label", "Pagination");
 
     const handlePrevPage = async () => {
       const prevPage = currentPage - 1;
