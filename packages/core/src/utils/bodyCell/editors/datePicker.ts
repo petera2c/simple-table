@@ -371,5 +371,16 @@ export const createDatePicker = (
     onClose: onComplete,
   });
 
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const selectedDay = container.querySelector<HTMLElement>(".st-datepicker-day.selected");
+      if (selectedDay) {
+        selectedDay.focus();
+        return;
+      }
+      container.querySelector<HTMLElement>(".st-datepicker-day:not(.other-month)")?.focus();
+    });
+  });
+
   return dropdown;
 };
