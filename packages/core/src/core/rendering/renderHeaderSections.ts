@@ -30,9 +30,12 @@ export const renderHeaderSections = (args: {
   if (gridElement) {
     gridElement.setAttribute("aria-rowcount", String(1 + deps.localRows.length));
     gridElement.setAttribute("aria-colcount", String(deps.effectiveHeaders.length));
+    const cellMulti = Boolean(deps.config.selectableCells || deps.config.selectableColumns);
     if (deps.config.enableRowSelection) {
-      const multi = (deps.config.rowSelectionMode ?? "multiple") === "multiple";
-      gridElement.setAttribute("aria-multiselectable", multi ? "true" : "false");
+      const rowMulti = (deps.config.rowSelectionMode ?? "multiple") === "multiple";
+      gridElement.setAttribute("aria-multiselectable", cellMulti || rowMulti ? "true" : "false");
+    } else if (cellMulti) {
+      gridElement.setAttribute("aria-multiselectable", "true");
     } else {
       gridElement.removeAttribute("aria-multiselectable");
     }
