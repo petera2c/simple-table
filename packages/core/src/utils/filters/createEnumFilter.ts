@@ -182,6 +182,16 @@ export const createEnumFilter = (options: CreateEnumFilterOptions) => {
 
   container.appendChild(filterActions.element);
 
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (searchInput) {
+        searchInput.element.focus();
+        return;
+      }
+      selectAllCheckbox.element.querySelector<HTMLInputElement>(".st-checkbox-input")?.focus();
+    });
+  });
+
   const update = (newOptions: Partial<CreateEnumFilterOptions>) => {
     if (newOptions.currentFilter !== undefined) {
       currentFilter = newOptions.currentFilter;
