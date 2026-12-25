@@ -27,6 +27,22 @@ export const createDatePicker = (options: CreateDatePickerOptions) => {
     return date.toLocaleString("default", { month: "long" });
   };
 
+  const activateOnEnter = (element: HTMLElement, action: () => void) => {
+    element.addEventListener("keydown", (event: KeyboardEvent) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      action();
+    });
+  };
+
+  const makePickerButton = (element: HTMLElement, label: string, action: () => void) => {
+    element.setAttribute("role", "button");
+    element.setAttribute("tabindex", "0");
+    element.setAttribute("aria-label", label);
+    element.addEventListener("click", action);
+    activateOnEnter(element, action);
+  };
+
   const handlePrevMonth = () => {
     currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
     render();
@@ -92,7 +108,12 @@ export const createDatePicker = (options: CreateDatePickerOptions) => {
       const dayDiv = document.createElement("div");
       dayDiv.className = "st-datepicker-day other-month";
       dayDiv.textContent = prevMonthDay.toString();
-      dayDiv.addEventListener("click", () => handlePrevMonthDateSelect(prevMonthDay));
+      const prevDate = new Date(year, month - 1, prevMonthDay);
+      makePickerButton(
+        dayDiv,
+        `${formatMonth(prevDate)} ${prevMonthDay}, ${prevDate.getFullYear()}`,
+        () => handlePrevMonthDateSelect(prevMonthDay),
+      );
       gridContainer.appendChild(dayDiv);
     }
 
@@ -111,7 +132,9 @@ export const createDatePicker = (options: CreateDatePickerOptions) => {
       const dayDiv = document.createElement("div");
       dayDiv.className = `st-datepicker-day ${isToday ? "today" : ""} ${isSelected ? "selected" : ""}`.trim();
       dayDiv.textContent = day.toString();
-      dayDiv.addEventListener("click", () => handleDateSelect(day));
+      makePickerButton(dayDiv, `${formatMonth(currentDate)} ${day}, ${year}`, () =>
+        handleDateSelect(day),
+      );
       gridContainer.appendChild(dayDiv);
     }
 
@@ -120,7 +143,12 @@ export const createDatePicker = (options: CreateDatePickerOptions) => {
       const dayDiv = document.createElement("div");
       dayDiv.className = "st-datepicker-day other-month";
       dayDiv.textContent = day.toString();
-      dayDiv.addEventListener("click", () => handleNextMonthDateSelect(day));
+      const nextDate = new Date(year, month + 1, day);
+      makePickerButton(
+        dayDiv,
+        `${formatMonth(nextDate)} ${day}, ${nextDate.getFullYear()}`,
+        () => handleNextMonthDateSelect(day),
+      );
       gridContainer.appendChild(dayDiv);
     }
   };
@@ -135,7 +163,7 @@ export const createDatePicker = (options: CreateDatePickerOptions) => {
       const monthDiv = document.createElement("div");
       monthDiv.className = `st-datepicker-month ${isCurrentMonth ? "selected" : ""}`.trim();
       monthDiv.textContent = month;
-      monthDiv.addEventListener("click", () => handleMonthChange(index));
+      makePickerButton(monthDiv, month, () => handleMonthChange(index));
       gridContainer.appendChild(monthDiv);
     });
   };
@@ -149,7 +177,7 @@ export const createDatePicker = (options: CreateDatePickerOptions) => {
       const yearDiv = document.createElement("div");
       yearDiv.className = `st-datepicker-year ${isCurrentYear ? "selected" : ""}`.trim();
       yearDiv.textContent = year.toString();
-      yearDiv.addEventListener("click", () => handleYearChange(year));
+      makePickerButton(yearDiv, year.toString(), () => handleYearChange(year));
       gridContainer.appendChild(yearDiv);
     }
   };
@@ -163,6 +191,7 @@ export const createDatePicker = (options: CreateDatePickerOptions) => {
     if (currentView === "days") {
       const prevBtn = document.createElement("button");
       prevBtn.className = "st-datepicker-nav-btn";
+      prevBtn.setAttribute("aria-label", "Previous month");
       prevBtn.appendChild(createAngleLeftIcon());
       prevBtn.addEventListener("click", handlePrevMonth);
 
@@ -172,13 +201,16 @@ export const createDatePicker = (options: CreateDatePickerOptions) => {
       label.setAttribute("tabindex", "0");
       label.setAttribute("aria-label", "Select month");
       label.textContent = `${formatMonth(currentDate)} ${currentDate.getFullYear()}`;
-      label.addEventListener("click", () => {
+      const openMonths = () => {
         currentView = "months";
         render();
-      });
+      };
+      label.addEventListener("click", openMonths);
+      activateOnEnter(label, openMonths);
 
       const nextBtn = document.createElement("button");
       nextBtn.className = "st-datepicker-nav-btn";
+      nextBtn.setAttribute("aria-label", "Next month");
       nextBtn.appendChild(createAngleRightIcon());
       nextBtn.addEventListener("click", handleNextMonth);
 
@@ -192,10 +224,12 @@ export const createDatePicker = (options: CreateDatePickerOptions) => {
       label.setAttribute("tabindex", "0");
       label.setAttribute("aria-label", "Select year");
       label.textContent = currentDate.getFullYear().toString();
-      label.addEventListener("click", () => {
+      const openYears = () => {
         currentView = "years";
         render();
-      });
+      };
+      label.addEventListener("click", openYears);
+      activateOnEnter(label, openYears);
       header.appendChild(label);
     } else {
       const label = document.createElement("div");
