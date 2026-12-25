@@ -70,6 +70,7 @@ export default defineConfig({
       "../core/src/__tests__/pivotPanelActionLabels.test.ts",
       "../core/src/__tests__/customSelectAccessibleName.test.ts",
       "../core/src/__tests__/columnEditorCheckboxName.test.ts",
+      "../core/src/__tests__/columnEditorSearchName.test.ts",
     ],
     // The vanilla core imports a CSS bundle on load. We assert on DOM classes,
     // not computed colors, so CSS processing is unnecessary here.

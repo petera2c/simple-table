@@ -87,6 +87,7 @@ function buildSearchSection(
   input.type = "text";
   input.value = "";
   input.placeholder = searchPlaceholder;
+  input.setAttribute("aria-label", searchPlaceholder);
   input.className = "st-filter-input";
   input.addEventListener("click", (e) => e.stopPropagation());
   input.addEventListener("input", (e) => {
@@ -633,6 +634,7 @@ export const createColumnEditorPopout = (initialOptions: CreateColumnEditorPopou
 
     if (searchInput && newOptions.searchPlaceholder !== undefined) {
       searchInput.placeholder = newOptions.searchPlaceholder;
+      searchInput.setAttribute("aria-label", newOptions.searchPlaceholder);
     }
 
     if (newOptions.headers !== undefined) {
