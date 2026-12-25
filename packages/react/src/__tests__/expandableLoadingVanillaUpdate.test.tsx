@@ -74,7 +74,13 @@ describe("SimpleTableVanilla — isLoading-only update with expandable column", 
     ).toBeGreaterThan(0);
 
     table!.update({ rows, isLoading: false });
-    await wait(150);
+    const skeletonDeadline = Date.now() + 3000;
+    while (
+      Date.now() < skeletonDeadline &&
+      host.querySelectorAll('.st-cell[data-accessor="name"] .st-loading-skeleton').length > 0
+    ) {
+      await wait(20);
+    }
 
     expect(host.textContent).toContain("Engineering");
     expect(

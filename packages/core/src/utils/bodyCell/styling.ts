@@ -703,7 +703,9 @@ export const paintBodyCellContent = (
       if (isSkeleton !== hasSkeleton || desiredChrome !== existingChrome || !contentUnchanged) {
         contentKeyMap.set(cellElement, nextKey);
         applyContentAlign(contentSpan, cell.header.align);
-        if (!paintCellRendererContent(cell, context, contentSpan)) {
+        const needsFullRebuild =
+          isSkeleton !== hasSkeleton || desiredChrome !== existingChrome;
+        if (needsFullRebuild || !paintCellRendererContent(cell, context, contentSpan)) {
           context.onRendererHostDiscard?.(contentSpan);
           contentSpan.innerHTML = "";
           createCellContent(cell, context, contentSpan);

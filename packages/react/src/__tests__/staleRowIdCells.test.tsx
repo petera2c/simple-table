@@ -87,7 +87,7 @@ describe("SimpleTable (React adapter) — stale rowId cells", () => {
     render(loadedRows, false);
 
     await waitFor(() => host.textContent?.includes("Alpha") ?? false);
-    await wait(80);
+    await waitFor(() => host.querySelectorAll(".st-loading-skeleton").length === 0);
 
     // Loading-phase cell ids must be gone — otherwise they remain stacked
     // underneath the new data cells at the same position.

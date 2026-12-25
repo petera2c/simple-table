@@ -285,15 +285,41 @@ export const paintCellRendererContent = (
     });
   } catch (error) {
     console.error("Error rendering cell:", error);
-    return false;
+    const expandChrome = contentSpan.querySelector(".st-expand-icon-container");
+    context.onRendererHostDiscard?.(contentSpan);
+    for (const child of Array.from(contentSpan.childNodes)) {
+      if (child !== expandChrome) {
+        contentSpan.removeChild(child);
+      }
+    }
+    const formatted = formatCellContent(content, header, colIndex, row, rowIndex);
+    if (formatted !== null) {
+      contentSpan.appendChild(document.createTextNode(formatted));
+    }
+    return true;
   }
 
   if (rendered instanceof Node && contentSpan.contains(rendered)) {
     return true;
   }
 
-  if (rendered instanceof HTMLElement) {
-    context.onRendererHostDiscard?.(rendered);
+  const expandChrome = contentSpan.querySelector(".st-expand-icon-container");
+  context.onRendererHostDiscard?.(contentSpan);
+  for (const child of Array.from(contentSpan.childNodes)) {
+    if (child !== expandChrome) {
+      contentSpan.removeChild(child);
+    }
   }
-  return false;
+
+  if (typeof rendered === "string" || typeof rendered === "number") {
+    contentSpan.appendChild(document.createTextNode(String(rendered)));
+  } else if (rendered instanceof Node) {
+    contentSpan.appendChild(rendered);
+  } else if (rendered !== null && rendered !== undefined && typeof rendered === "object") {
+    const formatted = formatCellContent(content, header, colIndex, row, rowIndex);
+    if (formatted !== null) {
+      contentSpan.appendChild(document.createTextNode(formatted));
+    }
+  }
+  return true;
 };

@@ -114,7 +114,14 @@ describe("SimpleTable (React adapter) — getRowId value change while loading", 
 
     // Data resolves: a single row with a real id.
     render(host, [{ id: "u1", name: "Alice" }], false);
-    await wait(120);
+    await waitForElement(host, '.st-body-container .st-cell[data-accessor="name"]');
+    const skeletonDeadline = Date.now() + 3000;
+    while (
+      Date.now() < skeletonDeadline &&
+      host.querySelectorAll(".st-loading-skeleton").length > 0
+    ) {
+      await wait(20);
+    }
 
     // Exactly one row resolved, so the body should hold exactly one cell per
     // column and no leftover loading skeletons.
