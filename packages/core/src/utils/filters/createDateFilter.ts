@@ -136,6 +136,7 @@ export const createDateFilter = (options: CreateDateFilterOptions) => {
     input.className = "st-filter-input";
     input.value = formatDateDisplay(value);
     input.placeholder = placeholder;
+    input.setAttribute("aria-label", placeholder);
     input.readOnly = true;
     input.style.cursor = "pointer";
 
