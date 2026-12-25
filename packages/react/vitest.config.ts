@@ -52,6 +52,7 @@ export default defineConfig({
       "../core/src/__tests__/emptyStateAnnounced.test.ts",
       "../core/src/__tests__/paginationNavLabel.test.ts",
       "../core/src/__tests__/loadingAriaBusy.test.ts",
+      "../core/src/__tests__/keyboardMovesToBodyCell.test.ts",
     ],
     // The vanilla core imports a CSS bundle on load. We assert on DOM classes,
     // not computed colors, so CSS processing is unnecessary here.

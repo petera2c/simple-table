@@ -37,6 +37,7 @@ import type AriaAnnouncementManager from "../hooks/ariaAnnouncements";
 
 import { generateRowId, rowIdToString } from "../utils/rowUtils";
 import { clearHoveredRowsForScope } from "../utils/bodyCell/styling";
+import { attachBodyKeyboardNavigation } from "../utils/bodyKeyboardNavigation";
 import { deepClone } from "../utils/generalUtils";
 
 import {
@@ -153,6 +154,7 @@ export class SimpleTableVanilla<TData extends RowData = Row> {
   private isUpdating: boolean = false;
   /** Bound mouseleave handler on the body container. */
   private bodyContainerMouseLeaveListener: (() => void) | null = null;
+  private detachBodyKeyboardNavigation: (() => void) | null = null;
   private liveHost: VanillaLiveHost | null = null;
 
   constructor(container: HTMLElement, config: SimpleTableConfigInput<TData>) {
@@ -452,6 +454,12 @@ export class SimpleTableVanilla<TData extends RowData = Row> {
     };
     elements.bodyContainer.addEventListener("mouseleave", this.bodyContainerMouseLeaveListener);
 
+    this.detachBodyKeyboardNavigation = attachBodyKeyboardNavigation(elements.bodyContainer, {
+      getSelectableCells: () => Boolean(this.config.selectableCells),
+      getEnableRowSelection: () => Boolean(this.config.enableRowSelection),
+      getSelectionManager: () => this.selectionManager,
+    });
+
     this.externalScrollController.sync();
   }
 
@@ -732,6 +740,8 @@ export class SimpleTableVanilla<TData extends RowData = Row> {
       );
       this.bodyContainerMouseLeaveListener = null;
     }
+    this.detachBodyKeyboardNavigation?.();
+    this.detachBodyKeyboardNavigation = null;
 
     const root = this.domManager.getElements()?.rootElement ?? this.container;
     destroyTableManagers({
