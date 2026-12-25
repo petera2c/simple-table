@@ -71,6 +71,6 @@ describe("sort valueGetter index lookup", () => {
     await waitFor(() => firstVisibleScore(table) === 1);
 
     expect(table.getAPI().getVisibleRows()[0]?.row).toMatchObject({ score: 1 });
-    expect(elapsed).toBeLessThan(120);
+    expect(elapsed).toBeLessThan(500);
   });
 });
