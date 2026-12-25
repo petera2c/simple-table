@@ -168,11 +168,12 @@ export function createPivotPanel(options: CreatePivotPanelOptions): PivotPanelIn
     return empty;
   };
 
-  const makeActionBtn = (text: string, onClick: () => void) => {
+  const makeActionBtn = (text: string, ariaLabel: string, onClick: () => void) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "st-pivot-panel-action";
     btn.textContent = text;
+    btn.setAttribute("aria-label", ariaLabel);
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       onClick();
@@ -284,10 +285,22 @@ export function createPivotPanel(options: CreatePivotPanelOptions): PivotPanelIn
         actions.className = "st-pivot-panel-field-actions";
 
         if (isMeasure(header)) {
-          actions.appendChild(makeActionBtn("Values", () => place(header.accessor, "values")));
+          actions.appendChild(
+            makeActionBtn("Values", `Add ${header.label} to Values`, () =>
+              place(header.accessor, "values"),
+            ),
+          );
         } else {
-          actions.appendChild(makeActionBtn("Rows", () => place(header.accessor, "rows")));
-          actions.appendChild(makeActionBtn("Columns", () => place(header.accessor, "columns")));
+          actions.appendChild(
+            makeActionBtn("Rows", `Add ${header.label} to Rows`, () =>
+              place(header.accessor, "rows"),
+            ),
+          );
+          actions.appendChild(
+            makeActionBtn("Columns", `Add ${header.label} to Columns`, () =>
+              place(header.accessor, "columns"),
+            ),
+          );
         }
         row.appendChild(actions);
         list.appendChild(row);
