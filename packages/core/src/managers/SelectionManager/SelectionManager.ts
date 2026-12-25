@@ -324,10 +324,10 @@ export class SelectionManager {
     } else if (event.key === "ArrowDown") {
       event.preventDefault();
       this.handleArrowDown(event, rowIndex, colIndex);
-    } else if (event.key === "ArrowLeft" || (event.key === "Tab" && event.shiftKey)) {
+    } else if (event.key === "ArrowLeft") {
       event.preventDefault();
       this.handleArrowLeft(event, rowIndex, colIndex);
-    } else if (event.key === "ArrowRight" || event.key === "Tab") {
+    } else if (event.key === "ArrowRight") {
       event.preventDefault();
       this.handleArrowRight(event, rowIndex, colIndex);
     } else if (event.key === "Home") {
