@@ -69,6 +69,7 @@ const focusCell = (
   options: BodyKeyboardNavigationOptions,
 ): void => {
   cellElement.focus({ preventScroll: true });
+  cellElement.scrollIntoView?.({ block: "nearest", inline: "nearest" });
   if (!options.getSelectableCells()) return;
   const cell = readCell(cellElement);
   if (!cell) return;
