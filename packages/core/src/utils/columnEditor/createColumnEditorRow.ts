@@ -94,6 +94,10 @@ export const syncColumnEditorRow = (
   }
 
   const essential = isHeaderEssential(header, essentialAccessors);
+  const checkboxInput = row.querySelector<HTMLInputElement>(".st-checkbox-input");
+  if (checkboxInput) {
+    checkboxInput.setAttribute("aria-label", header.label);
+  }
   const checkbox = row.querySelector<HTMLElement>(".st-checkbox-label");
   if (checkbox) {
     if (essential) {
@@ -437,6 +441,7 @@ export const createColumnEditorRow = (options: CreateColumnEditorRowOptions): Cr
     checked: isChecked,
     indeterminate: isIndeterminate,
     onChange: handleCheckboxChange,
+    ariaLabel: header.label,
   });
   if (!canToggleVisibility) {
     checkboxObj.element.classList.add("st-checkbox-disabled");
