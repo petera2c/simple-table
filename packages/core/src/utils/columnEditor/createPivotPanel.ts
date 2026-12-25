@@ -207,6 +207,9 @@ export function createPivotPanel(options: CreatePivotPanelOptions): PivotPanelIn
         },
       });
       select.element.dataset.agg = aggregation;
+      select.element
+        .querySelector(".st-custom-select-trigger")
+        ?.setAttribute("aria-label", `${fieldLabel(fields, accessor)} aggregation`);
       select.element.addEventListener("click", (e) => e.stopPropagation());
       selectInstances.push(select);
       chip.appendChild(select.element);
