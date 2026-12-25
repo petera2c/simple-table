@@ -4,7 +4,7 @@ import { AbsoluteBodyCell, CellRenderContext } from "../types";
 import { setNestedValue } from "../../rowUtils";
 import { createDropdown } from "./dropdown";
 import { addTrackedEventListener } from "../eventTracking";
-import { parseDateString } from "../../dateUtils";
+import { formatLocalDateString, parseDateString } from "../../dateUtils";
 import { createAngleLeftIcon, createAngleRightIcon } from "../../../icons";
 import type { IconElement } from "../../../types/IconsConfig";
 
@@ -93,7 +93,7 @@ export const createDatePicker = (
 
   const handleDateSelect = (date: Date) => {
     // Format as yyyy-mm-dd
-    const formattedDate = date.toISOString().split("T")[0];
+    const formattedDate = formatLocalDateString(date);
 
     // Update the row data
     setNestedValue(row, header.accessor, formattedDate);

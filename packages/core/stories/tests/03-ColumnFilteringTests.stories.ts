@@ -987,3 +987,26 @@ export const IsEmptyKeepsZeroAndFalse = {
     return wrapper;
   },
 };
+
+export const DateFilterKeepsLocalDay = {
+  render: () => {
+    const headers: ColumnDef[] = [
+      { accessor: "hireDate", label: "Hire Date", width: 160, filterable: true, type: "date" },
+    ];
+    const data = [
+      { id: 1, hireDate: "2020-01-15" },
+      { id: 2, hireDate: "2020-01-20" },
+    ];
+    const tableContainer = document.createElement("div");
+    const table = new SimpleTableVanilla(tableContainer, {
+      columns: headers,
+      rows: data,
+      height: "300px",
+    });
+    table.mount();
+    const wrapper = document.createElement("div");
+    wrapper.style.padding = "2rem";
+    wrapper.appendChild(tableContainer);
+    return wrapper;
+  },
+};

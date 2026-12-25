@@ -570,3 +570,32 @@ export const EnableHeaderEditing = {
     }
   },
 };
+
+export const DateEditKeepsLocalDay = {
+  render: () => {
+    let data = [{ id: 1, hireDate: "2020-01-15" }];
+    const wrapper = document.createElement("div");
+    wrapper.style.padding = "2rem";
+    const status = document.createElement("div");
+    status.setAttribute("data-testid", "edited-date");
+    status.textContent = data[0].hireDate;
+    wrapper.appendChild(status);
+    const tableContainer = document.createElement("div");
+    wrapper.appendChild(tableContainer);
+    const headers: ColumnDef[] = [
+      { accessor: "hireDate", label: "Hire Date", width: 160, editable: true, type: "date" },
+    ];
+    const table = new SimpleTableVanilla(tableContainer, {
+      columns: headers,
+      rows: data,
+      height: "300px",
+      onCellEdit: (props) => {
+        data = [{ id: 1, hireDate: String(props.newValue) }];
+        status.textContent = String(props.newValue);
+        table.update({ rows: data });
+      },
+    });
+    table.mount();
+    return wrapper;
+  },
+};

@@ -12,7 +12,7 @@ import { createCustomSelect } from "./createCustomSelect";
 import { createFilterActions } from "./createFilterActions";
 import { createDatePicker } from "./createDatePicker";
 import { createDropdown } from "./createDropdown";
-import { createSafeDate } from "../dateUtils";
+import { createSafeDate, formatLocalDateString } from "../dateUtils";
 
 export interface CreateDateFilterOptions {
   header: ColumnDef;
@@ -150,7 +150,7 @@ export const createDateFilter = (options: CreateDateFilterOptions) => {
     const picker = createDatePicker({
       value: currentDate,
       onChange: (date) => {
-        const isoString = date.toISOString().split("T")[0];
+        const isoString = formatLocalDateString(date);
         onChange(isoString);
         input.value = formatDateDisplay(isoString);
         dropdown.setOpen(false);
