@@ -5,6 +5,8 @@ import { getElementByIdInTable, resolveTableRoot } from "../tableDomScope";
 import {
   calculateHeaderContentWidth,
   getAllVisibleLeafHeaders,
+  getHeaderMinWidth,
+  getHeaderWidthInPixels,
   removeAllFractionalWidths,
 } from "../headerWidthUtils";
 import {
@@ -69,6 +71,11 @@ export const createResizeHandle = (
   resizeContainer.setAttribute("role", "separator");
   resizeContainer.setAttribute("aria-label", `Resize ${header.label} column`);
   resizeContainer.setAttribute("aria-orientation", "vertical");
+  resizeContainer.setAttribute("tabindex", "0");
+  resizeContainer.setAttribute(
+    "aria-valuenow",
+    String(getHeaderWidthInPixels(header, getStyleRoot(context))),
+  );
 
   const resizeHandle = document.createElement("div");
   resizeHandle.className = "st-header-resize-handle";
@@ -172,6 +179,42 @@ export const createResizeHandle = (
     }
   };
 
+  const applyWidth = (nextWidth: number) => {
+    const { headers: resizeHeaders, header: resizeHeader, collapsedHeaders } =
+      resolveResizeHeaders();
+    const minWidth = getHeaderMinWidth(resizeHeader);
+    let width = Math.max(nextWidth, minWidth);
+    if (typeof resizeHeader.maxWidth === "number") {
+      width = Math.min(width, resizeHeader.maxWidth);
+    }
+
+    const path = getHeaderIndexPath(resizeHeaders, resizeHeader.accessor);
+    if (!path) return;
+
+    const siblings = getSiblingArray(resizeHeaders, path);
+    const headerIndex = path[path.length - 1];
+    const updatedSiblings = siblings.map((h, i) =>
+      i === headerIndex ? { ...h, width } : h,
+    );
+    const updatedHeaders = setSiblingArray(resizeHeaders, path, updatedSiblings);
+    updatedHeaders.forEach((h) => removeAllFractionalWidths(h, getStyleRoot(context)));
+
+    const override = new Map<string, number>();
+    override.set(String(resizeHeader.accessor), width);
+    const collapsed = new Set(Array.from(collapsedHeaders, String));
+    updateColumnWidthsInDOM(
+      updatedHeaders,
+      collapsed,
+      override,
+      getStyleRoot(context),
+    );
+    context.setHeaders(updatedHeaders);
+    resizeContainer.setAttribute("aria-valuenow", String(width));
+    if (context.onColumnWidthChange) {
+      context.onColumnWidthChange(updatedHeaders);
+    }
+  };
+
   let lastAutoFitAt = 0;
   const runAutoFitDebounced = () => {
     const now = Date.now();
@@ -256,6 +299,17 @@ export const createResizeHandle = (
 
   addTrackedEventListener(resizeContainer, "dblclick", runAutoFitDebounced as EventListener);
 
+  addTrackedEventListener(resizeContainer, "keydown", (event: Event) => {
+    if (!(event instanceof KeyboardEvent)) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    event.stopPropagation();
+    const { header: resizeHeader } = resolveResizeHeaders();
+    const current = getHeaderWidthInPixels(resizeHeader, getStyleRoot(context));
+    const step = event.key === "ArrowRight" ? 10 : -10;
+    applyWidth(current + step);
+  });
+
   return resizeContainer;
 };
 
@@ -273,7 +327,10 @@ export const syncResizeHandle = (
     existing?.remove();
     return;
   }
-  if (existing) return;
+  if (existing) {
+    existing.setAttribute("tabindex", "0");
+    return;
+  }
 
   const handle = createResizeHandle(header, context);
   if (!handle) return;

@@ -765,6 +765,10 @@
   justify-content: center;
   cursor: col-resize;
 }
+.st-header-resize-handle-container:focus-visible {
+  outline: 1px solid var(--st-focus-ring-color);
+  outline-offset: 2px;
+}
 .st-header-resize-handle {
   width: var(--st-resize-handle-width);
   height: calc(100% - 20px);
