@@ -57,6 +57,9 @@ export const createEditableInput = (
         entry.setEditing(false);
       }
     }
+
+    const headerCell = parent?.closest<HTMLElement>(".st-header-cell");
+    headerCell?.focus();
   };
   
   addTrackedEventListener(input, "blur", handleBlur as EventListener);
