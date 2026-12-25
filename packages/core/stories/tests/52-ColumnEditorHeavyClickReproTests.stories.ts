@@ -864,20 +864,22 @@ const assertClockPredictedVisual = (
   // instruments expects, main-thread sampling gaps make animDt≫wallDt without
   // a painted hitch (false FAIL around interaction ~265 on re-hit/post-swap).
   // Painted continuity is enforced by drift + travel checks below / callers.
-  const animDt = next.flip.current - prev.flip.current;
-  if (animDt > 0 && next.flip.duration === prev.flip.duration) {
-    const expectedJump = Math.abs(startRemain) * (animDt / next.flip.duration);
+  // Travel follows eased progress: column slides use cubic-bezier, so
+  // currentTime/duration under-predicts the first frames of the slide.
+  const progressDelta = next.flip.progress - prev.flip.progress;
+  if (progressDelta > 0 && next.flip.duration === prev.flip.duration) {
+    const expectedJump = Math.abs(startRemain) * progressDelta;
     assertTrue(
       Math.abs(frameJump - expectedJump) < 1,
       `${label}: ${accessor} frame travel ≠ clock-predicted travel ` +
         `(Δvisual=${frameJump.toFixed(1)} expected=${expectedJump.toFixed(1)}, ` +
-        `animΔ=${animDt.toFixed(1)}ms)`,
+        `progressΔ=${progressDelta.toFixed(3)})`,
       {
         kind: "travel-mismatch",
         label,
         frameJump,
         expectedJump,
-        animDt,
+        progressDelta,
         startRemain,
         prev: sampleDetail(accessor, prev, isDragged),
         next: sampleDetail(accessor, next, isDragged),

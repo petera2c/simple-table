@@ -7,7 +7,7 @@
 import type { Meta } from "@storybook/html";
 import { expect } from "@storybook/test";
 import type { ColumnDef, Row } from "../../src/index";
-import { waitForTable } from "./testUtils";
+import { waitForTable, waitUntil } from "./testUtils";
 import { renderVanillaTable, addParagraph } from "../utils";
 
 const meta: Meta = {
@@ -80,7 +80,10 @@ const clickHeaderCollapseIcon = async (
   const icon = getHeaderCollapseIcon(canvasElement, parentAccessor);
   expect(icon).toBeTruthy();
   icon!.click();
-  await new Promise((r) => setTimeout(r, 150));
+  const root = canvasElement.querySelector(".simple-table-root");
+  await waitUntil(
+    () => !root?.classList.contains("st-accordion-animating"),
+  );
 };
 
 const getHeaderLabelsInOrder = (canvasElement: HTMLElement): string[] => {
