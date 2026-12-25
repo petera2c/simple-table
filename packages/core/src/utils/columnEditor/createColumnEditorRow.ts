@@ -109,6 +109,15 @@ export const syncColumnEditorRow = (
     }
   }
 
+  const pinLeft = row.querySelector<HTMLElement>(".st-column-pin-side-option[title=\"Pin column to left\"]");
+  if (pinLeft) {
+    pinLeft.setAttribute("aria-label", `Pin ${header.label} to left`);
+  }
+  const pinRight = row.querySelector<HTMLElement>(".st-column-pin-side-option[title=\"Pin column to right\"]");
+  if (pinRight) {
+    pinRight.setAttribute("aria-label", `Pin ${header.label} to right`);
+  }
+
   row.dataset.stEditorLabel = header.label;
 };
 
@@ -553,6 +562,7 @@ export const createColumnEditorRow = (options: CreateColumnEditorRowOptions): Cr
           pinLeftBtn.className = "st-column-pin-btn st-column-pin-side st-column-pin-side-option";
           pinLeftBtn.textContent = "L";
           pinLeftBtn.title = "Pin column to left";
+          pinLeftBtn.setAttribute("aria-label", `Pin ${header.label} to left`);
           pinLeftBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             pinLeft();
@@ -566,6 +576,7 @@ export const createColumnEditorRow = (options: CreateColumnEditorRowOptions): Cr
           pinRightBtn.className = "st-column-pin-btn st-column-pin-side st-column-pin-side-option";
           pinRightBtn.textContent = "R";
           pinRightBtn.title = "Pin column to right";
+          pinRightBtn.setAttribute("aria-label", `Pin ${header.label} to right`);
           pinRightBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             pinRight();
