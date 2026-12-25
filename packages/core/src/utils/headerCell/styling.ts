@@ -15,10 +15,76 @@ import {
 } from "./dragging";
 import { addTrackedEventListener, removeFloatingHeaderTooltips } from "./eventTracking";
 import { setAbsoluteCellPosition } from "../setAbsoluteCellPosition";
+import { getHeaderIndexPath, getHeaderSection, getSiblingArray, swapHeaders } from "../../managers/DragHandlerManager";
+import { validateFullHeaderTreeEssentialOrder } from "../pinnedColumnUtils";
+import { deepClone } from "../generalUtils";
+
+const headerKeyboardContexts = new WeakMap<HTMLElement, HeaderRenderContext>();
+
+const moveHeaderWithKeyboard = (
+  cellElement: HTMLElement,
+  header: ColumnDef,
+  context: HeaderRenderContext,
+  direction: -1 | 1,
+): void => {
+  if (!context.columnReordering || header.disableReorder || header.isSelectionColumn) return;
+
+  const liveHeaders = context.getHeaders();
+  const live = findHeaderByAccessor(liveHeaders, header.accessor) ?? header;
+  if (live.disableReorder) return;
+
+  const path = getHeaderIndexPath(liveHeaders, live.accessor);
+  if (!path) return;
+
+  const siblings = getSiblingArray(liveHeaders, path);
+  const fromIndex = path[path.length - 1];
+  let toIndex = fromIndex + direction;
+  while (toIndex >= 0 && toIndex < siblings.length) {
+    const neighbor = siblings[toIndex];
+    if (
+      neighbor &&
+      !neighbor.isSelectionColumn &&
+      getHeaderSection(neighbor, liveHeaders) === getHeaderSection(live, liveHeaders)
+    ) {
+      break;
+    }
+    toIndex += direction;
+  }
+  if (toIndex < 0 || toIndex >= siblings.length) return;
+
+  const targetPath = [...path.slice(0, -1), toIndex];
+  const { newHeaders, emergencyBreak } = swapHeaders(liveHeaders, path, targetPath);
+  if (emergencyBreak) return;
+
+  const essentialAccessors = context.essentialAccessors;
+  if (
+    essentialAccessors &&
+    essentialAccessors.size > 0 &&
+    !validateFullHeaderTreeEssentialOrder(newHeaders, essentialAccessors)
+  ) {
+    return;
+  }
+
+  context.onTableHeaderDragEnd(newHeaders);
+  if (context.onColumnOrderChange) {
+    context.onColumnOrderChange(deepClone(context.getHeaders()));
+  }
+
+  const restoreFocus = () => {
+    const root = cellElement.closest(".simple-table-root");
+    root
+      ?.querySelector<HTMLElement>(`.st-header-cell[data-accessor="${String(live.accessor)}"]`)
+      ?.focus();
+  };
+  requestAnimationFrame(() => {
+    requestAnimationFrame(restoreFocus);
+  });
+};
 
 export const attachHeaderKeyboard = (
   cellElement: HTMLElement,
   header: ColumnDef,
+  context: HeaderRenderContext,
 ): void => {
   const isSelectionColumn = Boolean(header.isSelectionColumn);
   if (isSelectionColumn) {
@@ -27,16 +93,32 @@ export const attachHeaderKeyboard = (
   }
 
   cellElement.setAttribute("tabindex", "0");
+  headerKeyboardContexts.set(cellElement, context);
   if (cellElement.dataset.stHeaderKeyboard === "1") return;
   cellElement.dataset.stHeaderKeyboard = "1";
 
   addTrackedEventListener(cellElement, "keydown", (event: Event) => {
     if (!(event instanceof KeyboardEvent)) return;
     if (event.target !== cellElement) return;
-    if (event.key !== "Enter" && event.key !== " ") return;
-    event.preventDefault();
-    const labelElement = cellElement.querySelector<HTMLElement>(".st-header-label");
-    labelElement?.click();
+    const liveContext = headerKeyboardContexts.get(cellElement) ?? context;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      const labelElement = cellElement.querySelector<HTMLElement>(".st-header-label");
+      labelElement?.click();
+      return;
+    }
+    if (!event.altKey) return;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      event.stopPropagation();
+      moveHeaderWithKeyboard(cellElement, header, liveContext, -1);
+      return;
+    }
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      event.stopPropagation();
+      moveHeaderWithKeyboard(cellElement, header, liveContext, 1);
+    }
   });
 };
 
@@ -196,7 +278,7 @@ export const createHeaderCellElement = (
   cellElement.setAttribute("data-accessor", String(header.accessor));
   cellElement.setAttribute("role", "columnheader");
   cellElement.setAttribute("aria-colindex", String(colIndex + 1));
-  attachHeaderKeyboard(cellElement, header);
+  attachHeaderKeyboard(cellElement, header, context);
   // Grouped/nested header cells span their visible leaf columns; expose that
   // span so the column hierarchy isn't flattened for AT.
   if (header.children && header.children.length > 0) {
