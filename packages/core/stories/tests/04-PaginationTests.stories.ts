@@ -718,3 +718,61 @@ export const GroupedPaginationCountsParentGroups = {
     return wrapper;
   },
 };
+
+export const FilterSortResetsPage = {
+  render: () => {
+    const wrapper = document.createElement("div");
+    wrapper.style.padding = "2rem";
+    const btnContainer = document.createElement("div");
+    btnContainer.style.marginBottom = "1rem";
+    btnContainer.style.display = "flex";
+    btnContainer.style.gap = "0.5rem";
+    const pageBtn = document.createElement("button");
+    pageBtn.textContent = "Go to page 3";
+    const filterBtn = document.createElement("button");
+    filterBtn.textContent = "Filter Engineering";
+    const sortBtn = document.createElement("button");
+    sortBtn.textContent = "Sort name desc";
+    btnContainer.appendChild(pageBtn);
+    btnContainer.appendChild(filterBtn);
+    btnContainer.appendChild(sortBtn);
+    wrapper.appendChild(btnContainer);
+    const tableContainer = document.createElement("div");
+    wrapper.appendChild(tableContainer);
+    const headers: ColumnDef[] = [
+      { accessor: "name", label: "Name", width: 160, sortable: true, filterable: true },
+      { accessor: "department", label: "Department", width: 140, filterable: true },
+    ];
+    const data = Array.from({ length: 25 }, (_, i) => ({
+      id: i + 1,
+      name: `User ${i + 1}`,
+      department: i < 4 ? "Engineering" : "Sales",
+    }));
+    const table = new SimpleTableVanilla(tableContainer, {
+      columns: headers,
+      rows: data,
+      getRowId: ({ row }) => {
+        if ("id" in row) return String(row.id);
+        return undefined;
+      },
+      height: "400px",
+      enablePagination: true,
+      rowsPerPage: 10,
+    });
+    table.mount();
+    pageBtn.onclick = async () => {
+      await table.getAPI().setPage(3);
+    };
+    filterBtn.onclick = async () => {
+      await table.getAPI().applyFilter({
+        accessor: "department",
+        operator: "equals",
+        value: "Engineering",
+      });
+    };
+    sortBtn.onclick = async () => {
+      await table.getAPI().applySortState({ accessor: "name", direction: "desc" });
+    };
+    return wrapper;
+  },
+};

@@ -330,6 +330,9 @@ export class SimpleTableVanilla<TData extends RowData = Row> {
         this.render("expandedDepthsManager");
       },
       onSortNotify: () => {
+        if (this.config.enablePagination && !this.config.serverSidePagination) {
+          this.currentPage = 1;
+        }
         if (this.suppressNextAnimationSnapshot) {
           this.render("live-sort");
           return;
@@ -338,6 +341,9 @@ export class SimpleTableVanilla<TData extends RowData = Row> {
         this.render("sortManager");
       },
       onFilterNotify: (filteredRows) => {
+        if (this.config.enablePagination && !this.config.serverSidePagination) {
+          this.currentPage = 1;
+        }
         if (!this.suppressNextAnimationSnapshot) {
           this.accordionController.captureSnapshot();
         }
