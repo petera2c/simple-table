@@ -193,6 +193,12 @@ export const createLabelContent = (
 
     addTrackedEventListener(labelTextSpan, "mouseenter", showTooltip as EventListener);
     addTrackedEventListener(labelTextSpan, "mouseleave", hideTooltip as EventListener);
+    queueMicrotask(() => {
+      const headerCell = labelTextSpan.closest(".st-header-cell");
+      if (!headerCell) return;
+      addTrackedEventListener(headerCell, "focus", showTooltip as EventListener);
+      addTrackedEventListener(headerCell, "blur", hideTooltip as EventListener);
+    });
   }
 
   return labelTextSpan;
