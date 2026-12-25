@@ -104,6 +104,8 @@ export const createTableFooter = (options: CreateTableFooterOptions) => {
   container.className = "st-footer";
 
   const render = () => {
+    const focused = container.contains(document.activeElement) ? document.activeElement : null;
+    const focusedLabel = focused instanceof HTMLElement ? focused.getAttribute("aria-label") : null;
     container.innerHTML = "";
 
     const hasPrevPage = currentPage > 1;
@@ -234,6 +236,15 @@ export const createTableFooter = (options: CreateTableFooterOptions) => {
     paginationDiv.appendChild(nextBtn);
 
     container.appendChild(paginationDiv);
+
+    if (focusedLabel) {
+      const restore = container.querySelector<HTMLButtonElement>(`[aria-label="${focusedLabel}"]`);
+      if (restore && !restore.disabled) {
+        restore.focus();
+      } else {
+        container.querySelector<HTMLButtonElement>(".st-page-btn.active")?.focus();
+      }
+    }
   };
 
   render();
