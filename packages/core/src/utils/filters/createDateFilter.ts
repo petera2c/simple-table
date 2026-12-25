@@ -140,7 +140,11 @@ export const createDateFilter = (options: CreateDateFilterOptions) => {
     input.style.cursor = "pointer";
 
     if (autoFocus) {
-      setTimeout(() => input.focus(), 0);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          input.focus();
+        });
+      });
     }
 
     let isOpen = false;
