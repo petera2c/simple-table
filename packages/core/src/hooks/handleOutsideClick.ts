@@ -9,6 +9,7 @@ export interface HandleOutsideClickConfig {
   setSelectedColumns: (columns: Set<number>) => void;
   activeHeaderDropdown?: ColumnDef | null;
   setActiveHeaderDropdown?: (header: ColumnDef | null) => void;
+  getActiveHeaderDropdown?: () => ColumnDef | null;
   startCell?: { current: Cell | null };
   /** When provided, used to read current selection (avoids stale refs). */
   getSelectedCells?: () => Set<string>;
@@ -49,9 +50,13 @@ export class HandleOutsideClickManager {
     }
 
     // Close header dropdown if clicking outside of it
-    if (this.config.activeHeaderDropdown && this.config.setActiveHeaderDropdown) {
+    const activeHeaderDropdown =
+      this.config.getActiveHeaderDropdown?.() ?? this.config.activeHeaderDropdown;
+    if (activeHeaderDropdown && this.config.setActiveHeaderDropdown) {
       const insideDropdown =
-        target.closest(".st-dropdown-content") || target.closest(".dropdown-content");
+        target.closest(".st-dropdown-content") ||
+        target.closest(".dropdown-content") ||
+        target.closest(".st-header-dropdown-container");
       if (!target.closest(".st-header-cell") && !insideDropdown) {
         this.config.setActiveHeaderDropdown(null);
       }

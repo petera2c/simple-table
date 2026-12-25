@@ -1,6 +1,6 @@
+import ColumnDef, { DEFAULT_SHOW_WHEN } from "../../types/ColumnDef";
 import { getCellId } from "../cellUtils";
 import { getHeaderLeafIndices, getHeaderDescriptionId, getHeaderDescription, columnAlignClass, findHeaderByAccessor } from "../headerUtils";
-import { DEFAULT_SHOW_WHEN } from "../../types/ColumnDef";
 import { AbsoluteCell, HeaderRenderContext } from "./types";
 import { createSortIcon } from "./sorting";
 import { createFilterIcon } from "./filtering";
@@ -304,7 +304,45 @@ export const createHeaderCellElement = (
   cellElement.dataset.stHeaderPaint = headerPaintKey(header);
   cellElement.dataset.stHasHeaderRenderer = header.headerRenderer ? "1" : "0";
 
+  syncHeaderDropdown(cellElement, header, context, colIndex);
+
   return cellElement;
+};
+
+export const syncHeaderDropdown = (
+  cellElement: HTMLElement,
+  header: ColumnDef,
+  context: HeaderRenderContext,
+  colIndex: number,
+): void => {
+  cellElement.querySelector(".st-header-dropdown-container")?.remove();
+  if (!context.headerDropdown || header.isSelectionColumn) return;
+
+  const isOpen = context.activeHeaderDropdownRef?.current?.accessor === header.accessor;
+  const rect = cellElement.getBoundingClientRect();
+  const rendered = context.headerDropdown({
+    accessor: header.accessor,
+    colIndex,
+    header,
+    isOpen,
+    onClose: () => {
+      if (context.activeHeaderDropdownRef) {
+        context.activeHeaderDropdownRef.current = null;
+      }
+      context.forceUpdate();
+    },
+    position: { top: rect.bottom, left: rect.left },
+  });
+  if (!rendered) return;
+
+  const container = document.createElement("div");
+  container.className = "st-header-dropdown-container";
+  if (typeof rendered === "string") {
+    container.textContent = rendered;
+  } else {
+    container.appendChild(rendered);
+  }
+  cellElement.appendChild(container);
 };
 
 export const getLastHeaderIndex = (absoluteCells: AbsoluteCell[]): number => {

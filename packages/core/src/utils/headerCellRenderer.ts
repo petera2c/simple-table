@@ -13,6 +13,7 @@ import {
   calculateHeaderCellClasses,
   refreshHeaderCellIcons,
   syncHeaderCellLabel,
+  syncHeaderDropdown,
   syncHeaderDragAttribute,
 } from "./headerCell/styling";
 import { updateHeaderSelectionCheckbox } from "./headerCell/selection";
@@ -296,6 +297,7 @@ export const renderHeaderCells = (
       }
 
       syncHeaderCellLabel(cellElement, cell.header, context, cell.colIndex);
+      syncHeaderDropdown(cellElement, cell.header, context, cell.colIndex);
     }
   });
 

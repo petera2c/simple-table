@@ -34,6 +34,7 @@ export const createVanillaRenderContext = (
     expandedRows: host.getExpandedRows(),
     filterManager: host.getFilterManager(),
     headerRegistry: host.getHeaderRegistry(),
+    activeHeaderDropdownRef: host.getActiveHeaderDropdownRef(),
     headers: host.getHeaders(),
     hoverScopeId: host.getHoverScopeId(),
     hoveredHeaderRef: host.getHoveredHeaderRef(),

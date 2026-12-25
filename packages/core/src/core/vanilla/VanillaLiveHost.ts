@@ -75,6 +75,7 @@ export interface VanillaLiveHost {
 
   getCellRegistry(): Map<string, any>;
   getHeaderRegistry(): Map<string, any>;
+  getActiveHeaderDropdownRef(): { current: ColumnDef | null };
   getHoverScopeId(): string;
   getDraggedHeaderRef(): { current: ColumnDef | null };
   getHoveredHeaderRef(): { current: ColumnDef | null };

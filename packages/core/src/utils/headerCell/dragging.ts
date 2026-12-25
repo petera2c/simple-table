@@ -123,6 +123,16 @@ export const handleColumnHeaderClick = (
     context.onColumnSelect(header);
   }
 
+  if (context.headerDropdown && context.activeHeaderDropdownRef) {
+    const isOpen = context.activeHeaderDropdownRef.current?.accessor === header.accessor;
+    if (isOpen) {
+      context.activeHeaderDropdownRef.current = null;
+    } else {
+      context.activeHeaderDropdownRef.current = header;
+    }
+    context.forceUpdate();
+  }
+
   if (!context.selectableColumns && header.sortable) {
     context.onSort(header.accessor);
   }

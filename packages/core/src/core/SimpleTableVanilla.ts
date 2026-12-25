@@ -116,6 +116,7 @@ export class SimpleTableVanilla<TData extends RowData = Row> {
    */
   private readonly hoverScopeId: string = `st-hover-${++SimpleTableVanilla.nextHoverScopeId}`;
   private headerRegistry: Map<string, any> = new Map();
+  private activeHeaderDropdownRef: { current: ColumnDef | null } = { current: null };
   private rowIndexMap: Map<string | number, number> = new Map();
 
   private animationCoordinator: AnimationCoordinator;
@@ -391,6 +392,7 @@ export class SimpleTableVanilla<TData extends RowData = Row> {
         getLocalRowCount: () => this.localRows.length,
         getIsResizing: () => this.isResizing,
         getSelectionManager: () => this.selectionManager,
+        getActiveHeaderDropdownRef: () => this.activeHeaderDropdownRef,
         getRenderOrchestrator: () => this.renderOrchestrator,
         onRender: (source) => this.render(source),
         onFirstDimensionPaint: () => {
@@ -862,6 +864,7 @@ export class SimpleTableVanilla<TData extends RowData = Row> {
       },
       getCellRegistry: () => this.cellRegistry,
       getHeaderRegistry: () => this.headerRegistry,
+      getActiveHeaderDropdownRef: () => this.activeHeaderDropdownRef,
       getHoverScopeId: () => this.hoverScopeId,
       getDraggedHeaderRef: () => this.draggedHeaderRef,
       getHoveredHeaderRef: () => this.hoveredHeaderRef,

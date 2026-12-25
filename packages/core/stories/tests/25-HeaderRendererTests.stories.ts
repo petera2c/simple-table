@@ -5,7 +5,7 @@
 
 import type { Meta } from "@storybook/html";
 import { expect, userEvent } from "@storybook/test";
-import { ColumnDef } from "../../src/index";
+import { ColumnDef, SimpleTableVanilla } from "../../src/index";
 import type { HeaderRenderer } from "../../src/types/HeaderRendererProps";
 import { waitForTable, waitUntil } from "./testUtils";
 import { renderVanillaTable } from "../utils";
@@ -303,5 +303,40 @@ export const HeaderRendererWithCollapseIcon = {
     } else {
       expect(renderedHeader).toBeTruthy();
     }
+  },
+};
+
+export const HeaderDropdownOpensOnHeaderClick = {
+  render: () => {
+    const wrapper = document.createElement("div");
+    wrapper.style.padding = "2rem";
+    const tableContainer = document.createElement("div");
+    wrapper.appendChild(tableContainer);
+    const headers: ColumnDef[] = [
+      { accessor: "name", label: "Name", width: 140 },
+      { accessor: "score", label: "Score", width: 100, type: "number" },
+    ];
+    const table = new SimpleTableVanilla(tableContainer, {
+      columns: headers,
+      rows: createData(),
+      getRowId: ({ row }) => {
+        if ("id" in row) return String(row.id);
+        return undefined;
+      },
+      height: "250px",
+      headerDropdown: ({ header, isOpen }) => {
+        if (!isOpen) return null;
+        const menu = document.createElement("div");
+        menu.dataset.testid = "header-dropdown";
+        menu.className = "st-dropdown-content";
+        menu.textContent = `Menu ${header.label}`;
+        menu.style.padding = "8px";
+        menu.style.background = "#fff";
+        menu.style.border = "1px solid #ccc";
+        return menu;
+      },
+    });
+    table.mount();
+    return wrapper;
   },
 };

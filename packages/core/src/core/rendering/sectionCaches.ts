@@ -168,6 +168,8 @@ export class SectionCellCaches {
     ];
     let hash = keys.map((k) => `${k}:${context[k]}`).join("|");
     hash += `|icons:${objectIdentityKey(context.icons)}`;
+    hash += `|headerDropdown:${callbackIdentityKey(context.headerDropdown)}`;
+    hash += `|activeHeaderDropdown:${context.activeHeaderDropdownRef?.current?.accessor ?? ""}`;
     hash += `|rowButtons:${objectIdentityKey(context.rowButtons)}`;
     hash += `|emptyStateRenderer:${callbackIdentityKey(context.emptyStateRenderer)}`;
     hash += `|loadingStateRenderer:${callbackIdentityKey(context.loadingStateRenderer)}`;

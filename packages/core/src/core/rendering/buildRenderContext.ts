@@ -33,6 +33,7 @@ export interface RenderContextSource {
   expandedRows: Map<string, number>;
   filterManager: FilterManager | null;
   headerRegistry: Map<string, any>;
+  activeHeaderDropdownRef: { current: ColumnDef | null };
   headers: ColumnDef[];
   hoverScopeId: string;
   hoveredHeaderRef: { current: ColumnDef | null };
@@ -102,6 +103,7 @@ export const buildRenderContext = (source: RenderContextSource): RenderContext =
   expandedRows: source.expandedRows,
   filterManager: source.filterManager,
   headerRegistry: source.headerRegistry,
+  activeHeaderDropdownRef: source.activeHeaderDropdownRef,
   headers: source.headers,
   hoverScopeId: source.hoverScopeId,
   hoveredHeaderRef: source.hoveredHeaderRef,

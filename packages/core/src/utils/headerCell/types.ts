@@ -5,6 +5,7 @@ import { IconsConfig } from "../../types/IconsConfig";
 import Row from "../../types/Row";
 import type { AccordionAxis } from "../accordionAnimation";
 import type { AnimationCoordinator } from "../../managers/AnimationCoordinator";
+import type { VanillaHeaderDropdown } from "../../types/HeaderDropdownProps";
 
 type SetStateAction<T> = T | ((prevState: T) => T);
 type Dispatch<A> = (value: A) => void;
@@ -52,6 +53,8 @@ export interface HeaderRenderContext {
   getHeaders: () => ColumnDef[];
   headerHeight: number;
   headerRegistry?: Map<string, { setEditing: (editing: boolean) => void }>;
+  headerDropdown?: VanillaHeaderDropdown;
+  activeHeaderDropdownRef?: { current: ColumnDef | null };
   headers: ColumnDef[];
   hoveredHeaderRef: MutableRefObject<ColumnDef | null>;
   icons: IconsConfig;

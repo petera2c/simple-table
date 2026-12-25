@@ -843,6 +843,7 @@ export class RenderOrchestrator {
       internalIsLoading: context.internalIsLoading,
       cellRegistry: context.cellRegistry,
       headerRegistry: context.headerRegistry,
+      activeHeaderDropdownRef: context.activeHeaderDropdownRef,
       hoverScopeId: context.hoverScopeId,
       draggedHeaderRef: context.draggedHeaderRef,
       hoveredHeaderRef: context.hoveredHeaderRef,

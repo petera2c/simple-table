@@ -47,6 +47,7 @@ export interface RenderContext {
   setPivot: (pivot: PivotConfig | null) => void;
   getRowStateMap: () => Map<string | number, RowState>;
   headerRegistry: Map<string, any>;
+  activeHeaderDropdownRef: { current: ColumnDef | null };
   headers: ColumnDef[];
   /**
    * Unique id for this table instance. Scopes row-hover cell tracking so

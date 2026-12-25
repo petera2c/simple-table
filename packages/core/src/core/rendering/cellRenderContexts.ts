@@ -142,6 +142,8 @@ export const buildHeaderCellContext = (
     draggedHeaderRef: deps.draggedHeaderRef,
     hoveredHeaderRef: deps.hoveredHeaderRef,
     headerRegistry: deps.headerRegistry,
+    headerDropdown: deps.config.headerDropdown,
+    activeHeaderDropdownRef: deps.activeHeaderDropdownRef,
     forceUpdate: () => deps.onRender(),
     mainBodyRef: deps.mainBodyRef,
     pinnedLeftRef: deps.pinnedLeftRef,

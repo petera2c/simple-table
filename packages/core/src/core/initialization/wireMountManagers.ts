@@ -22,6 +22,7 @@ export interface MountManagersHost {
   getLocalRowCount(): number;
   getIsResizing(): boolean;
   getSelectionManager(): SelectionManager | null;
+  getActiveHeaderDropdownRef(): { current: ColumnDef | null };
   getRenderOrchestrator(): RenderOrchestrator;
   onRender(source: string): void;
   onFirstDimensionPaint(): void;
@@ -163,6 +164,11 @@ export const wireMountManagers = (host: MountManagersHost, refs: DOMRefs): Mount
       getSelectedCells: () => selectionManager.getSelectedCells(),
       getSelectedColumns: () => selectionManager.getSelectedColumns(),
       onClearSelection: () => selectionManager.clearSelection(),
+      getActiveHeaderDropdown: () => host.getActiveHeaderDropdownRef().current,
+      setActiveHeaderDropdown: (header) => {
+        host.getActiveHeaderDropdownRef().current = header;
+        host.onRender("header-dropdown");
+      },
     });
     handleOutsideClickManager.startListening();
   }
