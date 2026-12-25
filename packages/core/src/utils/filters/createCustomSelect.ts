@@ -17,6 +17,8 @@ export interface CreateCustomSelectOptions {
   mainBodyRef?: HTMLElement;
 }
 
+let customSelectLabelCount = 0;
+
 export const createCustomSelect = (options: CreateCustomSelectOptions) => {
   let {
     value,
@@ -41,9 +43,12 @@ export const createCustomSelect = (options: CreateCustomSelectOptions) => {
   trigger.disabled = disabled;
   trigger.setAttribute("aria-haspopup", "listbox");
   trigger.setAttribute("aria-expanded", "false");
-  trigger.setAttribute("aria-labelledby", "select-label");
+  customSelectLabelCount += 1;
+  const valueId = `st-custom-select-value-${customSelectLabelCount}`;
+  trigger.setAttribute("aria-labelledby", valueId);
 
   const valueSpan = document.createElement("span");
+  valueSpan.id = valueId;
   valueSpan.className = "st-custom-select-value";
   const selectedOption = selectOptions.find((opt) => opt.value === value);
   valueSpan.textContent = selectedOption ? selectedOption.label : placeholder;
