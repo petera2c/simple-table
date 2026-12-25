@@ -286,6 +286,10 @@ export class SortManager {
     return this.state.sortedRows;
   }
 
+  sortRows(tableRows: Row[]): Row[] {
+    return this.computeSortedRows(tableRows, this.state.sort);
+  }
+
   destroy(): void {
     this.subscribers.clear();
   }

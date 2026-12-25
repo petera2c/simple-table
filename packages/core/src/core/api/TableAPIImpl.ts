@@ -10,6 +10,7 @@ import type CellValue from "../../types/CellValue";
 import { SetHeaderRenameProps, ExportToCSVProps } from "../../types/TableAPI";
 import Cell from "../../types/Cell";
 import { flattenRows, FlattenRowsResult } from "../../utils/rowFlattening";
+import { filterRowsWithQuickFilter } from "../../hooks/useQuickFilter";
 import { generateStableRowKey, indexRowsById, rowIdToString, setNestedValue } from "../../utils/rowUtils";
 import { flattenAllHeaders } from "../../utils/headerUtils";
 import { getCellId } from "../../utils/cellUtils";
@@ -30,11 +31,27 @@ export type { TableAPIContext } from "./TableAPIContext";
 
 export class TableAPIImpl {
   static createAPI(context: TableAPIContext): TableAPI {
+    const getViewRows = (): Row[] => {
+      if (context.getPivot()) {
+        return context.getPivotedRows();
+      }
+      let rows = context.localRows;
+      if (context.filterManager) {
+        rows = context.filterManager.getFilteredRows();
+      }
+      if (context.sortManager) {
+        rows = context.sortManager.sortRows(rows);
+      }
+      return filterRowsWithQuickFilter({
+        rows,
+        headers: context.effectiveHeaders,
+        quickFilter: context.config.quickFilter,
+      });
+    };
+
     const getFlattenResult = (): FlattenRowsResult => {
-      const cached = context.getCachedFlattenResult?.();
-      if (cached) return cached;
       return flattenRows({
-        rows: context.getPivotedRows(),
+        rows: getViewRows(),
         rowGrouping: context.getEffectiveRowGrouping(),
         getRowId: context.config.getRowId,
         expandedRows: context.expandedRows,

@@ -719,3 +719,58 @@ export const ExcludeFromRenderIncludedInCSV = {
     }
   },
 };
+
+export const CsvExportUsesFilteredView = {
+  render: () => {
+    const headers: ColumnDef[] = [
+      { accessor: "name", label: "Name", width: 140, filterable: true, sortable: true },
+      { accessor: "role", label: "Role", width: 140, filterable: true },
+    ];
+    const data = [
+      { id: 1, name: "Ada", role: "Math" },
+      { id: 2, name: "Alan", role: "Code" },
+      { id: 3, name: "Grace", role: "Code" },
+    ];
+    const csvOut = document.createElement("pre");
+    csvOut.dataset.testid = "csv-output";
+    csvOut.textContent = "";
+    const mock = mockCsvDownload();
+    const tableRef: { current: ReturnType<typeof renderVanillaTable>["table"] | null } = {
+      current: null,
+    };
+    const { wrapper, tableContainer, table } = renderVanillaTable(headers, data, {
+      getRowId: (p) => String(p.row?.id),
+      height: "250px",
+      onFilterChange: () => {
+        tableRef.current?.getAPI().exportToCSV();
+        window.setTimeout(() => {
+          csvOut.textContent = mock.getLastCsvContent();
+        }, 50);
+      },
+    });
+    tableRef.current = table;
+    const filterBtn = document.createElement("button");
+    filterBtn.id = "filter-alan";
+    filterBtn.textContent = "Filter Alan";
+    filterBtn.addEventListener("click", () => {
+      void table.getAPI().applyFilter({
+        accessor: "name",
+        operator: "contains",
+        value: "Alan",
+      });
+    });
+    const exportBtn = document.createElement("button");
+    exportBtn.id = "export-view";
+    exportBtn.textContent = "Export CSV";
+    exportBtn.addEventListener("click", () => {
+      table.getAPI().exportToCSV();
+      window.setTimeout(() => {
+        csvOut.textContent = mock.getLastCsvContent();
+      }, 50);
+    });
+    wrapper.insertBefore(csvOut, tableContainer);
+    wrapper.insertBefore(exportBtn, csvOut);
+    wrapper.insertBefore(filterBtn, exportBtn);
+    return wrapper;
+  },
+};

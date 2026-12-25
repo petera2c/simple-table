@@ -43,6 +43,7 @@ export default defineConfig({
       "../core/src/__tests__/nestedHeaderRenameUpdatesChild.test.ts",
       "../core/src/__tests__/columnSelectionFollowsAccessor.test.ts",
       "../core/src/__tests__/headerDropdownOpensOnHeaderClick.test.ts",
+      "../core/src/__tests__/csvExportUsesFilteredView.test.ts",
     ],
     // The vanilla core imports a CSS bundle on load. We assert on DOM classes,
     // not computed colors, so CSS processing is unnecessary here.
