@@ -168,8 +168,21 @@ export function wrapCachedAngularRenderer<P extends object>(
     return wrapped;
   }
 
+  const hosts = new WeakMap<object, { host: HTMLElement; componentRef: ComponentRef<P> }>();
   const wrapped = (props: Partial<P>): HTMLElement => {
-    return mountAngularComponent(slot.component, props, options).host;
+    const row = (props as { row?: unknown }).row;
+    if (row && typeof row === "object") {
+      const existing = hosts.get(row);
+      if (existing && registry.isRegistered(existing.host) && existing.host.isConnected) {
+        applyComponentProps(existing.componentRef, props);
+        return existing.host;
+      }
+    }
+    const mounted = mountAngularComponent(slot.component, props, options);
+    if (row && typeof row === "object") {
+      hosts.set(row, mounted);
+    }
+    return mounted.host;
   };
   slot.wrapped = wrapped;
   (wrapped as any)[ST_RENDERER_GENERATION] = 0;

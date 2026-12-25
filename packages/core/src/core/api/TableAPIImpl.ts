@@ -10,7 +10,8 @@ import type CellValue from "../../types/CellValue";
 import { SetHeaderRenameProps, ExportToCSVProps } from "../../types/TableAPI";
 import Cell from "../../types/Cell";
 import { flattenRows, FlattenRowsResult } from "../../utils/rowFlattening";
-import { generateStableRowKey, rowIdToString, setNestedValue } from "../../utils/rowUtils";
+import { generateStableRowKey, indexRowsById, rowIdToString, setNestedValue } from "../../utils/rowUtils";
+import { flattenAllHeaders } from "../../utils/headerUtils";
 import { getCellId } from "../../utils/cellUtils";
 import { exportTableToCSV } from "../../utils/csvExportUtils";
 import {
@@ -56,16 +57,13 @@ export class TableAPIImpl {
     const pendingLiveAccessors = new Set<string>();
     let updateDataFlushScheduled = false;
     let updateDataRetryScheduled = false;
-    let livePipelineTimer: ReturnType<typeof setTimeout> | null = null;
-    /** Min gap between live-driven filter/sort full renders so header clicks can land. */
-    const LIVE_PIPELINE_MIN_MS = 400;
 
     const flushPendingUpdateData = () => {
       updateDataFlushScheduled = false;
       if (pendingUpdateDataByKey.size === 0) {
         // Accessors may still be pending after an animation-deferred flush.
         if (pendingLiveAccessors.size > 0 && !context.hasAnimatingCells?.()) {
-          scheduleLiveFilterSortPipeline();
+          runLiveFilterSortPipeline();
         } else if (pendingLiveAccessors.size > 0) {
           scheduleAnimatingUpdateRetry();
         }
@@ -103,14 +101,14 @@ export class TableAPIImpl {
         return;
       }
 
-      scheduleLiveFilterSortPipeline();
+      runLiveFilterSortPipeline();
     };
 
     /**
      * After live cell writes, push mutated `localRows` through FilterManager /
      * SortManager (and bust the quick-filter flatten cache) when those features
      * are active. Managers only notify when membership/order actually change.
-     * Coalesced to one rAF so high-frequency ticks don't thrash full renders.
+     * Runs in the same flush as the cell write so a sort reorder starts with the flash.
      */
     const runLiveFilterSortPipeline = () => {
       if (context.hasAnimatingCells?.()) {
@@ -131,7 +129,15 @@ export class TableAPIImpl {
       const quickFilterText = context.config.quickFilter?.text?.trim() ?? "";
       const hasQuickFilter = quickFilterText.length > 0;
 
-      if (!hasRelevantFilter && !hasRelevantSort && !hasQuickFilter) {
+      const grouping = context.getEffectiveRowGrouping();
+      const hasAggregation = flattenAllHeaders(context.headers).some(
+        (header) => Boolean(header.aggregation) && accessors.has(String(header.accessor)),
+      );
+      const pivotActive = Boolean(context.getPivot());
+      const needsDerivedRefresh =
+        Boolean(grouping && grouping.length > 0 && hasAggregation) || pivotActive;
+
+      if (!hasRelevantFilter && !hasRelevantSort && !hasQuickFilter && !needsDerivedRefresh) {
         accessors.clear();
         return;
       }
@@ -142,7 +148,15 @@ export class TableAPIImpl {
         if (hasRelevantFilter && context.filterManager) {
           context.filterManager.updateConfig({ rows: context.localRows });
         }
-        if (hasRelevantSort && context.sortManager) {
+        if (pivotActive) {
+          context.syncPivotPipeline?.(
+            context.filterManager?.getFilteredRows() ?? context.localRows,
+          );
+          context.invalidateRowsCache?.();
+          context.onRender();
+          return;
+        }
+        if ((hasRelevantSort || (grouping && grouping.length > 0 && hasAggregation)) && context.sortManager) {
           const tableRows =
             context.filterManager?.getFilteredRows() ?? context.localRows;
           context.sortManager.updateConfig({ tableRows });
@@ -158,17 +172,6 @@ export class TableAPIImpl {
       } else {
         run();
       }
-    };
-
-    const scheduleLiveFilterSortPipeline = () => {
-      // Trailing throttle: cell values still flash every tick via the registry;
-      // membership/order full-renders at most every LIVE_PIPELINE_MIN_MS so
-      // header click targets are not torn down under the cursor.
-      if (livePipelineTimer != null) return;
-      livePipelineTimer = setTimeout(() => {
-        livePipelineTimer = null;
-        runLiveFilterSortPipeline();
-      }, LIVE_PIPELINE_MIN_MS);
     };
 
     const scheduleUpdateDataFlush = () => {
@@ -193,108 +196,109 @@ export class TableAPIImpl {
       }, ANIMATING_UPDATE_RETRY_MS);
     };
 
-    /**
-     * Cache `Row → currently-rendered TableRow` keyed by the rowsToRender array
-     * reference. The cell registry is keyed off each rendered row's positional
-     * `rowId` (which changes after sort/filter), but consumers of `updateData`
-     * pass `rowIndex` as the index into the unsorted `localRows` (or `rowId`
-     * resolved via {@link getLocalRowIndexByIdMap}). This map lets us resolve
-     * the row's *current* display rowId so the registry lookup hits regardless
-     * of sort/filter state.
-     */
     let displayedTableRowCache: {
       rowsRef: TableRow[];
-      map: WeakMap<Row, TableRow>;
+      byRow: WeakMap<Row, TableRow>;
+      byId: Map<string, TableRow>;
     } | null = null;
-    const getDisplayedTableRow = (row: Row): TableRow | undefined => {
+    const getDisplayedTableRows = (): TableRow[] => {
       const processed = context.getCachedProcessedResult?.();
-      const rowsToRender = processed?.rowsToRender;
-      if (!rowsToRender || rowsToRender.length === 0) return undefined;
-      if (!displayedTableRowCache || displayedTableRowCache.rowsRef !== rowsToRender) {
-        const map = new WeakMap<Row, TableRow>();
-        for (const tableRow of rowsToRender) {
-          if (tableRow.row) map.set(tableRow.row, tableRow);
+      if (processed?.currentTableRows?.length) return processed.currentTableRows;
+      if (processed?.rowsToRender?.length) return processed.rowsToRender;
+      const flattened = context.getCachedFlattenResult?.();
+      return flattened?.flattenedRows ?? [];
+    };
+    const getDisplayedTableRow = (row: Row, rowId?: string): TableRow | undefined => {
+      const tableRows = getDisplayedTableRows();
+      if (tableRows.length === 0) return undefined;
+      if (!displayedTableRowCache || displayedTableRowCache.rowsRef !== tableRows) {
+        const byRow = new WeakMap<Row, TableRow>();
+        const byId = new Map<string, TableRow>();
+        const getRowId = context.config.getRowId;
+        for (const tableRow of tableRows) {
+          if (!tableRow.row) continue;
+          byRow.set(tableRow.row, tableRow);
+          if (!getRowId) continue;
+          const rowIndexPath = tableRow.rowIndexPath ?? [];
+          const rowPath = tableRow.rowPath ?? [];
+          const id = getRowId({
+            row: tableRow.row,
+            depth: tableRow.depth,
+            index: rowIndexPath[rowIndexPath.length - 1] ?? 0,
+            rowPath,
+            rowIndexPath,
+            groupingKey: tableRow.groupingKey,
+          });
+          if (id === undefined || id === null || id === "") continue;
+          byId.set(String(id), tableRow);
         }
-        displayedTableRowCache = { rowsRef: rowsToRender, map };
+        displayedTableRowCache = { rowsRef: tableRows, byRow, byId };
       }
-      return displayedTableRowCache.map.get(row);
+      const byReference = displayedTableRowCache.byRow.get(row);
+      if (byReference) return byReference;
+      if (rowId) return displayedTableRowCache.byId.get(rowId);
+      return undefined;
     };
 
-    /**
-     * `rowId → index in localRows` for O(1) `updateData({ rowId })` lookups.
-     * Rebuilt when the source `localRows` array reference changes (new rows
-     * prop / replace). Sort and filter do not reorder `localRows`, so they do
-     * not invalidate this map.
-     */
-    let localRowIndexByIdCache: {
+    let sourceRowByIdCache: {
       rowsRef: Row[];
       getRowId: SimpleTableConfig["getRowId"];
-      map: Map<string, number>;
+      rowGrouping: ReturnType<TableAPIContext["getEffectiveRowGrouping"]>;
+      map: ReturnType<typeof indexRowsById>;
     } | null = null;
-    const getLocalRowIndexByIdMap = (): Map<string, number> => {
+    const getSourceRowByIdMap = () => {
       const rows = context.localRows;
       const getRowId = context.config.getRowId;
+      const rowGrouping = context.getEffectiveRowGrouping();
       if (
-        localRowIndexByIdCache &&
-        localRowIndexByIdCache.rowsRef === rows &&
-        localRowIndexByIdCache.getRowId === getRowId
+        sourceRowByIdCache &&
+        sourceRowByIdCache.rowsRef === rows &&
+        sourceRowByIdCache.getRowId === getRowId &&
+        sourceRowByIdCache.rowGrouping === rowGrouping
       ) {
-        return localRowIndexByIdCache.map;
+        return sourceRowByIdCache.map;
       }
-      const map = new Map<string, number>();
-      for (let index = 0; index < rows.length; index++) {
-        const row = rows[index];
-        if (!getRowId) continue;
-        const id = getRowId({
-          row,
-          depth: 0,
-          index,
-          rowPath: [index],
-          rowIndexPath: [index],
-        });
-        if (id === undefined || id === null || id === "") continue;
-        map.set(String(id), index);
-      }
-      localRowIndexByIdCache = { rowsRef: rows, getRowId, map };
+      const map = indexRowsById({ rows, getRowId, rowGrouping });
+      sourceRowByIdCache = { rowsRef: rows, getRowId, rowGrouping, map };
       return map;
-    };
-
-    const resolveUpdateRowIndex = (props: UpdateDataProps): number | undefined => {
-      if (props.rowId !== undefined && props.rowId !== null && props.rowId !== "") {
-        return getLocalRowIndexByIdMap().get(String(props.rowId));
-      }
-      if (typeof props.rowIndex === "number") return props.rowIndex;
-      return undefined;
     };
 
     return {
       updateData: (props: UpdateDataProps) => {
         const { accessor, newValue } = props;
-        const rowIndex = resolveUpdateRowIndex(props);
-        if (rowIndex === undefined || rowIndex < 0 || rowIndex >= context.localRows.length) {
-          return;
+        const hasRowId = props.rowId !== undefined && props.rowId !== null && props.rowId !== "";
+        const indexed = hasRowId ? getSourceRowByIdMap().get(String(props.rowId)) : undefined;
+        if (hasRowId && !indexed) return;
+        let row = indexed?.row;
+        let rowIndex = indexed?.index;
+        if (!row && typeof props.rowIndex === "number") {
+          rowIndex = props.rowIndex;
+          if (rowIndex < 0 || rowIndex >= context.localRows.length) return;
+          row = context.localRows[rowIndex];
         }
-        const row = context.localRows[rowIndex];
+        if (!row || rowIndex === undefined) return;
+
         setNestedValue(row, accessor, newValue);
 
-        // Resolve the row's STABLE identity (`stableRowKey ?? positional
-        // rowId`) so the cell registry key matches exactly what `styling.ts`
-        // registered. The registry is keyed by the stable identity (not the
-        // positional rowId), so the lookup hits regardless of sort/filter
-        // order without any re-keying. When the row isn't currently in
-        // `rowsToRender` (e.g. virtualized off screen) we recompute the same
-        // stable key `flattenRows` would produce; if the cell isn't rendered
-        // the lookup simply misses, which is correct.
-        const displayedRow = getDisplayedTableRow(row);
+        const lookupId =
+          props.rowId !== undefined && props.rowId !== null && props.rowId !== ""
+            ? String(props.rowId)
+            : undefined;
+        const displayedRow = getDisplayedTableRow(row, lookupId);
+        if (displayedRow?.row && displayedRow.row !== row) {
+          setNestedValue(displayedRow.row, accessor, newValue);
+        }
         const rowIdentity = displayedRow
           ? (displayedRow.stableRowKey ?? rowIdToString(displayedRow.rowId))
           : generateStableRowKey({
               getRowId: context.config.getRowId,
               row,
-              depth: 0,
-              index: rowIndex,
-              rowPath: [rowIndex],
-              rowIndexPath: [rowIndex],
+              depth: indexed?.depth ?? 0,
+              index: indexed?.index ?? rowIndex,
+              rowPath: indexed?.rowPath ?? [rowIndex],
+              rowIndexPath: indexed?.rowIndexPath ?? [rowIndex],
+              groupingKey: indexed?.groupingKey,
+              parentStableKey: indexed?.parentStableKey,
             });
         const key = getCellId({ accessor, rowId: rowIdentity });
         pendingUpdateDataByKey.set(key, newValue);

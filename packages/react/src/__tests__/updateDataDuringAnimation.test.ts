@@ -39,6 +39,9 @@ function makeHarness() {
     cellRegistry,
     isCellAnimating: (cellId: string) => state.animating && cellId === "r1-price",
     getCachedProcessedResult: () => ({ rowsToRender }),
+    getEffectiveRowGrouping: () => undefined,
+    getPivot: () => null,
+    headers: [],
   } as unknown as TableAPIContext;
 
   const api = TableAPIImpl.createAPI(context);

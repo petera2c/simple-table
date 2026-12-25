@@ -94,6 +94,10 @@ import {
   infiniteScrollExampleDefaults,
 } from "../examples/InfiniteScroll";
 import { renderLiveUpdatesExample, liveUpdatesExampleDefaults } from "../examples/LiveUpdates";
+import {
+  renderLiveSortUpdatesExample,
+  liveSortUpdatesExampleDefaults,
+} from "../examples/LiveSortUpdatesExample";
 import { renderLoadingStateExample } from "../examples/LoadingStateExample";
 import {
   renderNestedAccessorExample,
@@ -409,6 +413,18 @@ export const LiveUpdates: StoryObj = {
   render: (args) => renderLiveUpdatesExample(args),
   parameters: {
     docs: { description: { story: "Live data updates (add/remove/update rows or cells)." } },
+  },
+};
+
+export const LiveSortUpdates: StoryObj = {
+  ...storyArgs(liveSortUpdatesExampleDefaults),
+  render: (args) => renderLiveSortUpdatesExample(args),
+  parameters: {
+    docs: {
+      description: {
+        story: "Live score updates while sorted. Rows animate into their new positions.",
+      },
+    },
   },
 };
 

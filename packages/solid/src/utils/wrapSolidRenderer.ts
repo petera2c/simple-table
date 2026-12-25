@@ -121,11 +121,19 @@ export function wrapCachedSolidRenderer<P extends object>(
     return wrapped;
   }
 
+  const hosts = new WeakMap<object, { host: HTMLElement; setProps: (p: P) => void }>();
   const wrapped = (props: P): HTMLElement => {
-    const el = document.createElement("div");
-    const dispose = renderSolid(registry, () => createComponent(slot.component, props as any), el);
-    registry.register(el, dispose);
-    return el;
+    const row = (props as { row?: unknown }).row;
+    if (row && typeof row === "object") {
+      const existing = hosts.get(row);
+      if (existing && registry.isRegistered(existing.host) && existing.host.isConnected) {
+        existing.setProps(props);
+        return existing.host;
+      }
+    }
+    const mounted = mountReusableSolidHost(registry, () => slot.component, props);
+    if (row && typeof row === "object") hosts.set(row, mounted);
+    return mounted.host;
   };
   slot.wrapped = wrapped;
   (wrapped as any)[ST_RENDERER_GENERATION] = 0;

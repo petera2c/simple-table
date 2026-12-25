@@ -103,9 +103,9 @@ export class PivotManager {
     const next: PivotManagerConfig = { ...this.config, ...partial };
     const nextKey = this.buildCacheKey(next);
 
-    // Always recompute when sourceRows or fieldHeaders reference changes, or
-    // pivot identity/serialized shape changes.
-    const rowsChanged = partial.sourceRows !== undefined && partial.sourceRows !== this.config.sourceRows;
+    // Recompute when sourceRows is passed even if the array reference is
+    // unchanged: live `updateData` mutates row values in place.
+    const rowsChanged = partial.sourceRows !== undefined;
     const headersChanged =
       partial.fieldHeaders !== undefined && partial.fieldHeaders !== this.config.fieldHeaders;
     const pivotChanged = partial.pivot !== undefined && partial.pivot !== this.config.pivot;

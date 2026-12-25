@@ -56,6 +56,7 @@ export interface TableAPIContextHost {
   onRender(): void;
   invalidateRowsCache(): void;
   runWithoutAnimationSnapshot(fn: () => void): void;
+  syncPivotPipeline(filteredSourceRows?: Row[]): void;
   computeEffectiveHeaders(): ColumnDef[];
 }
 
@@ -134,6 +135,7 @@ export const buildTableAPIContext = (host: TableAPIContextHost): TableAPIContext
   onRender: () => host.onRender(),
   invalidateRowsCache: () => host.invalidateRowsCache(),
   runWithoutAnimationSnapshot: (fn: () => void) => host.runWithoutAnimationSnapshot(fn),
+  syncPivotPipeline: (filteredSourceRows) => host.syncPivotPipeline(filteredSourceRows),
   setHeaders: (headers: ColumnDef[]) => host.applyHeaders(headers),
   setCurrentPage: (page: number) => host.setCurrentPage(page),
   setColumnEditorOpen: (open: boolean) => host.setColumnEditorOpen(open),

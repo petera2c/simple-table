@@ -5,7 +5,7 @@ import { getNestedValue, setNestedValue } from "../rowUtils";
 import { AbsoluteBodyCell, CellData, CellRegistryEntry, CellRenderContext } from "./types";
 import { addTrackedEventListener } from "./eventTracking";
 import { createEditor } from "./editing";
-import { createCellContent, formatCellContent, getExpandChromeKind, readExpandChromeKind } from "./content";
+import { createCellContent, formatCellContent, getExpandChromeKind, paintCellRendererContent, readExpandChromeKind } from "./content";
 import { CellLiveRef, cellLiveRefMap } from "./cellLiveRef";
 import { setAbsoluteCellPosition } from "../setAbsoluteCellPosition";
 import { columnAlignClass } from "../headerUtils";
@@ -165,6 +165,9 @@ export const rekeyBodyCellIdentity = (
   }
   cellRegistryKeyMap.set(cellElement, nextCellId);
   cellElement.id = nextCellId;
+  if (prevKey && prevKey !== nextCellId) {
+    cellElement.classList.remove("st-cell-updating-first", "st-cell-updating");
+  }
 };
 
 // Helper to set hover state for entire row within one table instance
@@ -460,21 +463,12 @@ export const createBodyCellElement = (
             // Always write to the current row (DOM cell may be reused).
             setNestedValue(liveRef.row, header.accessor, newValue);
 
-            // Re-render cell content
-            renderCellContent();
-
-            // Keep the content memo coherent so the next full render doesn't
-            // treat this freshly-rendered value as stale and rebuild it again.
-            if (!header.expandable) {
-              const liveContext = cellLiveRefMap.get(cellElement)?.context ?? context;
-              contentKeyMap.set(cellElement, cellContentKey(
-                liveRef.row,
-                getNestedValue(liveRef.row, header.accessor),
-                liveContext.theme,
-                Boolean(liveRef.tableRow.isLoadingSkeleton),
-                header,
-              ));
-            }
+            const live = cellLiveRefMap.get(cellElement);
+            paintBodyCellContent(
+              cellElement,
+              live?.cell ?? cell,
+              live?.context ?? context,
+            );
 
             // Add update flash animation
             if (context.cellUpdateFlash) {
@@ -643,6 +637,105 @@ export const updateBodyCellPosition = (cellElement: HTMLElement, cell: AbsoluteB
   }
 };
 
+/** Refresh a cell's visible content, patching text or reusing a renderer host when possible. */
+export const paintBodyCellContent = (
+  cellElement: HTMLElement,
+  cell: AbsoluteBodyCell,
+  context: CellRenderContext,
+): void => {
+  if (cell.header.expandable) {
+    const contentSpan = cellElement.querySelector(".st-cell-content") as HTMLElement;
+    if (contentSpan) {
+      const isSkeleton = Boolean(cell.tableRow.isLoadingSkeleton);
+      const hasSkeleton = contentSpan.querySelector(".st-loading-skeleton") !== null;
+      const desiredChrome = getExpandChromeKind(cell, context);
+      const existingChrome = readExpandChromeKind(contentSpan);
+      const newValue = getNestedValue(cell.row, cell.header.accessor);
+      const nextKey = cellContentKey(
+        cell.row,
+        newValue,
+        context.theme,
+        isSkeleton,
+        cell.header,
+      );
+      const prevKey = contentKeyMap.get(cellElement);
+      const portalHost = contentSpan.querySelector("[data-st-portal-id]") as HTMLElement | null;
+      const portalDisposedEmpty =
+        portalHost !== null &&
+        (portalHost.textContent ?? "").trim() === "" &&
+        portalHost.childNodes.length === 0;
+      const contentMissing = contentSpan.childNodes.length === 0 || portalDisposedEmpty;
+      const contentUnchanged =
+        !contentMissing && prevKey !== undefined && contentKeysEqual(prevKey, nextKey);
+
+      if (isSkeleton !== hasSkeleton || desiredChrome !== existingChrome || !contentUnchanged) {
+        contentKeyMap.set(cellElement, nextKey);
+        applyContentAlign(contentSpan, cell.header.align);
+        if (!paintCellRendererContent(cell, context, contentSpan)) {
+          context.onRendererHostDiscard?.(contentSpan);
+          contentSpan.innerHTML = "";
+          createCellContent(cell, context, contentSpan);
+        }
+      }
+    }
+    return;
+  }
+
+  const contentSpan = cellElement.querySelector(".st-cell-content") as HTMLElement;
+  if (!contentSpan) return;
+
+  const prevKey = contentKeyMap.get(cellElement);
+  const newValue = getNestedValue(cell.row, cell.header.accessor);
+  const isSkeleton = Boolean(cell.tableRow.isLoadingSkeleton);
+  const nextKey = cellContentKey(
+    cell.row,
+    newValue,
+    context.theme,
+    isSkeleton,
+    cell.header,
+  );
+  const portalHost = contentSpan.querySelector("[data-st-portal-id]") as HTMLElement | null;
+  const portalDisposedEmpty =
+    portalHost !== null &&
+    (portalHost.textContent ?? "").trim() === "" &&
+    portalHost.childNodes.length === 0;
+  const contentMissing = contentSpan.childNodes.length === 0 || portalDisposedEmpty;
+  const contentUnchanged =
+    !contentMissing && prevKey !== undefined && contentKeysEqual(prevKey, nextKey);
+
+  if (contentUnchanged) return;
+
+  contentKeyMap.set(cellElement, nextKey);
+  applyContentAlign(contentSpan, cell.header.align);
+  const canPatchText =
+    !cell.header.cellRenderer &&
+    cell.header.type !== "lineAreaChart" &&
+    cell.header.type !== "barChart" &&
+    !cell.header.isSelectionColumn &&
+    !isSkeleton &&
+    contentSpan.childNodes.length === 1 &&
+    contentSpan.firstChild?.nodeType === Node.TEXT_NODE;
+  if (canPatchText) {
+    const formatted = formatCellContent(
+      newValue,
+      cell.header,
+      cell.colIndex,
+      cell.row,
+      cell.rowIndex,
+    );
+    if (formatted !== null && contentSpan.firstChild) {
+      contentSpan.firstChild.textContent = formatted;
+    }
+    return;
+  }
+  if (paintCellRendererContent(cell, context, contentSpan)) {
+    return;
+  }
+  context.onRendererHostDiscard?.(contentSpan);
+  contentSpan.innerHTML = "";
+  createCellContent(cell, context, contentSpan);
+};
+
 // Update an existing body cell element with current state
 export const updateBodyCellElement = (
   cellElement: HTMLElement,
@@ -652,8 +745,18 @@ export const updateBodyCellElement = (
   const { rowIndex, colIndex, rowId } = cell;
   const cellData: CellData = { rowIndex, colIndex, rowId };
 
-  // Update classes to reflect current state
+  // Update classes to reflect current state. Keep an in-flight update flash so
+  // a live sort re-render does not wipe it before the row starts moving.
+  const flash = { className: "" };
+  if (cellElement.classList.contains("st-cell-updating-first")) {
+    flash.className = "st-cell-updating-first";
+  } else if (cellElement.classList.contains("st-cell-updating")) {
+    flash.className = "st-cell-updating";
+  }
   cellElement.className = calculateBodyCellClasses(cell, context);
+  if (flash.className) {
+    cellElement.classList.add(flash.className);
+  }
 
   // Update tabindex for focus
   const isInitialFocused = context.isInitialFocusedCell(cellData);
@@ -738,114 +841,5 @@ export const updateBodyCellElement = (
   // `delete(previousKey)` dropped the survivor, so `updateData` lookups for
   // the affected rows silently missed — live updates "stopped" after sorting.)
 
-  // Update cell content (important for sorting/filtering where row data changes).
-  // Skip full content replace for expandable cells so the expand icon DOM node is preserved;
-  // then updateExpandIconState can toggle its class and the CSS transition will run.
-  if (cell.header.expandable) {
-    const contentSpan = cellElement.querySelector(".st-cell-content") as HTMLElement;
-    if (contentSpan) {
-      const isSkeleton = Boolean(cell.tableRow.isLoadingSkeleton);
-      const hasSkeleton = contentSpan.querySelector(".st-loading-skeleton") !== null;
-      const desiredChrome = getExpandChromeKind(cell, context);
-      const existingChrome = readExpandChromeKind(contentSpan);
-      const newValue = getNestedValue(cell.row, cell.header.accessor);
-      const nextKey = cellContentKey(
-        cell.row,
-        newValue,
-        context.theme,
-        isSkeleton,
-        cell.header,
-      );
-      const prevKey = contentKeyMap.get(cellElement);
-      const portalHost = contentSpan.querySelector("[data-st-portal-id]") as HTMLElement | null;
-      const portalDisposedEmpty =
-        portalHost !== null &&
-        (portalHost.textContent ?? "").trim() === "" &&
-        portalHost.childNodes.length === 0;
-      const contentMissing = contentSpan.childNodes.length === 0 || portalDisposedEmpty;
-      const contentUnchanged =
-        !contentMissing && prevKey !== undefined && contentKeysEqual(prevKey, nextKey);
-
-      // Rebuild when the row, value, renderer, skeleton, or caret kind changed.
-      // Leave the caret in place when only expand/collapse state changed.
-      if (isSkeleton !== hasSkeleton || desiredChrome !== existingChrome || !contentUnchanged) {
-        contentKeyMap.set(cellElement, nextKey);
-        applyContentAlign(contentSpan, cell.header.align);
-        context.onRendererHostDiscard?.(contentSpan);
-        contentSpan.innerHTML = "";
-        createCellContent(cell, context, contentSpan);
-      }
-    }
-  } else {
-    const contentSpan = cellElement.querySelector(".st-cell-content") as HTMLElement;
-    if (contentSpan) {
-      // Skip the content rebuild (and re-invocation of potentially expensive
-      // custom cellRenderers) when none of the inputs createCellContent depends
-      // on have changed. We key on the row object reference (any immutable data
-      // change yields a new reference), the resolved cell value, the active
-      // theme, and the loading/skeleton state. This makes layout/dimension/
-      // scroll-end driven re-renders cheap: cells that are merely repositioned
-      // keep their existing DOM instead of being torn down and rebuilt.
-      //
-      // In-place live updates (cellRegistry.updateContent → setNestedValue) take
-      // a separate render path and also change the resolved value, so they are
-      // never incorrectly skipped here.
-      const prevKey = contentKeyMap.get(cellElement);
-      const newValue = getNestedValue(cell.row, cell.header.accessor);
-      const isSkeleton = Boolean(cell.tableRow.isLoadingSkeleton);
-      const nextKey = cellContentKey(
-        cell.row,
-        newValue,
-        context.theme,
-        isSkeleton,
-        cell.header,
-      );
-      // Also rebuild when content was emptied out-of-band:
-      // - childNodes wiped (innerHTML = "") without going through this path
-      // - React portal host still present but disposeHost already unmounted its
-      //   subtree (common when a retained animation ghost is claimed back after
-      //   onHostDiscard ran on it). contentKeyMap would otherwise still match
-      //   and skip forever — blank cells that survive sort/visibility until a
-      //   full DOM recreate (invalidateCache "all" / remounting resize).
-      const portalHost = contentSpan.querySelector("[data-st-portal-id]") as HTMLElement | null;
-      const portalDisposedEmpty =
-        portalHost !== null &&
-        (portalHost.textContent ?? "").trim() === "" &&
-        portalHost.childNodes.length === 0;
-      const contentMissing = contentSpan.childNodes.length === 0 || portalDisposedEmpty;
-      const contentUnchanged =
-        !contentMissing && prevKey !== undefined && contentKeysEqual(prevKey, nextKey);
-
-      if (!contentUnchanged) {
-        contentKeyMap.set(cellElement, nextKey);
-        applyContentAlign(contentSpan, cell.header.align);
-        const canPatchText =
-          !cell.header.cellRenderer &&
-          cell.header.type !== "lineAreaChart" &&
-          cell.header.type !== "barChart" &&
-          !cell.header.isSelectionColumn &&
-          !isSkeleton &&
-          contentSpan.childNodes.length === 1 &&
-          contentSpan.firstChild?.nodeType === Node.TEXT_NODE;
-        if (canPatchText) {
-          const formatted = formatCellContent(
-            newValue,
-            cell.header,
-            cell.colIndex,
-            cell.row,
-            cell.rowIndex,
-          );
-          if (formatted !== null && contentSpan.firstChild) {
-            contentSpan.firstChild.textContent = formatted;
-          }
-        } else {
-          // Discard the previous renderer subtree (React portal, etc.) before
-          // replacing the content span's children.
-          context.onRendererHostDiscard?.(contentSpan);
-          contentSpan.innerHTML = "";
-          createCellContent(cell, context, contentSpan);
-        }
-      }
-    }
-  }
+  paintBodyCellContent(cellElement, cell, context);
 };

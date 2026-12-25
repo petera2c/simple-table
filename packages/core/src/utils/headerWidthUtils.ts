@@ -1018,37 +1018,48 @@ export const calculateHeaderContentWidth = (
             measured = measureText(String(rendered));
             if (measured > 0) sawMeasurableRendererContent = true;
           } else if (rendered instanceof Node) {
-            const isAsyncRendererHost =
+            // Adapters reuse the live cell host. Parking or discarding that
+            // node would pull it out of the painted cell.
+            if (
               rendered instanceof HTMLElement &&
-              (rendered.hasAttribute("data-st-portal-id") ||
-                rendered.hasAttribute("data-st-mount-id") ||
-                !!rendered.querySelector?.("[data-st-portal-id], [data-st-mount-id]"));
+              rendered.isConnected &&
+              rendered.closest(".st-cell")
+            ) {
+              skipAsyncCellRenderer = true;
+              measured = -1;
+            } else {
+              const isAsyncRendererHost =
+                rendered instanceof HTMLElement &&
+                (rendered.hasAttribute("data-st-portal-id") ||
+                  rendered.hasAttribute("data-st-mount-id") ||
+                  !!rendered.querySelector?.("[data-st-portal-id], [data-st-mount-id]"));
 
-            // Framework adapters register portals/mounts synchronously but fill
-            // content asynchronously. Keep every sampled host for the next
-            // pass. Without a park callback, drop the host and use painted cells.
-            if (isAsyncRendererHost) {
-              if (parkAsyncHost && rendered instanceof HTMLElement) {
-                parkAsyncHost(rendered);
-                waitingOnAsyncHosts = true;
+              // Framework adapters register portals/mounts synchronously but fill
+              // content asynchronously. Keep every sampled host for the next
+              // pass. Without a park callback, drop the host and use painted cells.
+              if (isAsyncRendererHost) {
+                if (parkAsyncHost && rendered instanceof HTMLElement) {
+                  parkAsyncHost(rendered);
+                  waitingOnAsyncHosts = true;
+                } else {
+                  if (rendered instanceof HTMLElement) {
+                    onRendererHostDiscard?.(rendered);
+                  }
+                  skipAsyncCellRenderer = true;
+                }
+                measured = -1;
               } else {
+                tempDiv.textContent = "";
+                tempDiv.appendChild(rendered);
+                const w = tempDiv.offsetWidth + cellPaddingLeft + cellPaddingRight;
                 if (rendered instanceof HTMLElement) {
                   onRendererHostDiscard?.(rendered);
                 }
-                skipAsyncCellRenderer = true;
+                tempDiv.textContent = "";
+                measured = w > cellPaddingLeft + cellPaddingRight ? w : -1;
+                // Sync renderer returned a real Node — settled even if empty.
+                sawMeasurableRendererContent = true;
               }
-              measured = -1;
-            } else {
-              tempDiv.textContent = "";
-              tempDiv.appendChild(rendered);
-              const w = tempDiv.offsetWidth + cellPaddingLeft + cellPaddingRight;
-              if (rendered instanceof HTMLElement) {
-                onRendererHostDiscard?.(rendered);
-              }
-              tempDiv.textContent = "";
-              measured = w > cellPaddingLeft + cellPaddingRight ? w : -1;
-              // Sync renderer returned a real Node — settled even if empty.
-              sawMeasurableRendererContent = true;
             }
           }
         } catch {

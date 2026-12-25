@@ -254,4 +254,117 @@ describe("updateData — filter and sort", () => {
     await flushMicrotasks();
     expect(rows[0].price).toBe(10);
   });
+
+  it("updates a nested grouped child by rowId", async () => {
+    const rows = [
+      {
+        id: "eng",
+        name: "Engineering",
+        users: [{ id: "eng-1", name: "Ada", title: "Engineer" }],
+      },
+    ];
+    const headers: ColumnDef[] = [
+      { accessor: "name", label: "Name", width: 180, expandable: true },
+      { accessor: "title", label: "Title", width: 160 },
+    ];
+    const table = mountTable({
+      columns: headers,
+      rows,
+      rowGrouping: ["users"],
+      expandAll: true,
+    });
+    const api = table.getAPI();
+
+    await waitFor(() =>
+      Boolean(container!.querySelector('[data-accessor="title"] .st-cell-content')),
+    );
+
+    api.updateData({ accessor: "title", rowId: "eng-1", newValue: "Lead" });
+    await flushMicrotasks();
+    await waitFor(() => {
+      const cells = Array.from(
+        container!.querySelectorAll('[data-accessor="title"] .st-cell-content'),
+      );
+      return cells.some((cell) => cell.textContent === "Lead");
+    });
+    expect(rows[0].users[0].title).toBe("Lead");
+  });
+
+  it("refreshes a grouped aggregate after a live child update", async () => {
+    const rows = [
+      {
+        id: "eng",
+        name: "Engineering",
+        score: 0,
+        users: [
+          { id: "eng-1", name: "Ada", score: 10 },
+          { id: "eng-2", name: "Grace", score: 20 },
+        ],
+      },
+    ];
+    const headers: ColumnDef[] = [
+      { accessor: "name", label: "Name", width: 180, expandable: true },
+      { accessor: "score", label: "Score", width: 100, type: "number", aggregation: { type: "sum" } },
+    ];
+    const table = mountTable({
+      columns: headers,
+      rows,
+      rowGrouping: ["users"],
+      expandAll: true,
+    });
+    const api = table.getAPI();
+
+    await waitFor(() => {
+      const parent = Array.from(
+        container!.querySelectorAll('[data-accessor="score"] .st-cell-content'),
+      ).some((cell) => cell.textContent === "30");
+      return parent;
+    });
+
+    api.updateData({ accessor: "score", rowId: "eng-1", newValue: 40 });
+    await waitFor(() => {
+      const cells = Array.from(
+        container!.querySelectorAll('[data-accessor="score"] .st-cell-content'),
+      ).map((cell) => cell.textContent);
+      return cells.includes("40") && cells.includes("60");
+    });
+  });
+
+  it("refreshes pivot values after a live source update", async () => {
+    const rows = [
+      { id: 1, region: "East", sales: 10 },
+      { id: 2, region: "East", sales: 5 },
+    ];
+    const headers: ColumnDef[] = [
+      { accessor: "region", label: "Region", width: 120 },
+      { accessor: "sales", label: "Sales", width: 100, type: "number" },
+    ];
+    const table = mountTable({
+      columns: headers,
+      rows,
+      pivot: {
+        rows: ["region"],
+        columns: [],
+        values: [{ accessor: "sales", aggregation: { type: "sum" } }],
+        showRowTotals: false,
+        showColumnTotals: false,
+        showGrandTotal: false,
+      },
+    });
+    const api = table.getAPI();
+
+    await waitFor(() =>
+      Array.from(container!.querySelectorAll(".st-cell-content")).some(
+        (cell) => cell.textContent === "15",
+      ),
+    );
+
+    api.updateData({ accessor: "sales", rowId: 1, newValue: 20 });
+    await waitFor(() =>
+      Array.from(container!.querySelectorAll(".st-cell-content")).some(
+        (cell) => cell.textContent === "25",
+      ),
+    );
+    expect(rows[0].sales).toBe(20);
+  });
 });

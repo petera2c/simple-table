@@ -102,8 +102,18 @@ export function wrapCachedVueRenderer<P extends object>(
     return wrapped;
   }
 
-  const wrapped = (props: P): HTMLElement =>
-    mountVueNode(registry, componentVNode(slot.component, props));
+  const hosts = new WeakMap<object, HTMLElement>();
+  const wrapped = (props: P): HTMLElement => {
+    const row = (props as { row?: unknown }).row;
+    const existing = row && typeof row === "object" ? hosts.get(row) : undefined;
+    const host = mountVueNode(
+      registry,
+      componentVNode(slot.component, props),
+      existing?.isConnected ? existing : undefined,
+    );
+    if (row && typeof row === "object") hosts.set(row, host);
+    return host;
+  };
   slot.wrapped = wrapped;
   (wrapped as { [ST_RENDERER_GENERATION]?: number })[ST_RENDERER_GENERATION] = 0;
   cache.set(accessor, slot);

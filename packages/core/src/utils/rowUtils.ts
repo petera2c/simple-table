@@ -385,6 +385,79 @@ export const generateStableRowKey = (params: {
   return parts.join("/");
 };
 
+export type IndexedSourceRow = {
+  row: Row;
+  index: number;
+  depth: number;
+  rowPath: (string | number)[];
+  rowIndexPath: number[];
+  groupingKey?: string;
+  parentStableKey: string | null;
+};
+
+/** Index every source row, including grouped children, by `getRowId`. */
+export const indexRowsById = ({
+  rows,
+  getRowId,
+  rowGrouping,
+}: {
+  rows: Row[];
+  getRowId?: GetRowId;
+  rowGrouping?: Accessor[];
+}): Map<string, IndexedSourceRow> => {
+  const map = new Map<string, IndexedSourceRow>();
+  if (!getRowId) return map;
+
+  const visit = (
+    currentRows: Row[],
+    depth: number,
+    parentIdPath: (string | number)[],
+    parentIndexPath: number[],
+    parentStableKey: string | null,
+  ): void => {
+    const groupingKey = rowGrouping?.[depth];
+    currentRows.forEach((row, index) => {
+      const rowPath = [...parentIdPath, index];
+      const rowIndexPath = [...parentIndexPath, index];
+      const id = getRowId({
+        row,
+        depth,
+        index,
+        rowPath,
+        rowIndexPath,
+        groupingKey,
+      });
+      const stableRowKey = generateStableRowKey({
+        getRowId,
+        row,
+        depth,
+        index,
+        rowPath,
+        rowIndexPath,
+        groupingKey,
+        parentStableKey,
+      });
+      if (id !== undefined && id !== null && id !== "") {
+        map.set(String(id), {
+          row,
+          index,
+          depth,
+          rowPath,
+          rowIndexPath,
+          groupingKey,
+          parentStableKey,
+        });
+      }
+      if (groupingKey && isRowArray(row[groupingKey])) {
+        visit(row[groupingKey], depth + 1, rowPath, rowIndexPath, stableRowKey);
+      }
+    });
+  };
+
+  visit(rows, 0, [], [], null);
+  return map;
+};
+
 /**
  * Canonical string key for per-row expandable UI state: {@link expandedRows},
  * {@link collapsedRows}, and entries in {@link rowStateMap} (loading/error/empty).

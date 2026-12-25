@@ -57,11 +57,11 @@ export interface TableAPIContext {
    */
   invalidateRowsCache?: () => void;
   /**
-   * Run `fn` without capturing a FLIP snapshot when sort/filter subscribers
-   * fire. Used for live-update-driven reorder/visibility changes so high-
-   * frequency ticks don't spam sort animations.
+   * Run `fn` without capturing a FLIP snapshot when filter subscribers fire.
+   * Live sort reorders still animate.
    */
   runWithoutAnimationSnapshot?: (fn: () => void) => void;
+  syncPivotPipeline?: (filteredSourceRows?: Row[]) => void;
   setHeaders: (headers: ColumnDef[]) => void;
   setCurrentPage: (page: number) => void;
   setColumnEditorOpen: (open: boolean) => void;

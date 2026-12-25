@@ -247,3 +247,51 @@ export const createCellContent = (
     contentSpan.appendChild(textNode);
   }
 };
+
+/**
+ * Paint a custom cell renderer, reusing the existing host when the renderer
+ * returns the node already in `contentSpan`. Returns false when the caller
+ * should fall back to a full content rebuild.
+ */
+export const paintCellRendererContent = (
+  cell: AbsoluteBodyCell,
+  context: CellRenderContext,
+  contentSpan: HTMLElement,
+): boolean => {
+  const { header, row, rowIndex, colIndex } = cell;
+  if (!header.cellRenderer) return false;
+  if (cell.tableRow.isLoadingSkeleton) return false;
+
+  const content = getNestedValue(row, header.accessor);
+  let rendered: ReturnType<NonNullable<ColumnDef["cellRenderer"]>>;
+  try {
+    rendered = header.cellRenderer({
+      accessor: header.accessor,
+      colIndex,
+      row,
+      rowIndex: cell.tableRow.absoluteRowIndex || rowIndex,
+      rowPath: cell.tableRow.rowPath,
+      theme: context.theme as any,
+      value: content,
+      formattedValue: header.valueFormatter?.({
+        accessor: header.accessor,
+        colIndex,
+        row,
+        rowIndex,
+        value: content,
+      }),
+    });
+  } catch (error) {
+    console.error("Error rendering cell:", error);
+    return false;
+  }
+
+  if (rendered instanceof Node && contentSpan.contains(rendered)) {
+    return true;
+  }
+
+  if (rendered instanceof HTMLElement) {
+    context.onRendererHostDiscard?.(rendered);
+  }
+  return false;
+};

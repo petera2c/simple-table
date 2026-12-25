@@ -52,6 +52,7 @@ export const toTableAPIContextHost = (host: VanillaLiveHost): TableAPIContextHos
     host.getRenderOrchestrator().invalidateCache("body");
   },
   runWithoutAnimationSnapshot: (fn) => host.runWithoutAnimationSnapshot(fn),
+  syncPivotPipeline: (filteredSourceRows) => host.syncPivotPipeline(filteredSourceRows),
   computeEffectiveHeaders: () =>
     host
       .getRenderOrchestrator()

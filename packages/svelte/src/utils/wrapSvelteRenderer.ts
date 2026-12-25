@@ -133,13 +133,23 @@ export function wrapCachedSvelteRenderer<P extends Record<string, any>>(
     return wrapped;
   }
 
+  const hosts = new WeakMap<object, { host: HTMLElement; instance: ClassInstance }>();
   const wrapped = (props: P): HTMLElement => {
-    const el = document.createElement("div");
-    const instance = mountWithContext(registry, slot.component, el, props);
-    registry.register(el, () => {
-      unmount(instance);
+    const row = (props as { row?: unknown }).row;
+    if (row && typeof row === "object") {
+      const existing = hosts.get(row);
+      if (existing && registry.isRegistered(existing.host) && existing.host.isConnected) {
+        existing.instance.$set(props as Record<string, any>);
+        return existing.host;
+      }
+    }
+    const host = document.createElement("div");
+    const instance = mountUpdatable(registry, slot.component, host, props as Record<string, any>);
+    registry.register(host, () => {
+      instance.$destroy();
     });
-    return el;
+    if (row && typeof row === "object") hosts.set(row, { host, instance });
+    return host;
   };
   slot.wrapped = wrapped;
   (wrapped as any)[ST_RENDERER_GENERATION] = 0;

@@ -163,11 +163,21 @@ export function wrapCachedCellRenderer<P extends object>(
     component: Component,
     wrapped: null as unknown as (props: P) => HTMLElement,
   };
+  const hosts = new WeakMap<object, HTMLElement>();
   const wrapped = markWrapped((props: P): HTMLElement => {
     const Comp = slot.component;
+    const node = <Comp {...(props as any)} />;
+    const row = (props as { row?: unknown }).row;
+    if (row && typeof row === "object") {
+      const existing = hosts.get(row);
+      if (existing?.isConnected && bridge.update(existing, node)) {
+        return existing;
+      }
+    }
     const container = document.createElement("div");
     container.style.display = "contents";
-    bridge.register(<Comp {...(props as any)} />, container);
+    bridge.register(node, container);
+    if (row && typeof row === "object") hosts.set(row, container);
     return container;
   });
   slot.wrapped = wrapped;
