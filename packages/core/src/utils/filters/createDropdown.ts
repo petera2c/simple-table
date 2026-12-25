@@ -265,6 +265,7 @@ export const createDropdown = (options: CreateDropdownOptions) => {
     if (event.key === "Escape" && open) {
       setOpen(false);
       onClose?.();
+      anchorElement?.focus();
     }
   };
 
