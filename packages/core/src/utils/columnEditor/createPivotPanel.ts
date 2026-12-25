@@ -91,6 +91,7 @@ export function createPivotPanel(options: CreatePivotPanelOptions): PivotPanelIn
   let state = toPanelState(options.pivot);
   let setPivot = options.setPivot;
   const selectInstances: Array<ReturnType<typeof createCustomSelect>> = [];
+  let restoreFocus: (() => void) | null = null;
 
   const root = document.createElement("div");
   root.className = "st-pivot-panel";
@@ -117,6 +118,8 @@ export function createPivotPanel(options: CreatePivotPanelOptions): PivotPanelIn
     // Local paint first; setPivot re-renders the table and syncs panel state back.
     render();
     setPivot(toPivotConfig(state));
+    restoreFocus?.();
+    restoreFocus = null;
   };
 
   const removeFromAll = (accessor: Accessor) => {
@@ -139,6 +142,9 @@ export function createPivotPanel(options: CreatePivotPanelOptions): PivotPanelIn
       if (zone === "rows") state.rows = [...state.rows, accessor];
       else state.columns = [...state.columns, accessor];
     }
+    restoreFocus = () => {
+      root.querySelector<HTMLElement>(`.st-pivot-panel-remove[aria-label="Remove ${fieldLabel(fields, accessor)}"]`)?.focus();
+    };
     commit();
   };
 
@@ -213,6 +219,12 @@ export function createPivotPanel(options: CreatePivotPanelOptions): PivotPanelIn
     remove.addEventListener("click", (e) => {
       e.stopPropagation();
       removeFromAll(accessor);
+      restoreFocus = () => {
+        const field = Array.from(root.querySelectorAll(".st-pivot-panel-field")).find(
+          (row) => row.querySelector(".st-pivot-panel-field-label")?.textContent === fieldLabel(fields, accessor),
+        );
+        field?.querySelector("button")?.focus();
+      };
       commit();
     });
     chip.appendChild(remove);
