@@ -185,7 +185,15 @@ export const createCustomSelect = (options: CreateCustomSelectOptions) => {
     dropdown.setOpen(isOpen);
   };
 
+  const handleTriggerKeyDown = (event: KeyboardEvent) => {
+    if (disabled || isOpen) return;
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    handleToggle();
+  };
+
   trigger.addEventListener("click", handleToggle);
+  trigger.addEventListener("keydown", handleTriggerKeyDown);
 
   const update = (newOptions: Partial<CreateCustomSelectOptions>) => {
     if (newOptions.value !== undefined) {
@@ -214,6 +222,7 @@ export const createCustomSelect = (options: CreateCustomSelectOptions) => {
 
   const destroy = () => {
     trigger.removeEventListener("click", handleToggle);
+    trigger.removeEventListener("keydown", handleTriggerKeyDown);
     document.removeEventListener("keydown", handleKeyDown);
     dropdown.destroy();
     container.remove();
