@@ -685,10 +685,12 @@
   z-index: 1;
 }
 
-/* Remove browser default focus ring when Tab moves focus to a cell; selection styling indicates focus */
-.st-cell:focus,
-.st-cell:focus-visible {
+.st-cell:focus {
   outline: none;
+}
+.st-cell:focus-visible {
+  outline: 1px solid var(--st-focus-ring-color);
+  outline-offset: -1px;
 }
 
 .st-cell.even-column:not(.st-cell-selected) {
