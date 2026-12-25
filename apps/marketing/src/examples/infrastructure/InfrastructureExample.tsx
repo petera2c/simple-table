@@ -59,6 +59,8 @@ export default function InfrastructureExample({
       getRowId={({ row }) => row.id}
       height={height ? height : "60dvh"}
       icons={icons}
+      initialSortColumn="cpuUsage"
+      initialSortDirection="asc"
       rows={data}
       selectableCells
       ref={tableRef}
