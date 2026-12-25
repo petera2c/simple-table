@@ -59,6 +59,7 @@ export default defineConfig({
       "../core/src/__tests__/filterDropdownDialogRole.test.ts",
       "../core/src/__tests__/headerEditStartsOnSecondActivate.test.ts",
       "../core/src/__tests__/dateFilterPickerKeyboard.test.ts",
+      "../core/src/__tests__/headerDropdownAriaExpanded.test.ts",
     ],
     // The vanilla core imports a CSS bundle on load. We assert on DOM classes,
     // not computed colors, so CSS processing is unnecessary here.

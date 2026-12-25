@@ -344,6 +344,8 @@ export const syncHeaderDropdown = (
   if (!context.headerDropdown || header.isSelectionColumn) return;
 
   const isOpen = context.activeHeaderDropdownRef?.current?.accessor === header.accessor;
+  cellElement.setAttribute("aria-haspopup", "true");
+  cellElement.setAttribute("aria-expanded", String(isOpen));
   const rect = cellElement.getBoundingClientRect();
   const rendered = context.headerDropdown({
     accessor: header.accessor,
