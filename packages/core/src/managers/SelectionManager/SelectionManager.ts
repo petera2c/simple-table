@@ -211,8 +211,13 @@ export class SelectionManager {
     if (!this.config.selectableCells) return;
     if (!this.initialFocusedCell) return;
 
-    // Don't intercept if user is typing in a form element
+    const tableRoot = this.config.tableRoot;
     const activeElement = document.activeElement;
+    if (tableRoot && (!(activeElement instanceof Node) || !tableRoot.contains(activeElement))) {
+      return;
+    }
+
+    // Don't intercept if user is typing in a form element
     if (
       activeElement instanceof HTMLInputElement ||
       activeElement instanceof HTMLTextAreaElement ||

@@ -3,7 +3,7 @@
  * Ported from React - same tests, vanilla table only.
  */
 
-import { ColumnDef } from "../../src/index";
+import { ColumnDef, SimpleTableVanilla } from "../../src/index";
 import { expect } from "@storybook/test";
 import { waitForTable, getCellsForRow, getUniqueRowIndices } from "./testUtils";
 import { renderVanillaTable } from "../utils";
@@ -1039,5 +1039,41 @@ export const HomeEndMovesWithinRow = {
       ".st-cell.st-cell-selected, .st-cell.st-cell-selected-first",
     );
     expect(selectedCells.length).toBeGreaterThanOrEqual(1);
+  },
+};
+
+export const CellKeysStayInTable = {
+  render: () => {
+    const headers: ColumnDef[] = [
+      { accessor: "name", label: "Name", width: 140 },
+      { accessor: "role", label: "Role", width: 140 },
+    ];
+    const data = [
+      { id: 1, name: "Ada", role: "Math" },
+      { id: 2, name: "Alan", role: "Code" },
+    ];
+    const wrapper = document.createElement("div");
+    wrapper.style.padding = "2rem";
+    const outside = document.createElement("button");
+    outside.textContent = "Outside";
+    outside.setAttribute("data-testid", "outside-button");
+    wrapper.appendChild(outside);
+    const status = document.createElement("div");
+    status.setAttribute("data-testid", "selected-count");
+    status.textContent = "0";
+    wrapper.appendChild(status);
+    const tableContainer = document.createElement("div");
+    wrapper.appendChild(tableContainer);
+    const table = new SimpleTableVanilla(tableContainer, {
+      columns: headers,
+      rows: data,
+      height: "300px",
+      selectableCells: true,
+    });
+    table.mount();
+    document.addEventListener("keydown", () => {
+      status.textContent = String(table.getAPI().getSelectedCells().size);
+    });
+    return wrapper;
   },
 };
