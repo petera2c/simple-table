@@ -151,6 +151,7 @@ export const createLabelContent = (
         if (rect.width > 0 && rect.height > 0) {
           tooltipElement = document.createElement("div");
           tooltipElement.className = "st-tooltip";
+          tooltipElement.setAttribute("role", "tooltip");
           tooltipElement.textContent = nextText;
           tooltipElement.style.position = "fixed";
           tooltipElement.style.zIndex = "10000";
@@ -191,6 +192,14 @@ export const createLabelContent = (
       }
     };
 
+    const dismissTooltipOnEscape = (event: Event) => {
+      if (!(event instanceof KeyboardEvent)) return;
+      if (event.key !== "Escape") return;
+      if (!tooltipElement && !tooltipTimeout) return;
+      event.preventDefault();
+      hideTooltip();
+    };
+
     addTrackedEventListener(labelTextSpan, "mouseenter", showTooltip as EventListener);
     addTrackedEventListener(labelTextSpan, "mouseleave", hideTooltip as EventListener);
     queueMicrotask(() => {
@@ -198,6 +207,7 @@ export const createLabelContent = (
       if (!headerCell) return;
       addTrackedEventListener(headerCell, "focus", showTooltip as EventListener);
       addTrackedEventListener(headerCell, "blur", hideTooltip as EventListener);
+      addTrackedEventListener(headerCell, "keydown", dismissTooltipOnEscape);
     });
   }
 
