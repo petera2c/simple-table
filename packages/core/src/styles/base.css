@@ -1181,6 +1181,10 @@
   min-width: 0;
   box-sizing: border-box;
 }
+.st-column-editor-text:focus-visible {
+  outline: 1px solid var(--st-focus-ring-color);
+  outline-offset: -1px;
+}
 
 .st-column-editor.open,
 .st-column-editor.open .st-column-editor-text {

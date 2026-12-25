@@ -74,10 +74,20 @@ export const createColumnEditor = (options: CreateColumnEditorOptions) => {
   };
 
   let textDiv: HTMLDivElement | null = null;
+  const handleToggleKeyDown = (event: KeyboardEvent) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    handleClick();
+  };
   if (showToggle) {
     textDiv = document.createElement("div");
     textDiv.className = "st-column-editor-text";
     textDiv.textContent = columnEditorText;
+    textDiv.setAttribute("role", "button");
+    textDiv.setAttribute("tabindex", "0");
+    textDiv.setAttribute("aria-expanded", String(open));
+    textDiv.setAttribute("aria-label", columnEditorText);
+    textDiv.addEventListener("keydown", handleToggleKeyDown);
     container.addEventListener("click", handleClick);
     container.appendChild(textDiv);
   }
@@ -112,6 +122,7 @@ export const createColumnEditor = (options: CreateColumnEditorOptions) => {
         } else {
           container.classList.remove("open");
         }
+        textDiv?.setAttribute("aria-expanded", String(newOptions.open));
       }
 
       if (newOptions.setOpen !== undefined) {
@@ -120,6 +131,7 @@ export const createColumnEditor = (options: CreateColumnEditorOptions) => {
 
       if (newOptions.columnEditorText !== undefined && textDiv) {
         textDiv.textContent = newOptions.columnEditorText;
+        textDiv.setAttribute("aria-label", newOptions.columnEditorText);
       }
 
       if (newOptions.essentialAccessors !== undefined) {
@@ -160,6 +172,7 @@ export const createColumnEditor = (options: CreateColumnEditorOptions) => {
     destroy: () => {
       if (showToggle) {
         container.removeEventListener("click", handleClick);
+        textDiv?.removeEventListener("keydown", handleToggleKeyDown);
       }
       popout.destroy();
       container.remove();
