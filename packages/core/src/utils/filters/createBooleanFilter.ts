@@ -135,6 +135,12 @@ export const createBooleanFilter = (options: CreateBooleanFilterOptions) => {
 
   render();
 
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      operatorSelect.element.querySelector<HTMLElement>(".st-custom-select-trigger")?.focus();
+    });
+  });
+
   const update = (newOptions: Partial<CreateBooleanFilterOptions>) => {
     if (newOptions.currentFilter !== undefined) {
       currentFilter = newOptions.currentFilter;
