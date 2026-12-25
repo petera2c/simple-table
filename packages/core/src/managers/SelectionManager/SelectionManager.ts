@@ -968,6 +968,7 @@ export class SelectionManager {
         for (const cls of SelectionManager.HEADER_SELECTION_CLASSES) {
           el.classList.remove(cls);
         }
+        el.removeAttribute("aria-selected");
         continue;
       }
 
@@ -987,6 +988,9 @@ export class SelectionManager {
           el.classList.remove(cls);
         }
       }
+      if (this.config.selectableColumns) {
+        el.setAttribute("aria-selected", isHeaderSelected ? "true" : "false");
+      }
     }
   }
 
@@ -1000,6 +1004,9 @@ export class SelectionManager {
       if (!(el instanceof HTMLElement)) continue;
       for (const cls of SelectionManager.HEADER_SELECTION_CLASSES) {
         el.classList.remove(cls);
+      }
+      if (this.config.selectableColumns && el.hasAttribute("aria-selected")) {
+        el.setAttribute("aria-selected", "false");
       }
     }
   }

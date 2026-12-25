@@ -303,6 +303,8 @@ export const createHeaderCellElement = (
     }
   }
 
+  syncHeaderAriaSelected(cellElement, header, context, colIndex);
+
   const headerDescription = getHeaderDescription(header, Boolean(header.filterable));
   if (headerDescription) {
     const descriptionId = getHeaderDescriptionId(header.accessor);
@@ -579,6 +581,23 @@ const syncHeaderDescription = (
   cellElement.setAttribute("aria-describedby", descriptionId);
 };
 
+const syncHeaderAriaSelected = (
+  cellElement: HTMLElement,
+  header: AbsoluteCell["header"],
+  context: HeaderRenderContext,
+  colIndex: number,
+): void => {
+  const isSelectionColumn = header.isSelectionColumn && context.enableRowSelection;
+  if (!context.selectableColumns || isSelectionColumn) {
+    cellElement.removeAttribute("aria-selected");
+    return;
+  }
+  const selectedColumns = context.getSelectedColumns?.() ?? context.selectedColumns;
+  const columnsToSelect = getHeaderLeafIndices(header, colIndex);
+  const isHeaderSelected = columnsToSelect.some((columnIndex) => selectedColumns.has(columnIndex));
+  cellElement.setAttribute("aria-selected", isHeaderSelected ? "true" : "false");
+};
+
 const syncHeaderAriaSort = (
   cellElement: HTMLElement,
   header: AbsoluteCell["header"],
@@ -623,6 +642,7 @@ export const syncHeaderCellLabel = (
 ): void => {
   const live = findHeaderByAccessor(context.getHeaders(), header.accessor) ?? header;
   syncHeaderAriaSort(cellElement, live, context);
+  syncHeaderAriaSelected(cellElement, live, context, colIndex);
   const nextPaint = headerPaintKey(live);
   if (cellElement.dataset.stHeaderPaint === nextPaint) return;
 
