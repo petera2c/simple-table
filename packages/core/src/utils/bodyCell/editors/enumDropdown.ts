@@ -95,16 +95,20 @@ export const createEnumDropdown = (
     onClose: onComplete,
   });
 
-  // Focus selected option or first option
-  setTimeout(() => {
-    const selectedIndex = options.findIndex((opt) => opt.value === currentValue);
-    if (selectedIndex >= 0 && optionElements[selectedIndex]) {
-      optionElements[selectedIndex].focus();
-      optionElements[selectedIndex].scrollIntoView({ block: "nearest" });
-    } else if (optionElements.length > 0) {
-      optionElements[0].focus();
-    }
-  }, 0);
+  // Wait until the dropdown is visible; hidden panels cannot take focus.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const selectedIndex = options.findIndex((opt) => opt.value === currentValue);
+      if (selectedIndex >= 0 && optionElements[selectedIndex]) {
+        optionElements[selectedIndex].focus();
+        optionElements[selectedIndex].scrollIntoView?.({ block: "nearest" });
+        return;
+      }
+      if (optionElements.length > 0) {
+        optionElements[0].focus();
+      }
+    });
+  });
 
   return dropdown;
 };
