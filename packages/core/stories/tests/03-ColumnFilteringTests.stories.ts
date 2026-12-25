@@ -955,3 +955,35 @@ export const FilterUsesValueGetter = {
     return wrapper;
   },
 };
+
+export const IsEmptyKeepsZeroAndFalse = {
+  render: () => {
+    const headers: ColumnDef[] = [
+      { accessor: "count", label: "Count", width: 100, type: "number", filterable: true },
+      { accessor: "active", label: "Active", width: 100, type: "boolean", filterable: true },
+    ];
+    const data = [
+      { id: 1, count: 0, active: false },
+      { id: 2, count: 4, active: true },
+      { id: 3, count: null, active: null },
+    ];
+    const tableContainer = document.createElement("div");
+    const table = new SimpleTableVanilla(tableContainer, {
+      columns: headers,
+      rows: data,
+      height: "300px",
+    });
+    table.mount();
+    const wrapper = document.createElement("div");
+    wrapper.style.padding = "2rem";
+    const btn = document.createElement("button");
+    btn.textContent = "Filter empty count";
+    btn.setAttribute("data-testid", "filter-empty-count");
+    btn.onclick = async () => {
+      await table.getAPI().applyFilter({ accessor: "count", operator: "isEmpty" });
+    };
+    wrapper.appendChild(btn);
+    wrapper.appendChild(tableContainer);
+    return wrapper;
+  },
+};

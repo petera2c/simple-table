@@ -12,12 +12,16 @@ export const applyFilterToValue = (cellValue: any, filter: FilterCondition): boo
     return operator === "isEmpty";
   }
 
-  // Handle isEmpty/isNotEmpty for all types
+  // Handle isEmpty/isNotEmpty for all types. 0 and false are present values.
   if (operator === "isEmpty") {
-    return !cellValue || String(cellValue).trim() === "";
+    if (typeof cellValue === "string") return cellValue.trim() === "";
+    if (Array.isArray(cellValue)) return cellValue.length === 0;
+    return false;
   }
   if (operator === "isNotEmpty") {
-    return cellValue && String(cellValue).trim() !== "";
+    if (typeof cellValue === "string") return cellValue.trim() !== "";
+    if (Array.isArray(cellValue)) return cellValue.length > 0;
+    return true;
   }
 
   // String operations
