@@ -11,6 +11,99 @@ export interface ChangelogEntry {
   }[];
 }
 
+export const v4_3_6: ChangelogEntry = {
+  version: "4.3.6",
+  date: "2026-12-25",
+  title: "Selection, filters, and paging fixes",
+  description:
+    "Selected rows and columns stay on the same data after sort or reorder, and filters, paging, edits, and CSV export match what the table shows.",
+  changes: [
+    {
+      type: "bugfix",
+      description:
+        "Selected rows stay selected after you sort. Selection used to follow the old row position.",
+      link: "/docs/row-selection",
+    },
+    {
+      type: "bugfix",
+      description:
+        "A selected column stays selected after you drag it to a new place.",
+      link: "/docs/column-selection",
+    },
+    {
+      type: "bugfix",
+      description:
+        "A column filter uses valueGetter when the column has one, so the filter matches the value you see.",
+      link: "/docs/column-filtering",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Filtering for empty cells no longer treats 0 or false as empty.",
+      link: "/docs/column-filtering",
+    },
+    {
+      type: "improvement",
+      description:
+        "Sorting a large table is faster when a column uses valueGetter.",
+      link: "/docs/column-sorting",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Picking a date keeps that calendar day. In some time zones the saved day used to shift.",
+      link: "/docs/cell-editing",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Clearing a number cell, or typing something that is not a number, keeps the previous value instead of saving 0.",
+      link: "/docs/cell-editing",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Arrow keys and other cell shortcuts only run when focus is inside that table.",
+      link: "/docs/cell-highlighting",
+    },
+    {
+      type: "bugfix",
+      description:
+        "onLoadMore runs once when you reach the bottom, instead of firing again while more rows are still loading.",
+      link: "/docs/infinite-scroll",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Paging a grouped table counts parent groups. The footer and page count used to count every nested row.",
+      link: "/docs/pagination",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Changing a filter or sort takes you back to page 1.",
+      link: "/docs/pagination",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Renaming a nested header updates that child column, not only a top-level header.",
+      link: "/docs/nested-headers",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Clicking a header opens headerDropdown when you pass one.",
+    },
+    {
+      type: "bugfix",
+      description:
+        "CSV export uses the rows currently filtered and sorted, including when export runs as the filter changes.",
+      link: "/docs/csv-export",
+    },
+  ],
+};
+
 export const v4_3_5: ChangelogEntry = {
   version: "4.3.5",
   date: "2026-12-24",
@@ -3090,6 +3183,7 @@ export const v1_4_4: ChangelogEntry = {
 
 // Array of all changelog entries (newest first)
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
+  v4_3_6,
   v4_3_5,
   v4_3_4,
   v4_3_3,
