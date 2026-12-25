@@ -64,6 +64,7 @@ export default defineConfig({
       "../core/src/__tests__/enumEditorFocusesOption.test.ts",
       "../core/src/__tests__/editorDropdownRestoresFocus.test.ts",
       "../core/src/__tests__/dateEditorFocusesDay.test.ts",
+      "../core/src/__tests__/inlineEditRestoresFocus.test.ts",
     ],
     // The vanilla core imports a CSS bundle on load. We assert on DOM classes,
     // not computed colors, so CSS processing is unnecessary here.

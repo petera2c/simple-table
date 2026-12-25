@@ -398,6 +398,7 @@ export const createBodyCellElement = (
         renderCellContent();
         // Re-register cell in registry after editing
         registerCellInRegistry();
+        cellElement.focus();
       }, cellElement);
       if (editor) {
         // Wrap inline editor in st-cell-editing div
