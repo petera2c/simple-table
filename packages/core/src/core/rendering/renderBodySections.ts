@@ -71,6 +71,7 @@ export const renderBodySections = (args: {
 
     const emptyWrapper = document.createElement("div");
     emptyWrapper.className = "st-empty-state-wrapper";
+    emptyWrapper.setAttribute("role", "status");
 
     const renderer = deps.config.tableEmptyStateRenderer;
     if (typeof renderer === "function") {
