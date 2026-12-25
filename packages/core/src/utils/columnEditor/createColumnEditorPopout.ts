@@ -63,6 +63,16 @@ const filterHeaders = (
   });
 };
 
+const syncPopoutKeyboard = (container: HTMLElement, open: boolean): void => {
+  if (open) {
+    container.removeAttribute("inert");
+    container.removeAttribute("aria-hidden");
+    return;
+  }
+  container.setAttribute("inert", "");
+  container.setAttribute("aria-hidden", "true");
+};
+
 function buildSearchSection(
   searchPlaceholder: string,
   onSearchInput: (value: string) => void,
@@ -191,6 +201,7 @@ export const createColumnEditorPopout = (initialOptions: CreateColumnEditorPopou
 
   const container = document.createElement("div");
   container.className = `st-column-editor-popout ${open ? "open" : ""}`;
+  syncPopoutKeyboard(container, open);
 
   const content = document.createElement("div");
   content.className = "st-column-editor-popout-content";
@@ -617,6 +628,7 @@ export const createColumnEditorPopout = (initialOptions: CreateColumnEditorPopou
       } else {
         container.classList.remove("open");
       }
+      syncPopoutKeyboard(container, open);
     }
 
     if (searchInput && newOptions.searchPlaceholder !== undefined) {
