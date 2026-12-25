@@ -56,6 +56,7 @@ export default defineConfig({
       "../core/src/__tests__/closedColumnEditorNotTabbable.test.ts",
       "../core/src/__tests__/columnEditorToggleKeyboard.test.ts",
       "../core/src/__tests__/filterEscapeRestoresFocus.test.ts",
+      "../core/src/__tests__/filterDropdownDialogRole.test.ts",
     ],
     // The vanilla core imports a CSS bundle on load. We assert on DOM classes,
     // not computed colors, so CSS processing is unnecessary here.

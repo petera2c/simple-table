@@ -117,6 +117,8 @@ export const createFilterIcon = (
         containerRef: containerElement,
         mainBodyRef: containerElement,
       });
+      filterDropdownInstance.element.setAttribute("role", "dialog");
+      filterDropdownInstance.element.setAttribute("aria-label", `Filter ${liveHeader.label}`);
 
       dropdownInstance = createDropdown({
         children: filterDropdownInstance.element,
