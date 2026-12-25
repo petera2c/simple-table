@@ -119,7 +119,6 @@ export function createPivotPanel(options: CreatePivotPanelOptions): PivotPanelIn
     render();
     setPivot(toPivotConfig(state));
     restoreFocus?.();
-    restoreFocus = null;
   };
 
   const removeFromAll = (accessor: Accessor) => {
@@ -203,6 +202,13 @@ export function createPivotPanel(options: CreatePivotPanelOptions): PivotPanelIn
           const target = state.values.find((v) => v.accessor === accessor);
           if (!target || target.aggregation === next) return;
           target.aggregation = next as AggregationType;
+          restoreFocus = () => {
+            root
+              .querySelector<HTMLElement>(
+                `.st-pivot-panel-agg .st-custom-select-trigger[aria-label="${fieldLabel(fields, accessor)} aggregation"]`,
+              )
+              ?.focus();
+          };
           commit();
         },
       });
@@ -351,6 +357,12 @@ export function createPivotPanel(options: CreatePivotPanelOptions): PivotPanelIn
         }
       }
       render();
+      const restore = restoreFocus;
+      restoreFocus = null;
+      restore?.();
+      requestAnimationFrame(() => {
+        restore?.();
+      });
     },
     destroy: () => {
       destroySelects();
