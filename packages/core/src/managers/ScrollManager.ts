@@ -21,6 +21,8 @@ export class ScrollManager {
   private state: ScrollManagerState;
   private subscribers: Set<StateChangeCallback> = new Set();
   private lastScrollTop: number = 0;
+  private loadMoreLocked: boolean = false;
+  private lastLoadMoreContentHeight: number = 0;
   private scrollTimeoutId: number | null = null;
   /** Coalesce scroll-driven subscriber notifications to one rAF (avoids sync storms + reflow). */
   private notifySubscribersRafId: number | null = null;
@@ -93,7 +95,13 @@ export class ScrollManager {
     if (this.config.onLoadMore && this.config.infiniteScrollThreshold) {
       const distanceFromBottom = contentHeight - (scrollTop + containerHeight);
       if (distanceFromBottom < this.config.infiniteScrollThreshold) {
-        this.config.onLoadMore();
+        if (!this.loadMoreLocked || contentHeight !== this.lastLoadMoreContentHeight) {
+          this.loadMoreLocked = true;
+          this.lastLoadMoreContentHeight = contentHeight;
+          this.config.onLoadMore();
+        }
+      } else {
+        this.loadMoreLocked = false;
       }
     }
 

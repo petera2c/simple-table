@@ -37,6 +37,7 @@ export default defineConfig({
       "../core/src/__tests__/dateEditKeepsLocalDay.test.ts",
       "../core/src/__tests__/invalidNumberEditKeepsValue.test.ts",
       "../core/src/__tests__/cellKeysScopedToTable.test.ts",
+      "../core/src/__tests__/onLoadMoreLocksWhileNearBottom.test.ts",
     ],
     // The vanilla core imports a CSS bundle on load. We assert on DOM classes,
     // not computed colors, so CSS processing is unnecessary here.

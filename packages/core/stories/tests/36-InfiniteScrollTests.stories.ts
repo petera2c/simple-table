@@ -5,7 +5,7 @@
 
 import type { Meta } from "@storybook/html";
 import { expect } from "@storybook/test";
-import { ColumnDef } from "../../src/index";
+import { ColumnDef, SimpleTableVanilla } from "../../src/index";
 import { waitForTable } from "./testUtils";
 import { renderVanillaTable } from "../utils";
 
@@ -80,5 +80,30 @@ export const OnLoadMoreNotFiredBeforeScroll = {
     const captured = (window as unknown as { __onLoadMoreCapture2?: { count: number } }).__onLoadMoreCapture2;
     expect(captured).toBeTruthy();
     expect(captured!.count).toBe(0);
+  },
+};
+
+export const OnLoadMoreLocksWhileNearBottom = {
+  render: () => {
+    const wrapper = document.createElement("div");
+    wrapper.style.padding = "2rem";
+    const status = document.createElement("div");
+    status.setAttribute("data-testid", "load-more-count");
+    status.textContent = "0";
+    wrapper.appendChild(status);
+    const tableContainer = document.createElement("div");
+    wrapper.appendChild(tableContainer);
+    const calls = { n: 0 };
+    const table = new SimpleTableVanilla(tableContainer, {
+      columns: headers,
+      rows: createData(40),
+      height: "300px",
+      onLoadMore: () => {
+        calls.n += 1;
+        status.textContent = String(calls.n);
+      },
+    });
+    table.mount();
+    return wrapper;
   },
 };
