@@ -48,6 +48,7 @@ export default defineConfig({
       "../core/src/__tests__/headerKeyboardResize.test.ts",
       "../core/src/__tests__/tabLeavesSelectedCell.test.ts",
       "../core/src/__tests__/cellFocusVisible.test.ts",
+      "../core/src/__tests__/headerAriaSortUpdates.test.ts",
     ],
     // The vanilla core imports a CSS bundle on load. We assert on DOM classes,
     // not computed colors, so CSS processing is unnecessary here.

@@ -538,6 +538,7 @@ export const syncHeaderCellLabel = (
   colIndex: number,
 ): void => {
   const live = findHeaderByAccessor(context.getHeaders(), header.accessor) ?? header;
+  syncHeaderAriaSort(cellElement, live, context);
   const nextPaint = headerPaintKey(live);
   if (cellElement.dataset.stHeaderPaint === nextPaint) return;
 
@@ -563,7 +564,6 @@ export const syncHeaderCellLabel = (
     refreshHeaderCellIcons(cellElement, live, context, colIndex);
   }
 
-  syncHeaderAriaSort(cellElement, live, context);
   syncHeaderDescription(cellElement, live);
   syncHeaderDragAttribute(cellElement, live, context);
 
