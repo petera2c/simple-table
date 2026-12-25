@@ -53,7 +53,11 @@ export const createEditableInput = (
     // Convert to appropriate type
     if (header.type === "number") {
       const numValue = parseFloat(input.value);
-      newValue = isNaN(numValue) ? 0 : numValue;
+      if (isNaN(numValue)) {
+        onComplete();
+        return;
+      }
+      newValue = numValue;
     }
 
     // Update the row data

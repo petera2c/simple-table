@@ -35,6 +35,7 @@ export default defineConfig({
       "../core/src/__tests__/filterIsEmptyZeroFalse.test.ts",
       "../core/src/__tests__/sortValueGetterIndexOf.test.ts",
       "../core/src/__tests__/dateEditKeepsLocalDay.test.ts",
+      "../core/src/__tests__/invalidNumberEditKeepsValue.test.ts",
     ],
     // The vanilla core imports a CSS bundle on load. We assert on DOM classes,
     // not computed colors, so CSS processing is unnecessary here.

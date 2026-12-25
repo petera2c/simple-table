@@ -571,6 +571,35 @@ export const EnableHeaderEditing = {
   },
 };
 
+export const InvalidNumberEditKeepsValue = {
+  render: () => {
+    let data = [{ id: 1, salary: 120000 }];
+    const wrapper = document.createElement("div");
+    wrapper.style.padding = "2rem";
+    const status = document.createElement("div");
+    status.setAttribute("data-testid", "edited-salary");
+    status.textContent = String(data[0].salary);
+    wrapper.appendChild(status);
+    const tableContainer = document.createElement("div");
+    wrapper.appendChild(tableContainer);
+    const headers: ColumnDef[] = [
+      { accessor: "salary", label: "Salary", width: 140, editable: true, type: "number" },
+    ];
+    const table = new SimpleTableVanilla(tableContainer, {
+      columns: headers,
+      rows: data,
+      height: "300px",
+      onCellEdit: (props) => {
+        data = [{ id: 1, salary: Number(props.newValue) }];
+        status.textContent = String(props.newValue);
+        table.update({ rows: data });
+      },
+    });
+    table.mount();
+    return wrapper;
+  },
+};
+
 export const DateEditKeepsLocalDay = {
   render: () => {
     let data = [{ id: 1, hireDate: "2020-01-15" }];
