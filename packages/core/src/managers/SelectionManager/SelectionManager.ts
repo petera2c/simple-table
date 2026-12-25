@@ -27,8 +27,8 @@ export class SelectionManager {
 
   // Internal state
   private selectedCells: Set<string> = new Set();
-  private selectedColumns: Set<number> = new Set();
-  private lastSelectedColumnIndex: number | null = null;
+  private selectedColumns: Set<string> = new Set();
+  private lastSelectedColumnAccessor: string | null = null;
   private initialFocusedCell: Cell | null = null;
   private copyFlashCells: Set<string> = new Set();
   private warningFlashCells: Set<string> = new Set();
@@ -132,13 +132,44 @@ export class SelectionManager {
       }
     });
 
-    this.selectedColumns.forEach((colIndex) => {
+    this.selectedColumnIndexSet().forEach((colIndex) => {
       this.columnsWithSelectedCells.add(colIndex);
       this.config.tableRows.forEach((r) => {
         this.selectedByRowIdColIndex.add(`${rowIdToString(r.rowId)}\t${colIndex}`);
         this.rowsWithSelectedCells.add(rowIdToString(r.rowId));
       });
     });
+  }
+
+  private colIndexOffset(): number {
+    if (this.config.enableRowSelection) return 1;
+    return 0;
+  }
+
+  private accessorForColIndex(colIndex: number): string | null {
+    const leaf = this.leafHeaders[colIndex - this.colIndexOffset()];
+    if (!leaf) return null;
+    return String(leaf.accessor);
+  }
+
+  private colIndexForAccessor(accessor: string): number {
+    const leafIndex = this.leafHeaders.findIndex((header) => String(header.accessor) === accessor);
+    if (leafIndex < 0) return -1;
+    return leafIndex + this.colIndexOffset();
+  }
+
+  private isColIndexSelected(colIndex: number): boolean {
+    const accessor = this.accessorForColIndex(colIndex);
+    return accessor !== null && this.selectedColumns.has(accessor);
+  }
+
+  private selectedColumnIndexSet(): Set<number> {
+    const indices = new Set<number>();
+    this.selectedColumns.forEach((accessor) => {
+      const colIndex = this.colIndexForAccessor(accessor);
+      if (colIndex >= 0) indices.add(colIndex);
+    });
+    return indices;
   }
 
   /**
@@ -163,7 +194,7 @@ export class SelectionManager {
         if (!isNaN(colIndex)) this.selectedByRowIdColIndex.add(`${rowId}\t${colIndex}`);
       }
     });
-    this.selectedColumns.forEach((colIndex) => {
+    this.selectedColumnIndexSet().forEach((colIndex) => {
       this.config.tableRows.forEach((r) => {
         this.selectedByRowIdColIndex.add(`${rowIdToString(r.rowId)}\t${colIndex}`);
       });
@@ -760,7 +791,7 @@ export class SelectionManager {
     this.fullTableSelected = true;
     this.selectedCells = new Set();
     this.selectedColumns = new Set();
-    this.lastSelectedColumnIndex = null;
+    this.lastSelectedColumnAccessor = null;
     this.updateDerivedState();
     this.updateAllCellClasses();
   }
@@ -788,7 +819,7 @@ export class SelectionManager {
     this.fullTableSelected = false;
     this.selectedCells = new Set();
     this.selectedColumns = new Set();
-    this.lastSelectedColumnIndex = null;
+    this.lastSelectedColumnAccessor = null;
     this.startCell = null;
     this.updateDerivedState();
     this.updateAllCellClasses();
@@ -809,7 +840,12 @@ export class SelectionManager {
    */
   setSelectedColumns(columns: Set<number>): void {
     this.fullTableSelected = false;
-    this.selectedColumns = columns;
+    const next = new Set<string>();
+    columns.forEach((colIndex) => {
+      const accessor = this.accessorForColIndex(colIndex);
+      if (accessor) next.add(accessor);
+    });
+    this.selectedColumns = next;
     this.updateDerivedState();
     this.updateAllCellClasses();
   }
@@ -923,7 +959,7 @@ export class SelectionManager {
       }
 
       const leafIndices = getHeaderLeafIndices(header, colIndex);
-      const isHeaderSelected = leafIndices.some((c) => this.selectedColumns.has(c));
+      const isHeaderSelected = leafIndices.some((c) => this.isColIndexSelected(c));
       const hasHighlighted =
         !isHeaderSelected && leafIndices.some((c) => this.columnsWithSelectedCells.has(c));
 
@@ -1000,7 +1036,7 @@ export class SelectionManager {
 
       const cell: Cell = { rowIndex, colIndex, rowId };
       const isSelected = this.isSelected(cell);
-      const isColumnSelected = this.selectedColumns.has(colIndex);
+      const isColumnSelected = this.isColIndexSelected(colIndex);
       const isIndividuallySelected = isSelected && !isColumnSelected;
       const isInitialFocused = this.isInitialFocusedCell(cell);
       const borderClass = this.getBorderClass(cell);
@@ -1133,12 +1169,12 @@ export class SelectionManager {
       rowId,
     });
 
-    if (!topRowId || !topSelected || (this.selectedColumns.has(colIndex) && tableIndex === 0))
+    if (!topRowId || !topSelected || (this.isColIndexSelected(colIndex) && tableIndex === 0))
       classes.push("st-selected-top-border");
     if (
       !bottomRowId ||
       !bottomSelected ||
-      (this.selectedColumns.has(colIndex) && tableIndex === this.config.tableRows.length - 1)
+      (this.isColIndexSelected(colIndex) && tableIndex === this.config.tableRows.length - 1)
     )
       classes.push("st-selected-bottom-border");
     if (!leftSelected) classes.push("st-selected-left-border");
@@ -1202,14 +1238,17 @@ export class SelectionManager {
    * Get selected columns
    */
   getSelectedColumns(): Set<number> {
-    return this.selectedColumns;
+    return this.selectedColumnIndexSet();
   }
 
   /**
    * Get last selected column index
    */
   getLastSelectedColumnIndex(): number | null {
-    return this.lastSelectedColumnIndex;
+    if (!this.lastSelectedColumnAccessor) return null;
+    const colIndex = this.colIndexForAccessor(this.lastSelectedColumnAccessor);
+    if (colIndex < 0) return null;
+    return colIndex;
   }
 
   /**
@@ -1246,7 +1285,7 @@ export class SelectionManager {
       const cellId = createSetString(cell);
 
       this.selectedColumns = new Set();
-      this.lastSelectedColumnIndex = null;
+      this.lastSelectedColumnAccessor = null;
       this.selectedCells = new Set([cellId]);
       this.initialFocusedCell = cell;
 
@@ -1281,7 +1320,7 @@ export class SelectionManager {
     );
 
     this.selectedColumns = new Set();
-    this.lastSelectedColumnIndex = null;
+    this.lastSelectedColumnAccessor = null;
     this.selectedCells = newSelectedCells;
     // Keep the range anchor so subsequent Shift+Arrow moves the free end.
     this.startCell = startCell;
@@ -1313,11 +1352,16 @@ export class SelectionManager {
     this.initialFocusedCell = null;
 
     const newSelection = new Set(isShiftKey ? this.selectedColumns : []);
-    columnIndices.forEach((idx) => newSelection.add(idx));
+    columnIndices.forEach((idx) => {
+      const accessor = this.accessorForColIndex(idx);
+      if (accessor) newSelection.add(accessor);
+    });
     this.selectedColumns = newSelection;
 
     if (columnIndices.length > 0) {
-      this.lastSelectedColumnIndex = columnIndices[columnIndices.length - 1];
+      this.lastSelectedColumnAccessor = this.accessorForColIndex(
+        columnIndices[columnIndices.length - 1],
+      );
     }
 
     this.updateDerivedState();
@@ -1407,7 +1451,7 @@ export class SelectionManager {
 
     setTimeout(() => {
       this.selectedColumns = new Set();
-      this.lastSelectedColumnIndex = null;
+      this.lastSelectedColumnAccessor = null;
       // Don't clobber a range already built by a fast drag before this timeout.
       if (this.selectedCells.size <= 1) {
         this.selectedCells = new Set([clickedCellId]);

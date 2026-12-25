@@ -41,6 +41,7 @@ export default defineConfig({
       "../core/src/__tests__/groupedPaginationCountsParentGroups.test.ts",
       "../core/src/__tests__/filterSortResetsPage.test.ts",
       "../core/src/__tests__/nestedHeaderRenameUpdatesChild.test.ts",
+      "../core/src/__tests__/columnSelectionFollowsAccessor.test.ts",
     ],
     // The vanilla core imports a CSS bundle on load. We assert on DOM classes,
     // not computed colors, so CSS processing is unnecessary here.

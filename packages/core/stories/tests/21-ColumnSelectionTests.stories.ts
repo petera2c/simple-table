@@ -5,7 +5,7 @@
 
 import type { Meta } from "@storybook/html";
 import { expect } from "@storybook/test";
-import { ColumnDef } from "../../src/index";
+import { ColumnDef, SimpleTableVanilla } from "../../src/index";
 import { waitForTable } from "./testUtils";
 import { renderVanillaTable } from "../utils";
 
@@ -141,5 +141,36 @@ export const SelectableColumnsWithoutCallback = {
       ".st-cell.st-cell-selected, .st-cell.st-column-selected",
     );
     expect(selectedCells.length).toBeGreaterThanOrEqual(0);
+  },
+};
+
+export const ColumnSelectionFollowsAccessor = {
+  render: () => {
+    const wrapper = document.createElement("div");
+    wrapper.style.padding = "2rem";
+    const reorderBtn = document.createElement("button");
+    reorderBtn.textContent = "Move Name first";
+    reorderBtn.style.marginBottom = "1rem";
+    wrapper.appendChild(reorderBtn);
+    const tableContainer = document.createElement("div");
+    wrapper.appendChild(tableContainer);
+    const table = new SimpleTableVanilla(tableContainer, {
+      columns: headers,
+      rows: createData(),
+      getRowId: ({ row }) => {
+        if ("id" in row) return String(row.id);
+        return undefined;
+      },
+      height: "300px",
+      selectableColumns: true,
+    });
+    table.mount();
+    Object.assign(window, { __columnSelectionTable: table });
+    reorderBtn.onclick = () => {
+      table.update({
+        columns: [headers[1], headers[0], headers[2], headers[3]],
+      });
+    };
+    return wrapper;
   },
 };
