@@ -81,6 +81,7 @@ export default defineConfig({
       "../core/src/__tests__/filterInputAccessibleName.test.ts",
       "../core/src/__tests__/dateFilterInputName.test.ts",
       "../core/src/__tests__/headerKeyboardReorder.test.ts",
+      "../core/src/__tests__/columnEditorKeyboardReorder.test.ts",
     ],
     // The vanilla core imports a CSS bundle on load. We assert on DOM classes,
     // not computed colors, so CSS processing is unnecessary here.

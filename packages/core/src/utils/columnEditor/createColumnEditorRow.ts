@@ -15,7 +15,7 @@ import {
   FlattenedHeader,
   HoveredSeparator,
 } from "./columnEditorUtils";
-import { swapHeaders, getHeaderIndexPath } from "../../managers/DragHandlerManager";
+import { swapHeaders, getHeaderIndexPath, getSiblingArray, getHeaderSection } from "../../managers/DragHandlerManager";
 import { deepClone } from "../generalUtils";
 import { createCheckbox, updateCheckboxElement } from "./createCheckbox";
 import { ColumnVisibilityState } from "../../types/ColumnVisibilityTypes";
@@ -120,6 +120,11 @@ export const syncColumnEditorRow = (
   const unpin = row.querySelector<HTMLElement>("button.st-column-pin-pinned-active");
   if (unpin) {
     unpin.setAttribute("aria-label", `Unpin ${header.label}`);
+  }
+
+  const dragHandle = row.querySelector<HTMLElement>(".st-drag-icon-container");
+  if (dragHandle) {
+    dragHandle.setAttribute("aria-label", `Reorder ${header.label}`);
   }
 
   row.dataset.stEditorLabel = header.label;
@@ -471,7 +476,54 @@ export const createColumnEditorRow = (options: CreateColumnEditorRowOptions): Cr
   } else {
     dragIcon.appendChild(createDragIcon("st-drag-icon"));
   }
+  dragIcon.setAttribute("role", "button");
+  dragIcon.setAttribute("tabindex", "0");
+  dragIcon.setAttribute("aria-label", `Reorder ${header.label}`);
+  dragIcon.addEventListener("keydown", (event: Event) => {
+    if (!(event instanceof KeyboardEvent)) return;
+    const moveDown = event.key === "ArrowDown";
+    const moveUp = event.key === "ArrowUp";
+    if (!moveDown && !moveUp) return;
+    event.preventDefault();
+    event.stopPropagation();
 
+    const latestHeaders = resolveHeaders();
+    const accessor = rowContainer.dataset.accessor;
+    if (!accessor) return;
+    const live = findHeaderByAccessor(latestHeaders, accessor);
+    if (!live) return;
+    const path = getHeaderIndexPath(latestHeaders, live.accessor);
+    if (!path) return;
+
+    const siblings = getSiblingArray(latestHeaders, path);
+    const fromIndex = path[path.length - 1];
+    const direction = moveDown ? 1 : -1;
+    let toIndex = fromIndex + direction;
+    while (toIndex >= 0 && toIndex < siblings.length) {
+      const neighbor = siblings[toIndex];
+      if (neighbor && getHeaderSection(neighbor, latestHeaders) === getHeaderSection(live, latestHeaders)) {
+        break;
+      }
+      toIndex += direction;
+    }
+    if (toIndex < 0 || toIndex >= siblings.length) return;
+
+    const targetPath = [...path.slice(0, -1), toIndex];
+    const { newHeaders, emergencyBreak } = swapHeaders(latestHeaders, path, targetPath);
+    if (emergencyBreak) return;
+    if (!applyHeaderOrder(newHeaders)) return;
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const root = rowContainer.closest(".simple-table-root") ?? document;
+        root
+          .querySelector<HTMLElement>(
+            `.st-header-checkbox-item[data-accessor="${accessor}"] .st-drag-icon-container`,
+          )
+          ?.focus();
+      });
+    });
+  });
 
   const label = document.createElement("div");
   label.className = "st-column-label-container";
