@@ -117,6 +117,10 @@ export const syncColumnEditorRow = (
   if (pinRight) {
     pinRight.setAttribute("aria-label", `Pin ${header.label} to right`);
   }
+  const unpin = row.querySelector<HTMLElement>("button.st-column-pin-pinned-active");
+  if (unpin) {
+    unpin.setAttribute("aria-label", `Unpin ${header.label}`);
+  }
 
   row.dataset.stEditorLabel = header.label;
 };
@@ -539,8 +543,15 @@ export const createColumnEditorRow = (options: CreateColumnEditorRowOptions): Cr
       });
 
       if (pinnedSide) {
-        const pinnedMark = document.createElement("div");
         const isPinnedEssential = essential;
+        let pinnedMark: HTMLElement;
+        if (canUnpin) {
+          const unpinBtn = document.createElement("button");
+          unpinBtn.type = "button";
+          pinnedMark = unpinBtn;
+        } else {
+          pinnedMark = document.createElement("div");
+        }
         pinnedMark.className = `st-column-pin-btn st-column-pin-side st-column-pin-pinned-active${
           isPinnedEssential ? " st-column-pin-pinned-essential" : ""
         }`;
@@ -549,6 +560,7 @@ export const createColumnEditorRow = (options: CreateColumnEditorRowOptions): Cr
           ? "Essential column — cannot be unpinned"
           : `Unpin column`;
         if (canUnpin) {
+          pinnedMark.setAttribute("aria-label", `Unpin ${header.label}`);
           pinnedMark.addEventListener("click", (e) => {
             e.stopPropagation();
             unpin();
