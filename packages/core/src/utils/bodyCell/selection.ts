@@ -12,7 +12,7 @@ export const createSelectionCheckbox = (
   const checkbox = createCheckbox({
     checked: isChecked,
     onChange: (checked) => {
-      context.handleRowSelect?.(String(cell.rowId), checked);
+      context.handleRowSelect?.(cell.stableRowKey ?? String(cell.rowId), checked);
     },
     ariaLabel: `Select row ${cell.displayRowNumber + 1}`,
   });

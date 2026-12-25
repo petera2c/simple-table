@@ -562,7 +562,10 @@ export const renderBodyCells = (
       if (rowEl.hasAttribute("aria-selected")) rowEl.removeAttribute("aria-selected");
       return;
     }
-    rowEl.setAttribute("aria-selected", context.isRowSelected?.(cell.rowId) ? "true" : "false");
+    rowEl.setAttribute(
+      "aria-selected",
+      context.isRowSelected?.(cell.stableRowKey ?? cell.rowId) ? "true" : "false",
+    );
   };
 
   // Treegrid semantics for hierarchical (row-grouped) data: each row exposes
@@ -726,7 +729,7 @@ export const renderBodyCells = (
 
         // Sync row selection checkbox when context changes (e.g. select-all)
         if (cell.header.isSelectionColumn && context.enableRowSelection && context.isRowSelected) {
-          const checked = context.isRowSelected(cell.rowId);
+          const checked = context.isRowSelected(cell.stableRowKey ?? cell.rowId);
           updateCheckboxElement(cellElement, checked);
         }
 

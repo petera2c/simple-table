@@ -276,12 +276,13 @@ const calculateBodyCellClasses = (cell: AbsoluteBodyCell, context: CellRenderCon
     isLastColumnInSection ? "st-last-column" : "",
     isSubCell ? "st-sub-cell" : "",
     context.oddEvenRowBackground ? (isOdd ? "st-cell-even-row" : "st-cell-odd-row") : "",
-    context.isRowSelected?.(rowId) ? "st-cell-selected-row" : "",
+    context.isRowSelected?.(cell.stableRowKey ?? rowId) ? "st-cell-selected-row" : "",
     context.hoverRowBackground &&
     currentHoveredRowIds.get(context.hoverScopeId) === String(rowId)
       ? "st-row-hovered"
       : "",
-    context.activeRowId != null && String(context.activeRowId) === String(rowId)
+    context.activeRowId != null &&
+    String(context.activeRowId) === String(cell.stableRowKey ?? rowId)
       ? "st-row-active"
       : "",
     header.cellClass ?? "",
@@ -349,7 +350,10 @@ export const createBodyCellElement = (
   // Expose per-cell selection state only when row selection is enabled, so a
   // non-selectable grid doesn't imply selectability via stray aria-selected.
   if (context.enableRowSelection) {
-    cellElement.setAttribute("aria-selected", context.isRowSelected?.(rowId) ? "true" : "false");
+    cellElement.setAttribute(
+      "aria-selected",
+      context.isRowSelected?.(cell.stableRowKey ?? rowId) ? "true" : "false",
+    );
   }
 
   // Set data attributes for selection manager to query
@@ -561,7 +565,8 @@ export const createBodyCellElement = (
 
       const currentRow = cellLiveRefMap.get(cellElement)?.row ?? row;
       const liveContext = cellLiveRefMap.get(cellElement)?.context ?? context;
-      const clickRowId = cellElement.getAttribute("data-row-id") ?? String(rowId);
+      const liveCell = cellLiveRefMap.get(cellElement)?.cell ?? cell;
+      const clickRowId = liveCell.stableRowKey ?? String(liveCell.rowId);
 
       if (liveContext.selectRowOnClick && liveContext.enableRowSelection) {
         liveContext.handleToggleRow?.(clickRowId);
@@ -786,7 +791,10 @@ export const updateBodyCellElement = (
   // Keep per-cell selection state current (selection changes re-run this path
   // via calculateBodyCellClasses → updateBodyCellElement).
   if (context.enableRowSelection) {
-    cellElement.setAttribute("aria-selected", context.isRowSelected?.(rowId) ? "true" : "false");
+    cellElement.setAttribute(
+      "aria-selected",
+      context.isRowSelected?.(cell.stableRowKey ?? rowId) ? "true" : "false",
+    );
   } else if (cellElement.hasAttribute("aria-selected")) {
     cellElement.removeAttribute("aria-selected");
   }

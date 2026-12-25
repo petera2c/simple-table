@@ -563,7 +563,9 @@ export class TableAPIImpl {
         const processed = context.getCachedProcessedResult?.();
         if (processed) {
           const found = processed.currentTableRows.find(
-            (tr) => tr?.rowId != null && rowIdToString(tr.rowId) === id,
+            (tr) =>
+              tr?.rowId != null &&
+              (tr.stableRowKey === id || rowIdToString(tr.rowId) === id),
           );
           if (found) return found.row;
         }

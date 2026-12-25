@@ -412,17 +412,27 @@ export const SelectionPersistsThroughSort = {
     await new Promise((r) => setTimeout(r, 200));
     expect(await getSelectedRowCount(canvasElement)).toBe(1);
 
-    // Click sort on Name column to reverse order
+    // Sort descending so Alice is no longer the first row
     const nameHeader = canvasElement.querySelector<HTMLElement>(
-      '.st-header-cell[data-accessor="name"]',
+      '.st-header-cell[data-accessor="name"] .st-header-label',
     );
     if (nameHeader) {
       await user.click(nameHeader);
       await new Promise((r) => setTimeout(r, 300));
+      await user.click(nameHeader);
+      await new Promise((r) => setTimeout(r, 300));
     }
 
-    // Selection count should still be 1 after sorting
-    expect(await getSelectedRowCount(canvasElement)).toBe(1);
+    const selectedNames: string[] = [];
+    for (let i = 0; i < 5; i++) {
+      const checkbox = getRowCheckbox(canvasElement, i);
+      if (!checkbox?.checked) continue;
+      const nameCell = canvasElement.querySelector(
+        `.st-cell[data-row-index="${i}"][data-accessor="name"]`,
+      );
+      if (nameCell?.textContent) selectedNames.push(nameCell.textContent.trim());
+    }
+    expect(selectedNames).toEqual(["Alice Johnson"]);
   },
 };
 

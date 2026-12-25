@@ -124,7 +124,9 @@ export const createCellContent = (
     selectionControl.className = "st-selection-control";
 
     // For now, always show checkbox (hover state handled by CSS)
-    const isChecked = context.isRowSelected ? context.isRowSelected(String(rowId)) : false;
+    const isChecked = context.isRowSelected
+      ? context.isRowSelected(cell.stableRowKey ?? String(rowId))
+      : false;
     const checkbox = createSelectionCheckbox(cell, context, isChecked);
     selectionControl.appendChild(checkbox);
 

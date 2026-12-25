@@ -474,6 +474,12 @@ export const expandStateKey = (tableRow: {
   return rowIdToString(tableRow.rowId);
 };
 
+/** Stable key for row selection. Survives sort and filter when `stableRowKey` is set. */
+export const rowSelectionKey = (tableRow: {
+  stableRowKey?: string;
+  rowId: (string | number)[];
+}): string => expandStateKey(tableRow);
+
 /**
  * Stable identity for full-width chrome rows (nested grid, loading/error state)
  * under an expanded parent. Parent {@link expandStateKey} survives sort; path-based

@@ -2,7 +2,7 @@ import Row from "../types/Row";
 import TableRow from "../types/TableRow";
 import ColumnDef, { Accessor } from "../types/ColumnDef";
 import type { RowSelectionMode } from "../types/RowSelectionMode";
-import { rowIdToString } from "./rowUtils";
+import { rowIdToString, rowSelectionKey } from "./rowUtils";
 
 /**
  * Whether the checkbox / row-buttons column should be injected into headers.
@@ -32,7 +32,7 @@ export const areAllRowsSelected = (tableRows: TableRow[], selectedRows: Set<stri
   if (tableRows.length === 0) return false;
   return tableRows
     .filter((tableRow) => tableRow && tableRow.rowId)
-    .every((tableRow) => selectedRows.has(rowIdToString(tableRow.rowId)));
+    .every((tableRow) => selectedRows.has(rowSelectionKey(tableRow)));
 };
 
 /**
@@ -91,7 +91,7 @@ export const selectRowRange = (
   for (let i = lo; i <= hi; i++) {
     const tableRow = tableRows[i];
     if (tableRow?.rowId != null) {
-      next.add(rowIdToString(tableRow.rowId));
+      next.add(rowSelectionKey(tableRow));
     }
   }
   return next;
@@ -104,7 +104,7 @@ export const selectAllRows = (tableRows: TableRow[]): Set<string> => {
   return new Set(
     tableRows
       .filter((tableRow) => tableRow && tableRow.rowId)
-      .map((tableRow) => rowIdToString(tableRow.rowId)),
+      .map((tableRow) => rowSelectionKey(tableRow)),
   );
 };
 
@@ -123,7 +123,7 @@ export const getSelectedRows = (tableRows: TableRow[], selectedRows: Set<string>
     .filter((tableRow) => {
       // Safety check: skip rows without rowId (shouldn't happen, but prevents crashes)
       if (!tableRow || !tableRow.rowId) return false;
-      return selectedRows.has(rowIdToString(tableRow.rowId));
+      return selectedRows.has(rowSelectionKey(tableRow));
     })
     .map((tableRow) => tableRow.row);
 };
@@ -132,8 +132,23 @@ export const getSelectedRows = (tableRows: TableRow[], selectedRows: Set<string>
  * Find a row by its string row id in the current table rows.
  */
 export const findRowById = (tableRows: TableRow[], rowId: string): Row | undefined => {
-  const tableRow = tableRows.find((tr) => tr?.rowId != null && rowIdToString(tr.rowId) === rowId);
+  const tableRow = tableRows.find(
+    (tr) =>
+      tr?.rowId != null &&
+      (rowSelectionKey(tr) === rowId || rowIdToString(tr.rowId) === rowId),
+  );
   return tableRow?.row;
+};
+
+/** Map a public selectRow id onto the stable selection key when the row is visible. */
+export const resolveRowSelectionId = (tableRows: TableRow[], rowId: string): string => {
+  const match = tableRows.find(
+    (tr) =>
+      tr?.rowId != null &&
+      (rowSelectionKey(tr) === rowId || rowIdToString(tr.rowId) === rowId),
+  );
+  if (!match) return rowId;
+  return rowSelectionKey(match);
 };
 
 /**

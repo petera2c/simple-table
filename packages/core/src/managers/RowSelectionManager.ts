@@ -2,7 +2,7 @@ import TableRow from "../types/TableRow";
 import Row from "../types/Row";
 import RowSelectionChangeProps from "../types/RowSelectionChangeProps";
 import type { RowSelectionMode } from "../types/RowSelectionMode";
-import { rowIdToString } from "../utils/rowUtils";
+import { rowSelectionKey } from "../utils/rowUtils";
 import { isOwnedByTable } from "../utils/tableDomScope";
 import {
   areAllRowsSelected,
@@ -13,6 +13,7 @@ import {
   getSelectedRowCount,
   isRowSelected as utilIsRowSelected,
   findRowById,
+  resolveRowSelectionId,
   selectRowRange,
 } from "../utils/rowSelectionUtils";
 
@@ -99,7 +100,7 @@ export class RowSelectionManager {
 
   private fireChange(rowId: string, isSelected: boolean, selectedRows: Set<string>): void {
     if (!this.config.onRowSelectionChange) return;
-    const tableRow = this.config.tableRows.find((tr) => rowIdToString(tr.rowId) === rowId);
+    const tableRow = this.config.tableRows.find((tr) => rowSelectionKey(tr) === rowId);
     if (tableRow) {
       this.config.onRowSelectionChange({
         row: tableRow.row,
@@ -186,7 +187,8 @@ export class RowSelectionManager {
     if (!this.config.enableRowSelection) return;
 
     const mode = this.getMode();
-    const newSelectedRows = setRowSelected(rowId, isSelected, this.state.selectedRows, mode);
+    const selectionId = resolveRowSelectionId(this.config.tableRows, rowId);
+    const newSelectedRows = setRowSelected(selectionId, isSelected, this.state.selectedRows, mode);
 
     // No-op if unchanged
     if (
@@ -196,8 +198,8 @@ export class RowSelectionManager {
       return;
     }
 
-    this.anchorRowId = rowId;
-    this.state = { ...this.state, activeRowId: rowId };
+    this.anchorRowId = selectionId;
+    this.state = { ...this.state, activeRowId: selectionId };
     this.applySelection(newSelectedRows);
   }
 
@@ -281,7 +283,7 @@ export class RowSelectionManager {
 
   private findRowIndex(rowId: string | null): number {
     if (!rowId) return -1;
-    return this.config.tableRows.findIndex((tr) => rowIdToString(tr.rowId) === rowId);
+    return this.config.tableRows.findIndex((tr) => rowSelectionKey(tr) === rowId);
   }
 
   private resolveActiveRowId(): string | null {
@@ -294,14 +296,14 @@ export class RowSelectionManager {
       if (this.findRowIndex(id) !== -1) return id;
     }
     const first = this.config.tableRows[0];
-    return first ? rowIdToString(first.rowId) : null;
+    return first ? rowSelectionKey(first) : null;
   }
 
   private moveActiveRow(targetIndex: number, withShift: boolean): void {
     const rows = this.config.tableRows;
     if (rows.length === 0) return;
     const clamped = Math.max(0, Math.min(rows.length - 1, targetIndex));
-    const targetId = rowIdToString(rows[clamped].rowId);
+    const targetId = rowSelectionKey(rows[clamped]);
     const mode = this.getMode();
 
     this.state = { ...this.state, activeRowId: targetId };
@@ -347,7 +349,8 @@ export class RowSelectionManager {
       if (activeId) {
         // When selectableCells is on, prefer the focused cell's row if available
         const focusedCell = document.activeElement?.closest?.("[data-row-id]") as HTMLElement | null;
-        const focusedRowId = focusedCell?.getAttribute("data-row-id") ?? activeId;
+        const rawFocusedId = focusedCell?.getAttribute("data-row-id") ?? activeId;
+        const focusedRowId = resolveRowSelectionId(this.config.tableRows, rawFocusedId);
         this.handleToggleRow(focusedRowId);
         this.state = { ...this.state, activeRowId: focusedRowId };
       }
