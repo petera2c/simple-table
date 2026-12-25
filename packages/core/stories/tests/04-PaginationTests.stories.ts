@@ -689,3 +689,32 @@ export const TotalRowCountDrivesPageCount = {
     expect(footer?.textContent).toContain("100");
   },
 };
+
+export const GroupedPaginationCountsParentGroups = {
+  render: () => {
+    const headers: ColumnDef[] = [
+      { accessor: "name", label: "Name", width: 220, expandable: true },
+      { accessor: "id", label: "Id", width: 80 },
+    ];
+    const rows = Array.from({ length: 12 }, (_, i) => ({
+      id: `dept-${i}`,
+      name: `Dept ${i}`,
+      users: [
+        { id: `dept-${i}-a`, name: `User ${i}a` },
+        { id: `dept-${i}-b`, name: `User ${i}b` },
+      ],
+    }));
+    const { wrapper } = renderVanillaTable(headers, rows, {
+      getRowId: ({ row }) => {
+        if ("id" in row) return String(row.id);
+        return undefined;
+      },
+      height: "400px",
+      rowGrouping: ["users"],
+      expandAll: true,
+      enablePagination: true,
+      rowsPerPage: 5,
+    });
+    return wrapper;
+  },
+};

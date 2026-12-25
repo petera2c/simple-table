@@ -667,7 +667,7 @@ export class RenderOrchestrator {
     if (!verticalScrollFastPath) {
       this.renderFooter(
         elements.footerContainer,
-        context.config.totalRowCount ?? flattenResult.paginatableRows.length,
+        context.config.totalRowCount ?? flattenResult.parentEndPositions.length,
         state.currentPage,
         effectiveHeaders,
         context,

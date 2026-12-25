@@ -399,12 +399,12 @@ export class TableAPIImpl {
       },
 
       getTotalPages: (): number => {
-        const totalRows = context.config.totalRowCount ?? getFlattenResult().paginatableRows.length;
+        const totalRows = context.config.totalRowCount ?? getFlattenResult().parentEndPositions.length;
         return Math.ceil(totalRows / (context.config.rowsPerPage ?? 10));
       },
 
       setPage: async (page: number) => {
-        const totalRows = context.config.totalRowCount ?? getFlattenResult().paginatableRows.length;
+        const totalRows = context.config.totalRowCount ?? getFlattenResult().parentEndPositions.length;
         const rowsPerPage = context.config.rowsPerPage ?? 10;
         const totalPages = Math.ceil(totalRows / rowsPerPage);
         if (page < 1 || page > totalPages) return;
