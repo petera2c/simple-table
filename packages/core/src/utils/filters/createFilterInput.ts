@@ -28,6 +28,9 @@ export const createFilterInput = (options: CreateFilterInputOptions) => {
   input.type = type;
   input.value = value;
   input.placeholder = placeholder;
+  if (placeholder) {
+    input.setAttribute("aria-label", placeholder);
+  }
 
   if (min !== undefined) input.min = min;
   if (max !== undefined) input.max = max;
@@ -70,6 +73,11 @@ export const createFilterInput = (options: CreateFilterInputOptions) => {
     if (newOptions.placeholder !== undefined) {
       placeholder = newOptions.placeholder;
       input.placeholder = placeholder;
+      if (placeholder) {
+        input.setAttribute("aria-label", placeholder);
+      } else {
+        input.removeAttribute("aria-label");
+      }
     }
     if (newOptions.min !== undefined) {
       min = newOptions.min;
