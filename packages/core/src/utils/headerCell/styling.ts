@@ -16,6 +16,30 @@ import {
 import { addTrackedEventListener, removeFloatingHeaderTooltips } from "./eventTracking";
 import { setAbsoluteCellPosition } from "../setAbsoluteCellPosition";
 
+export const attachHeaderKeyboard = (
+  cellElement: HTMLElement,
+  header: ColumnDef,
+): void => {
+  const isSelectionColumn = Boolean(header.isSelectionColumn);
+  if (isSelectionColumn) {
+    cellElement.removeAttribute("tabindex");
+    return;
+  }
+
+  cellElement.setAttribute("tabindex", "0");
+  if (cellElement.dataset.stHeaderKeyboard === "1") return;
+  cellElement.dataset.stHeaderKeyboard = "1";
+
+  addTrackedEventListener(cellElement, "keydown", (event: Event) => {
+    if (!(event instanceof KeyboardEvent)) return;
+    if (event.target !== cellElement) return;
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    const labelElement = cellElement.querySelector<HTMLElement>(".st-header-label");
+    labelElement?.click();
+  });
+};
+
 // Calculate header cell class names based on current state
 export const calculateHeaderCellClasses = (
   cell: AbsoluteCell,
@@ -172,6 +196,7 @@ export const createHeaderCellElement = (
   cellElement.setAttribute("data-accessor", String(header.accessor));
   cellElement.setAttribute("role", "columnheader");
   cellElement.setAttribute("aria-colindex", String(colIndex + 1));
+  attachHeaderKeyboard(cellElement, header);
   // Grouped/nested header cells span their visible leaf columns; expose that
   // span so the column hierarchy isn't flattened for AT.
   if (header.children && header.children.length > 0) {

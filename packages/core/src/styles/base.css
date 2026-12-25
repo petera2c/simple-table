@@ -514,6 +514,10 @@
 .st-header-cell.clickable {
   cursor: pointer;
 }
+.st-header-cell:focus-visible {
+  outline: 1px solid var(--st-focus-ring-color);
+  outline-offset: -1px;
+}
 .st-header-cell.st-header-editable {
   cursor: pointer;
 }

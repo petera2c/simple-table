@@ -15,6 +15,7 @@ import {
   syncHeaderCellLabel,
   syncHeaderDropdown,
   syncHeaderDragAttribute,
+  attachHeaderKeyboard,
 } from "./headerCell/styling";
 import { updateHeaderSelectionCheckbox } from "./headerCell/selection";
 import { updateHeaderCollapseIconState } from "./headerCell/collapsing";
@@ -215,6 +216,7 @@ export const renderHeaderCells = (
       // SelectionManager.syncHeaderSelectionClasses (reads aria-colindex) matches
       // body cells' data-col-index.
       cellElement.setAttribute("aria-colindex", String(cell.colIndex + 1));
+      attachHeaderKeyboard(cellElement, cell.header);
       // Keep the grouped-header span current when collapse/hide changes which
       // leaf columns are visible under this header.
       if (cell.header.children && cell.header.children.length > 0) {
