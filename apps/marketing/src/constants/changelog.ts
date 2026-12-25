@@ -11,6 +11,86 @@ export interface ChangelogEntry {
   }[];
 }
 
+export const v4_3_5: ChangelogEntry = {
+  version: "4.3.5",
+  date: "2026-12-24",
+  title: "Live updates and framework cells",
+  description:
+    "Live cell updates now refresh group totals and pivot, and Vue, Svelte, and Solid custom cells can use the parent page.",
+  changes: [
+    {
+      type: "bugfix",
+      description:
+        "updateData can find a grouped child by rowId and update that cell. It used to look only at top-level rows.",
+      link: "/docs/live-updates",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Group totals refresh after you update a child with updateData.",
+      link: "/docs/aggregate-functions",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Pivot values refresh after a live source update.",
+      link: "/docs/pivot",
+    },
+    {
+      type: "improvement",
+      description:
+        "After a live update, a sorted or filtered table moves or hides the row as the cell changes.",
+      link: "/docs/live-updates",
+    },
+    {
+      type: "improvement",
+      description:
+        "A custom cell keeps its own UI, such as an open menu or typed text, when the cell value updates.",
+      link: "/docs/cell-renderer",
+    },
+    {
+      type: "improvement",
+      description:
+        "Sort, filter, expanding a group, and dragging a column settle more cleanly.",
+      link: "/docs/animations",
+    },
+    {
+      type: "improvement",
+      description:
+        "If the system asks for reduced motion, table animations and flashes turn off.",
+      link: "/docs/animations",
+    },
+    {
+      type: "feature",
+      description:
+        "Vue, Svelte, and Solid: a custom cell can read values the parent page provides, with inject, getContext, or useContext.",
+      link: "/docs/cell-renderer",
+    },
+    {
+      type: "feature",
+      description:
+        "Vue: write custom cells with named slots such as #cell-status, and listen with @sort-change. onSortChange still works.",
+      link: "/docs/cell-renderer",
+    },
+    {
+      type: "feature",
+      description:
+        "Svelte: pass cell, header, empty, footer, loading, and error snippets.",
+      link: "/docs/cell-renderer",
+    },
+    {
+      type: "improvement",
+      description:
+        "Next.js App Router can import the React table without adding \"use client\" yourself.",
+    },
+    {
+      type: "improvement",
+      description:
+        "The Angular package now allows Angular 22.",
+    },
+  ],
+};
+
 export const v4_3_4: ChangelogEntry = {
   version: "4.3.4",
   date: "2026-11-19",
@@ -3010,6 +3090,7 @@ export const v1_4_4: ChangelogEntry = {
 
 // Array of all changelog entries (newest first)
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
+  v4_3_5,
   v4_3_4,
   v4_3_3,
   v4_3_2,
