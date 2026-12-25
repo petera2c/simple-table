@@ -315,6 +315,38 @@ const normalizeGetRowClassResult = (
   return out;
 };
 
+const applyCellAriaSelected = (
+  cellElement: HTMLElement,
+  cell: AbsoluteBodyCell,
+  context: CellRenderContext,
+): void => {
+  const expose =
+    Boolean(context.enableRowSelection) ||
+    Boolean(context.selectableCells) ||
+    Boolean(context.selectableColumns);
+  if (!expose) {
+    if (cellElement.hasAttribute("aria-selected")) {
+      cellElement.removeAttribute("aria-selected");
+    }
+    return;
+  }
+  const cellData: CellData = {
+    rowIndex: cell.rowIndex,
+    colIndex: cell.colIndex,
+    rowId: cell.rowId,
+  };
+  const rowSelected =
+    Boolean(context.enableRowSelection) &&
+    Boolean(context.isRowSelected?.(cell.stableRowKey ?? cell.rowId));
+  const cellSelected = Boolean(context.selectableCells) && context.isSelected(cellData);
+  const columnSelected =
+    Boolean(context.selectableColumns) && context.selectedColumns.has(cell.colIndex);
+  cellElement.setAttribute(
+    "aria-selected",
+    rowSelected || cellSelected || columnSelected ? "true" : "false",
+  );
+};
+
 // Create a single body cell element
 export const createBodyCellElement = (
   cell: AbsoluteBodyCell,
@@ -347,14 +379,7 @@ export const createBodyCellElement = (
   const maxHeaderDepth = context.maxHeaderDepth ?? 1;
   cellElement.setAttribute("aria-rowindex", String(cell.tableRow.position + maxHeaderDepth + 1));
   cellElement.setAttribute("aria-colindex", String(colIndex + 1));
-  // Expose per-cell selection state only when row selection is enabled, so a
-  // non-selectable grid doesn't imply selectability via stray aria-selected.
-  if (context.enableRowSelection) {
-    cellElement.setAttribute(
-      "aria-selected",
-      context.isRowSelected?.(cell.stableRowKey ?? rowId) ? "true" : "false",
-    );
-  }
+  applyCellAriaSelected(cellElement, cell, context);
 
   // Set data attributes for selection manager to query
   cellElement.setAttribute("data-row-index", String(rowIndex));
@@ -790,16 +815,7 @@ export const updateBodyCellElement = (
   const maxHeaderDepth = context.maxHeaderDepth ?? 1;
   cellElement.setAttribute("aria-rowindex", String(cell.tableRow.position + maxHeaderDepth + 1));
   cellElement.setAttribute("aria-colindex", String(colIndex + 1));
-  // Keep per-cell selection state current (selection changes re-run this path
-  // via calculateBodyCellClasses → updateBodyCellElement).
-  if (context.enableRowSelection) {
-    cellElement.setAttribute(
-      "aria-selected",
-      context.isRowSelected?.(cell.stableRowKey ?? rowId) ? "true" : "false",
-    );
-  } else if (cellElement.hasAttribute("aria-selected")) {
-    cellElement.removeAttribute("aria-selected");
-  }
+  applyCellAriaSelected(cellElement, cell, context);
   // Keep the row-header role current if the identity column changed (e.g. the
   // first column was hidden/reordered).
   const desiredRole =

@@ -85,6 +85,7 @@ export default defineConfig({
       "../core/src/__tests__/headerTooltipEscapeDismiss.test.ts",
       "../core/src/__tests__/pivotAggregationSelectName.test.ts",
       "../core/src/__tests__/pivotAggregationKeepsFocus.test.ts",
+      "../core/src/__tests__/selectedCellAriaSelected.test.ts",
     ],
     // The vanilla core imports a CSS bundle on load. We assert on DOM classes,
     // not computed colors, so CSS processing is unnecessary here.

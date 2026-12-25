@@ -85,6 +85,8 @@ export interface CellRenderContext {
   // Configuration
   columnBorders: boolean;
   enableRowSelection?: boolean;
+  selectableCells?: boolean;
+  selectableColumns?: boolean;
   /** When true, clicking a data cell selects/toggles the row. */
   selectRowOnClick?: boolean;
   rowSelectionMode?: "single" | "multiple";

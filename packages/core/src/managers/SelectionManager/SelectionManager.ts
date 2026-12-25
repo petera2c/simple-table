@@ -898,6 +898,19 @@ export class SelectionManager {
     });
   }
 
+  private applyCellAriaSelected(cellElement: HTMLElement, selected: boolean): void {
+    if (!this.config.selectableCells && !this.config.selectableColumns) return;
+    if (selected) {
+      cellElement.setAttribute("aria-selected", "true");
+      return;
+    }
+    if (this.config.enableRowSelection && cellElement.classList.contains("st-cell-selected-row")) {
+      cellElement.setAttribute("aria-selected", "true");
+      return;
+    }
+    cellElement.setAttribute("aria-selected", "false");
+  }
+
   private static readonly SELECTION_CLASSES = [
     "st-cell-selected",
     "st-cell-selected-first",
@@ -1019,6 +1032,7 @@ export class SelectionManager {
         if (cellElement.getAttribute("tabindex") !== "-1") {
           cellElement.setAttribute("tabindex", "-1");
         }
+        this.applyCellAriaSelected(cellElement, false);
       }
       this.clearHeaderSelectionHighlightClasses();
       return;
@@ -1067,6 +1081,7 @@ export class SelectionManager {
       if (cellElement.getAttribute("tabindex") !== tabindex) {
         cellElement.setAttribute("tabindex", tabindex);
       }
+      this.applyCellAriaSelected(cellElement, isSelected || isColumnSelected);
       if (isInitialFocused && document.activeElement !== cellElement) {
         const activeElement = document.activeElement;
         const isActiveInsideCell = activeElement && cellElement.contains(activeElement);

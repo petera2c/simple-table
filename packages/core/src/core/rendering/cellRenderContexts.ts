@@ -181,6 +181,8 @@ export const buildBodyCellContext = (
     rowsWithSelectedCells: deps.selectionManager?.getRowsWithSelectedCells() ?? new Set(),
     columnBorders: deps.config.columnBorders ?? false,
     enableRowSelection: deps.config.enableRowSelection,
+    selectableCells: deps.config.selectableCells,
+    selectableColumns: deps.config.selectableColumns,
     selectRowOnClick: deps.config.selectRowOnClick ?? false,
     rowSelectionMode: deps.config.rowSelectionMode ?? "multiple",
     selectedRowCount,
