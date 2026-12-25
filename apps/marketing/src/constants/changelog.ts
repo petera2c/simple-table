@@ -11,6 +11,124 @@ export interface ChangelogEntry {
   }[];
 }
 
+export const v4_3_7: ChangelogEntry = {
+  version: "4.3.7",
+  date: "2026-12-25",
+  title: "Keyboard access across the table",
+  description:
+    "You can Tab to a column header to sort, filter, or resize, and Tab leaves the table instead of getting stuck.",
+  changes: [
+    {
+      type: "bugfix",
+      description:
+        "Tab moves onto a column header, so you can sort, filter, or open its menu from the keyboard.",
+      link: "/docs/column-sorting",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Tab moves onto a resize handle. Arrow keys then change the column width.",
+      link: "/docs/column-resizing",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Tab leaves a selected cell. Focus used to stay trapped inside the table.",
+      link: "/docs/cell-highlighting",
+    },
+    {
+      type: "improvement",
+      description:
+        "A focused cell shows a visible outline when you move with the keyboard.",
+      link: "/docs/cell-highlighting",
+    },
+    {
+      type: "bugfix",
+      description:
+        "After you sort a column, the header announces the new sort direction.",
+      link: "/docs/column-sorting",
+    },
+    {
+      type: "improvement",
+      description:
+        "Arrow keys can move from the table body into a cell, and the focused cell scrolls into view.",
+      link: "/docs/cell-highlighting",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Closed column editor controls are skipped by Tab. You can open the editor, hide a column, pin, unpin, and reorder with the keyboard.",
+      link: "/docs/column-visibility",
+    },
+    {
+      type: "improvement",
+      description:
+        "A focused header can move with Alt plus Left or Right when column reordering is on.",
+      link: "/docs/column-reordering",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Opening a filter moves focus into it. Escape closes it and returns focus to the filter button.",
+      link: "/docs/column-filtering",
+    },
+    {
+      type: "improvement",
+      description:
+        "Filter inputs have names, and you can pick a day in the date filter with the keyboard.",
+      link: "/docs/column-filtering",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Cell editors take focus when they open and return focus to the cell when they close.",
+      link: "/docs/cell-editing",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Header editing returns focus to the header when it ends. A second Enter on a selected header starts editing.",
+      link: "/docs/column-editing",
+    },
+    {
+      type: "bugfix",
+      description:
+        "The pivot panel keeps focus after you place, remove, or change a field, and its buttons and aggregation select have names.",
+      link: "/docs/pivot",
+    },
+    {
+      type: "improvement",
+      description:
+        "ArrowDown opens a custom select, including the filter operator list.",
+      link: "/docs/column-filtering",
+    },
+    {
+      type: "bugfix",
+      description:
+        "Changing page keeps focus on the pagination control you used.",
+      link: "/docs/pagination",
+    },
+    {
+      type: "improvement",
+      description:
+        "A header tooltip shows when the header has keyboard focus, and Escape dismisses it.",
+      link: "/docs/tooltips",
+    },
+    {
+      type: "improvement",
+      description:
+        "Selected cells and selected column headers are announced as selected.",
+      link: "/docs/cell-highlighting",
+    },
+    {
+      type: "improvement",
+      description:
+        "Loading, empty, and pagination states are announced to assistive technology.",
+      link: "/docs/loading-state",
+    },
+  ],
+};
+
 export const v4_3_6: ChangelogEntry = {
   version: "4.3.6",
   date: "2026-12-25",
@@ -3183,6 +3301,7 @@ export const v1_4_4: ChangelogEntry = {
 
 // Array of all changelog entries (newest first)
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
+  v4_3_7,
   v4_3_6,
   v4_3_5,
   v4_3_4,
