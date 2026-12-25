@@ -92,5 +92,15 @@ export const createBooleanDropdown = (
     onClose: onComplete,
   });
 
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (currentValue) {
+        trueOption.focus();
+        return;
+      }
+      falseOption.focus();
+    });
+  });
+
   return dropdown;
 };
