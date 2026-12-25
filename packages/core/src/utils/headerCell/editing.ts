@@ -4,6 +4,21 @@ import { createSelectionCheckbox } from "./selection";
 import { addTrackedEventListener, getHeaderTooltipEpoch } from "./eventTracking";
 import { columnAlignClass, findHeaderByAccessor } from "../headerUtils";
 
+const renameHeaderLabel = (
+  headers: ColumnDef[],
+  accessor: ColumnDef["accessor"],
+  newLabel: string,
+): ColumnDef[] =>
+  headers.map((h) => {
+    if (h.accessor === accessor) {
+      return { ...h, label: newLabel };
+    }
+    if (h.children?.length) {
+      return { ...h, children: renameHeaderLabel(h.children, accessor, newLabel) };
+    }
+    return h;
+  });
+
 export const createEditableInput = (
   header: ColumnDef,
   context: HeaderRenderContext,
@@ -15,9 +30,7 @@ export const createEditableInput = (
   input.value = header.label || "";
   
   const updateHeaderLabel = (newLabel: string) => {
-    const updatedHeaders = context.headers.map((h) =>
-      h.accessor === header.accessor ? { ...h, label: newLabel } : h
-    );
+    const updatedHeaders = renameHeaderLabel(context.headers, header.accessor, newLabel);
     context.setHeaders(updatedHeaders);
     
     if (context.onHeaderEdit) {

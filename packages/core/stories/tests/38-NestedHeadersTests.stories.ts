@@ -5,7 +5,7 @@
 
 import type { Meta } from "@storybook/html";
 import { expect } from "@storybook/test";
-import { ColumnDef } from "../../src/index";
+import { ColumnDef, SimpleTableVanilla } from "../../src/index";
 import { waitForTable } from "./testUtils";
 import { renderVanillaTable } from "../utils";
 
@@ -125,5 +125,47 @@ export const NestedHeadersColumnSpan = {
       : 0;
     expect(parentWidth).toBeGreaterThanOrEqual(200);
     expect(getVisibleLeafColumnCount(canvasElement)).toBe(3);
+  },
+};
+
+export const NestedHeaderRenameUpdatesChild = {
+  render: () => {
+    const wrapper = document.createElement("div");
+    wrapper.style.padding = "2rem";
+    const renameBtn = document.createElement("button");
+    renameBtn.textContent = "Rename A";
+    renameBtn.style.marginBottom = "1rem";
+    wrapper.appendChild(renameBtn);
+    const tableContainer = document.createElement("div");
+    wrapper.appendChild(tableContainer);
+    const headers: ColumnDef[] = [
+      { accessor: "id", label: "ID", width: 60, type: "number" },
+      {
+        accessor: "group1",
+        label: "Group",
+        width: 200,
+        children: [
+          { accessor: "a", label: "A", width: 100, type: "string" },
+          { accessor: "b", label: "B", width: 100, type: "string" },
+        ],
+      },
+    ];
+    const table = new SimpleTableVanilla(tableContainer, {
+      columns: headers,
+      rows: data(),
+      getRowId: ({ row }) => {
+        if ("id" in row) return String(row.id);
+        return undefined;
+      },
+      height: "250px",
+      enableHeaderEditing: true,
+      selectableColumns: true,
+    });
+    table.mount();
+    Object.assign(window, { __nestedRenameTable: table });
+    renameBtn.onclick = () => {
+      table.getAPI().setHeaderRename({ accessor: "a" });
+    };
+    return wrapper;
   },
 };
