@@ -913,3 +913,45 @@ export const OperatorSelectMouseKeepsFilterOpen = {
     expect(await waitFor(() => getOpenFilterShell() === null)).toBe(true);
   },
 };
+
+export const FilterUsesValueGetter = {
+  render: () => {
+    const headers: ColumnDef[] = [
+      {
+        accessor: "fullName",
+        label: "Full name",
+        width: 220,
+        filterable: true,
+        type: "string",
+        valueGetter: ({ row }) => `${row.first ?? ""} ${row.last ?? ""}`.trim(),
+      },
+    ];
+    const data = [
+      { id: 1, first: "Ada", last: "Lovelace" },
+      { id: 2, first: "Alan", last: "Turing" },
+      { id: 3, first: "Grace", last: "Hopper" },
+    ];
+    const tableContainer = document.createElement("div");
+    const table = new SimpleTableVanilla(tableContainer, {
+      columns: headers,
+      rows: data,
+      height: "300px",
+    });
+    table.mount();
+    const wrapper = document.createElement("div");
+    wrapper.style.padding = "2rem";
+    const btn = document.createElement("button");
+    btn.textContent = "Filter Turing";
+    btn.setAttribute("data-testid", "filter-turing");
+    btn.onclick = async () => {
+      await table.getAPI().applyFilter({
+        accessor: "fullName",
+        operator: "contains",
+        value: "Turing",
+      });
+    };
+    wrapper.appendChild(btn);
+    wrapper.appendChild(tableContainer);
+    return wrapper;
+  },
+};

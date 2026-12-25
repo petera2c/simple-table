@@ -31,6 +31,7 @@ export default defineConfig({
       "../core/src/__tests__/horizontalScrollPhysics.test.ts",
       "../core/src/__tests__/horizontalScrollEngine.test.ts",
       "../core/src/__tests__/rowSelectionPersistsThroughSort.test.ts",
+      "../core/src/__tests__/filterUsesValueGetter.test.ts",
     ],
     // The vanilla core imports a CSS bundle on load. We assert on DOM classes,
     // not computed colors, so CSS processing is unnecessary here.

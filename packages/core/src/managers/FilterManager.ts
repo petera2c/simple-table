@@ -52,10 +52,13 @@ export class FilterManager {
     if (this.config.externalFilterHandling) return tableRows;
     if (!filterState || Object.keys(filterState).length === 0) return tableRows;
 
-    return tableRows.filter((row) => {
+    return tableRows.filter((row, rowIndex) => {
       return Object.values(filterState).every((filter) => {
         try {
-          const cellValue = getNestedValue(row, filter.accessor);
+          const header = this.headerLookup.get(filter.accessor);
+          const cellValue = header?.valueGetter
+            ? header.valueGetter({ accessor: filter.accessor, row, rowIndex })
+            : getNestedValue(row, filter.accessor);
           return applyFilterToValue(cellValue, filter);
         } catch (error) {
           console.warn(`Filter error for accessor ${filter.accessor}:`, error);
