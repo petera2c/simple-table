@@ -70,6 +70,7 @@ export class DOMManager {
     // a flat table stays a plain `grid`.
     const isTreeGrid = Array.isArray(config.rowGrouping) && config.rowGrouping.length > 0;
     content.setAttribute("role", isTreeGrid ? "treegrid" : "grid");
+    content.setAttribute("aria-busy", config.isLoading ? "true" : "false");
     // Match RenderOrchestrator so DimensionManager's first clientWidth read (before any render)
     // already excludes the column editor strip when the toggle is visible.
     const editorStripWidth = getColumnEditorStripWidth(
@@ -172,6 +173,7 @@ export class DOMManager {
 
     const isTreeGrid = Array.isArray(config.rowGrouping) && config.rowGrouping.length > 0;
     content.setAttribute("role", isTreeGrid ? "treegrid" : "grid");
+    content.setAttribute("aria-busy", config.isLoading ? "true" : "false");
   }
 
   updateTheme(theme: string): void {

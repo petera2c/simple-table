@@ -613,6 +613,7 @@ export class RenderOrchestrator {
 
       const columnResizing = context.config.columnResizing ?? false;
       elements.content.className = `st-content ${columnResizing ? "st-resizeable" : "st-not-resizeable"}`;
+      elements.content.setAttribute("aria-busy", context.internalIsLoading ? "true" : "false");
       elements.content.style.width =
         editorStripWidth > 0 ? `calc(100% - ${editorStripWidth}px)` : "100%";
 
