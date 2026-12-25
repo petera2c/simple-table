@@ -633,6 +633,50 @@ export const ProgrammaticSortControl = {
   },
 };
 
+export const ValueGetterSortLarge = {
+  render: () => {
+    const rowCount = 20000;
+    const headers: ColumnDef[] = [
+      {
+        accessor: "score",
+        label: "Score",
+        width: 120,
+        type: "number",
+        sortable: true,
+        valueGetter: ({ row }) => Number(row.score),
+      },
+    ];
+    const data = Array.from({ length: rowCount }, (_, i) => ({
+      id: i,
+      score: ((i * 7919) % rowCount) + 1,
+    }));
+    const tableContainer = document.createElement("div");
+    const table = new SimpleTableVanilla(tableContainer, {
+      columns: headers,
+      rows: data,
+      height: "400px",
+    });
+    table.mount();
+    const wrapper = document.createElement("div");
+    wrapper.style.padding = "2rem";
+    const status = document.createElement("div");
+    status.setAttribute("data-testid", "sort-duration");
+    status.textContent = "not sorted";
+    const btn = document.createElement("button");
+    btn.textContent = "Sort score";
+    btn.setAttribute("data-testid", "sort-score");
+    btn.onclick = async () => {
+      const started = performance.now();
+      await table.getAPI().applySortState({ accessor: "score", direction: "asc" });
+      status.textContent = String(Math.round(performance.now() - started));
+    };
+    wrapper.appendChild(btn);
+    wrapper.appendChild(status);
+    wrapper.appendChild(tableContainer);
+    return wrapper;
+  },
+};
+
 export const MultipleColumnsSorting = {
   render: () => {
     const headers: ColumnDef[] = [

@@ -159,6 +159,10 @@ const sortFlatRows = ({
   const direction = sortColumn.direction;
 
   const accessor = sortColumn.key.accessor;
+  const rowIndexByRow = new Map<Row, number>();
+  rows.forEach((row, index) => {
+    rowIndexByRow.set(row, index);
+  });
 
   return [...rows].sort((a, b) => {
     // Use valueGetter if provided, otherwise use direct accessor
@@ -166,8 +170,8 @@ const sortFlatRows = ({
     let bValue: any;
 
     if (headerObject?.valueGetter) {
-      const rowIndexA = rows.indexOf(a);
-      const rowIndexB = rows.indexOf(b);
+      const rowIndexA = rowIndexByRow.get(a) ?? -1;
+      const rowIndexB = rowIndexByRow.get(b) ?? -1;
       aValue = headerObject.valueGetter({
         accessor,
         row: a,
