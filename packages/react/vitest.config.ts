@@ -91,6 +91,7 @@ export default defineConfig({
       "../core/src/__tests__/keyboardScrollsFocusedCell.test.ts",
       "../core/src/__tests__/customSelectArrowOpens.test.ts",
       "../core/src/__tests__/liveSortUpdateAnimates.test.ts",
+      "../core/src/__tests__/stickyParentResizeWidth.test.ts",
     ],
     // The vanilla core imports a CSS bundle on load. We assert on DOM classes,
     // not computed colors, so CSS processing is unnecessary here.

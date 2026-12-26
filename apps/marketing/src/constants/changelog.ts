@@ -11,6 +11,22 @@ export interface ChangelogEntry {
   }[];
 }
 
+export const v4_3_10: ChangelogEntry = {
+  version: "4.3.10",
+  date: "2026-12-25",
+  title: "Grouped parent rows resize as you drag",
+  description:
+    "When you resize a column in a grouped table, parent rows change width while you drag.",
+  changes: [
+    {
+      type: "bugfix",
+      description:
+        "Parent rows in a grouped table used to wait until you dropped the resize handle. They now follow the drag.",
+      link: "/docs/row-grouping",
+    },
+  ],
+};
+
 export const v4_3_9: ChangelogEntry = {
   version: "4.3.9",
   date: "2026-12-25",
@@ -3333,6 +3349,7 @@ export const v1_4_4: ChangelogEntry = {
 
 // Array of all changelog entries (newest first)
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
+  v4_3_10,
   v4_3_9,
   v4_3_8,
   v4_3_7,

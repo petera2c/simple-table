@@ -155,7 +155,7 @@ export const updateColumnWidthsInDOM = (
   });
 
   // During resize drag, pinned section width is only set on full render. Reuse the same logic as
-  // TableRenderer: recalculateAllSectionWidths then apply to section DOM (header + body).
+  // TableRenderer: recalculateAllSectionWidths then apply to section DOM (header, body, sticky parents).
   // Header sections do not use display:grid (see base.css), so we only need to update width.
   const tableContainer = queryInTable<HTMLDivElement>(tableRoot, ".st-body-container");
   const containerWidth = tableContainer?.clientWidth ?? 0;
@@ -175,14 +175,18 @@ export const updateColumnWidthsInDOM = (
   if (leftWidth > 0) {
     const leftHeaderSection = queryInTable(tableRoot, ".st-header-pinned-left");
     const leftBodySection = queryInTable(tableRoot, ".st-body-pinned-left");
+    const leftStickySection = queryInTable(tableRoot, ".st-sticky-section-left");
     if (leftHeaderSection) leftHeaderSection.style.width = `${leftWidth}px`;
     if (leftBodySection) leftBodySection.style.width = `${leftWidth}px`;
+    if (leftStickySection) leftStickySection.style.width = `${leftWidth}px`;
   }
   if (rightWidth > 0) {
     const rightHeaderSection = queryInTable(tableRoot, ".st-header-pinned-right");
     const rightBodySection = queryInTable(tableRoot, ".st-body-pinned-right");
+    const rightStickySection = queryInTable(tableRoot, ".st-sticky-section-right");
     if (rightHeaderSection) rightHeaderSection.style.width = `${rightWidth}px`;
     if (rightBodySection) rightBodySection.style.width = `${rightWidth}px`;
+    if (rightStickySection) rightStickySection.style.width = `${rightWidth}px`;
   }
 
   const root =
