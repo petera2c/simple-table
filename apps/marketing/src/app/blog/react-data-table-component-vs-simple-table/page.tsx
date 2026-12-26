@@ -910,7 +910,7 @@ export default function ReactDataTableComponentVsSimpleTablePage() {
               <p className="text-gray-700 dark:text-gray-300">
                 If you're evaluating other options, check out our comparisons with{" "}
                 <Link
-                  href="/blog/tanstack-table-vs-simple-table"
+                  href="/blog/tanstack-table-vs-simple-table-headless-batteries-included"
                   className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
                 >
                   TanStack Table

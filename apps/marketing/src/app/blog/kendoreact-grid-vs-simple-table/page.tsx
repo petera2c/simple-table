@@ -752,7 +752,7 @@ export default function KendoReactGridVsSimpleTablePage() {
                 </Link>
                 ,{" "}
                 <Link
-                  href="/blog/ag-grid-pricing-2026"
+                  href="/blog/ag-grid-pricing-license-breakdown-2026"
                   className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
                 >
                   AG Grid pricing
@@ -779,7 +779,7 @@ export default function KendoReactGridVsSimpleTablePage() {
                     → DevExtreme Grid (commercial)
                   </Link>
                   <Link
-                    href="/blog/tanstack-table-vs-simple-table"
+                    href="/blog/tanstack-table-vs-simple-table-headless-batteries-included"
                     className="text-blue-600 dark:text-blue-400 hover:underline"
                   >
                     → TanStack Table (free)

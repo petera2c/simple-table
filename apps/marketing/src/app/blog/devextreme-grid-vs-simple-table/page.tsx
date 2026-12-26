@@ -929,14 +929,14 @@ export default function DevExtremeGridVsSimpleTablePage() {
               <p className="text-gray-700 dark:text-gray-300">
                 For other commercial alternatives, see{" "}
                 <Link
-                  href="/blog/ag-grid-pricing-2026"
+                  href="/blog/ag-grid-pricing-license-breakdown-2026"
                   className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
                 >
                   AG Grid pricing
                 </Link>{" "}
                 or{" "}
                 <Link
-                  href="/blog/handsontable-pricing-2026"
+                  href="/blog/handsontable-pricing-breakdown-2026"
                   className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
                 >
                   Handsontable licensing
@@ -963,7 +963,7 @@ export default function DevExtremeGridVsSimpleTablePage() {
                     → KendoReact Grid (also commercial)
                   </Link>
                   <Link
-                    href="/blog/tanstack-table-vs-simple-table"
+                    href="/blog/tanstack-table-vs-simple-table-headless-batteries-included"
                     className="text-blue-600 dark:text-blue-400 hover:underline"
                   >
                     → TanStack Table (free headless)

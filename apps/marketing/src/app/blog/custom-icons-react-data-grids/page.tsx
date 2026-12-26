@@ -139,7 +139,7 @@ export default function CustomIconsReactGridsPage() {
                     Custom icons can be clearer, more descriptive, or better sized for your context.
                     A well-designed filter icon is instantly recognizable. Combined with{" "}
                     <Link
-                      href="/docs/theming"
+                      href="/docs/themes"
                       className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
                     >
                       custom theming

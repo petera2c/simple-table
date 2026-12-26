@@ -777,7 +777,7 @@ export default function SmartGridVsSimpleTablePage() {
                     → KendoReact Grid ($649/year)
                   </Link>
                   <Link
-                    href="/blog/ag-grid-pricing-2026"
+                    href="/blog/ag-grid-pricing-license-breakdown-2026"
                     className="text-blue-600 dark:text-blue-400 hover:underline"
                   >
                     → AG Grid pricing

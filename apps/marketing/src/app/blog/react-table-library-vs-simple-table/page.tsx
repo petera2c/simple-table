@@ -125,7 +125,7 @@ export default function ReactTableLibraryVsSimpleTablePage() {
                 and enabled via props. No CSS-in-JS dependency required. It's batteries-included
                 rather than headless. If you're comparing headless options,{" "}
                 <Link
-                  href="/blog/tanstack-table-vs-simple-table"
+                  href="/blog/tanstack-table-vs-simple-table-headless-batteries-included"
                   className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
                 >
                   see our TanStack Table comparison
@@ -924,7 +924,7 @@ export default function ReactTableLibraryVsSimpleTablePage() {
               <p className="text-gray-700 dark:text-gray-300">
                 If you're comparing headless options, see our{" "}
                 <Link
-                  href="/blog/tanstack-table-vs-simple-table"
+                  href="/blog/tanstack-table-vs-simple-table-headless-batteries-included"
                   className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
                 >
                   TanStack Table comparison
@@ -952,7 +952,7 @@ export default function ReactTableLibraryVsSimpleTablePage() {
                 </p>
                 <div className="flex gap-4 flex-wrap text-sm">
                   <Link
-                    href="/blog/tanstack-table-vs-simple-table"
+                    href="/blog/tanstack-table-vs-simple-table-headless-batteries-included"
                     className="text-blue-600 dark:text-blue-400 hover:underline"
                   >
                     → TanStack Table vs Simple Table

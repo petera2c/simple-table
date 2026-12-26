@@ -211,13 +211,13 @@ export const tanstackVsSimpleTablePost: BlogPostMetadata = {
 };
 
 export const mitLicensedAccessibilityPost: BlogPostMetadata = {
-  title: "React Table Accessibility & Keyboard Navigation (2026)",
+  title: "React Table Accessibility: Keyboard Navigation Checklist",
   description:
-    "React table accessibility guide: keyboard navigation, screen readers, and WCAG 2.1 across free React data grids including Simple Table and TanStack Table.",
+    "React table accessibility checklist: keyboard navigation, visible focus, and screen reader support, plus how Simple Table, TanStack Table, MUI X, and React Data Grid compare.",
   slug: "free-react-tables-accessibility-keyboard-navigation",
   tags: ["react", "accessibility"],
   createdAt: "2025-11-22",
-  updatedAt: "2026-07-29",
+  updatedAt: "2026-12-25",
 };
 
 export const columnPinningTutorialPost: BlogPostMetadata = {

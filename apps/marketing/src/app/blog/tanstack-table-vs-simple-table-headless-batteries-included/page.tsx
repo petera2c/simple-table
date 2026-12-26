@@ -887,7 +887,7 @@ export function SimpleTableExample({ data, columns }) {
                   </Link>{" "}
                   |{" "}
                   <Link
-                    href="/docs/custom-renderers"
+                    href="/docs/cell-renderer"
                     className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
                   >
                     Custom renderers docs
