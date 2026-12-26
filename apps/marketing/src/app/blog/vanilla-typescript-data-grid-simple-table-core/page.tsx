@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBolt,
@@ -89,7 +90,7 @@ export default function VanillaTypeScriptDataGridPillarPage() {
         },
       ]}
       comparisonHeading="How simple-table-core stacks up against vanilla incumbents"
-      comparisonIntro="Below is how simple-table-core compares with the vanilla JS data grid libraries most teams evaluate. Feature support reflects what's available out-of-the-box at install time."
+      comparisonIntro={<>Below is how simple-table-core compares with the <Link href="/blog/best-javascript-data-grids" className="text-blue-600 dark:text-blue-400 hover:underline">vanilla JS data grid libraries</Link> most teams evaluate. Feature support reflects what's available out-of-the-box at install time.</>}
       competitors={["Tabulator", "Grid.js", "jSpreadsheet (CE)", "Handsontable (CE)"]}
       comparisonRows={[
         {
@@ -192,7 +193,7 @@ export default function VanillaTypeScriptDataGridPillarPage() {
         "Better still, simple-table-core is the engine behind every framework adapter Simple Table publishes. If you later ship a React, Vue, Angular, Svelte, or Solid version of the same UI, the data, headers, and behavior carry over—no rewrite, no second mental model.",
       ]}
       relatedBlogs={[
-        { slug: "angular-data-grid-simple-table", title: "Angular data grid: Simple Table for standalone components" },
+        { slug: "best-angular-data-grids-2026", title: "Best Angular data grids in 2026" },
         { slug: "vue-nuxt-data-grid-simple-table", title: "Vue 3 & Nuxt data grid: Simple Table setup" },
         { slug: "sveltekit-data-table-simple-table", title: "Svelte & SvelteKit data table: Simple Table" },
         { slug: "solidjs-data-grid-simple-table", title: "Solid.js data grid: Simple Table with signals" },

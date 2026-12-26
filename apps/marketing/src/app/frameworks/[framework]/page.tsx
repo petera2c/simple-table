@@ -88,7 +88,9 @@ export default async function FrameworkHubDetailPage({ params }: PageProps) {
   const fw = FRAMEWORK_HUB_BY_ID[raw];
   const installCmd = `npm install ${fw.installPackages}`;
   const stackBlitzQuickStartUrl = getStackBlitzUrl("quick-start", raw as Framework);
-  const pillarSlug = FRAMEWORK_HUB_PILLAR_BLOG_SLUG[raw];
+  // The Angular hub points its pillar links at the canonical best-Angular-data-grids guide.
+  const pillarSlug =
+    raw === "angular" ? "best-angular-data-grids-2026" : FRAMEWORK_HUB_PILLAR_BLOG_SLUG[raw];
   const pillarHref = `/blog/${pillarSlug}`;
   const faqItems = getFrameworkHubFaqItems(raw);
   const why = getFrameworkHubWhyParagraph(raw);
@@ -198,7 +200,20 @@ export default async function FrameworkHubDetailPage({ params }: PageProps) {
               Simple Table vs other {fw.label} data grids
             </h2>
             <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-              {elevatorPitch}
+              {raw === "react" ? (
+                <>
+                  A React data grid that ships virtualization, pinning, grouping, and inline editing free for everyone (MIT), with no{" "}
+                  <Link
+                    href="/blog/ag-grid-pricing-license-breakdown-2026"
+                    className="text-blue-600 dark:text-blue-400 font-medium hover:underline"
+                  >
+                    AG Grid Enterprise license
+                  </Link>
+                  , no TanStack-style headless wiring.
+                </>
+              ) : (
+                elevatorPitch
+              )}
             </p>
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
               If you have evaluated any of the libraries below, Simple Table is a drop-in

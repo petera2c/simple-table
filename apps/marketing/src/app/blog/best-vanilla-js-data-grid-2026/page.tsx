@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import CompetitorBlogLayout from "@/components/blog/CompetitorBlogLayout";
 import { SEO_STRINGS } from "@/constants/strings/seo";
 import { bestVanillaJsDataGridPost } from "@/constants/blogPosts";
@@ -109,7 +110,7 @@ export default function Page() {
         { question: "Which has the smallest bundle?", answer: "In our December 2026 test build (gzipped JS): Grid.js about 17 kB for read-first tables; Tabulator about 106 kB and simple-table-core about 114 kB for full data grids; Handsontable about 730 kB with all modules, for spreadsheet-style apps." },
       ]}
       conclusionParagraphs={[
-        "Vanilla JS data grids are well-defined: data grid (Tabulator, simple-table-core), spreadsheet (Handsontable, Jspreadsheet), or read-first table (Grid.js). For most TypeScript-first data grid use cases, simple-table-core is the right pick.",
+        <>Vanilla <Link href="/blog/best-javascript-data-grids" className="text-blue-600 dark:text-blue-400 hover:underline">JS data grids</Link> are well-defined: data grid (Tabulator, simple-table-core), spreadsheet (Handsontable, Jspreadsheet), or read-first table (Grid.js). For most TypeScript-first data grid use cases, simple-table-core is the right pick.</>,
         "All MIT options are free for commercial use. Watch Handsontable's non-commercial license carefully if you're building anything for-profit.",
       ]}
       relatedLinks={[

@@ -7,7 +7,9 @@ export type FrameworkHubFaqItem = { question: string; answer: string };
 const SITE = SEO_STRINGS.site.url;
 
 export function getFrameworkHubFaqItems(id: HubFrameworkId): FrameworkHubFaqItem[] {
-  const pillarUrl = `${SITE}/blog/${FRAMEWORK_HUB_PILLAR_BLOG_SLUG[id]}`;
+  const pillarSlug =
+    id === "angular" ? "best-angular-data-grids-2026" : FRAMEWORK_HUB_PILLAR_BLOG_SLUG[id];
+  const pillarUrl = `${SITE}/blog/${pillarSlug}`;
 
   const common: FrameworkHubFaqItem[] = [
     {

@@ -333,7 +333,7 @@ exportCsv() {
         { href: "/comparisons/simple-table-vs-ag-grid-angular", label: "Comparison: Simple Table vs AG Grid Angular" },
         { href: "/migrations/from-ag-grid", label: "Migration guide: from AG Grid React" },
         { href: "/blog/react-data-grid-bundle-size-comparison", label: "Bundle size comparison" },
-        { href: "/blog/angular-data-grid-simple-table", label: "Pillar guide: the best free Angular data grid in 2026" },
+        { href: "/blog/best-angular-data-grids-2026", label: "Pillar guide: the best free Angular data grid in 2026" },
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}
     />

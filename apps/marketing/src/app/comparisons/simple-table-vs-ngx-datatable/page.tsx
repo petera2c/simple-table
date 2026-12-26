@@ -156,7 +156,7 @@ export default function SimpleTableVsNgxDatatablePage() {
         </>
       }
       relatedLinks={[
-        { href: "/blog/angular-data-grid-simple-table", label: "Pillar guide: the best free Angular data grid in 2026" },
+        { href: "/blog/best-angular-data-grids-2026", label: "Pillar guide: the best free Angular data grid in 2026" },
         { href: "/comparisons/simple-table-vs-ag-grid-angular", label: "Simple Table vs AG Grid Angular" },
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}

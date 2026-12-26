@@ -78,7 +78,7 @@ export default function Page() {
         "Cap the number of pinned columns and disable pinning on small viewports to keep the scrolling area usable.",
       ]}
       relatedLinks={[
-        { href: "/blog/angular-data-grid-simple-table", label: "Pillar guide: best free Angular data grid in 2026" },
+        { href: "/blog/best-angular-data-grids-2026", label: "Pillar guide: best free Angular data grid in 2026" },
         { href: "/docs/column-pinning", label: "Column pinning documentation" },
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}

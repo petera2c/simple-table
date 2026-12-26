@@ -289,7 +289,7 @@ export default function PerformanceDemo() {
                 • Consider server-side operations (sorting, filtering) for datasets over 100,000
                 rows
               </li>
-              <li>• Implement lazy loading for your data to improve initial page load time</li>
+              <li>• Implement <Link href="/blog/react-table-infinite-scroll" className="text-blue-600 dark:text-blue-400 hover:underline">lazy loading</Link> for your data to improve initial page load time</li>
             </ul>
           </div>
         </section>

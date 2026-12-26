@@ -85,7 +85,7 @@ export default function Page() {
         "If you're greenfield on Angular 17+ and want resize, pinning, virtualization, grouping, and editing in one MIT-licensed package, Simple Table for Angular is the focused pick.",
       ]}
       relatedLinks={[
-        { href: "/blog/angular-data-grid-simple-table", label: "Pillar guide: best free Angular data grid in 2026" },
+        { href: "/blog/best-angular-data-grids-2026", label: "Pillar guide: best free Angular data grid in 2026" },
         { href: "/docs/column-resizing", label: "Column resizing documentation" },
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}

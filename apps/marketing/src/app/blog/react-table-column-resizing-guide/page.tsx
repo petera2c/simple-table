@@ -1110,7 +1110,7 @@ export default function AGGridResizableTable({ data }) {
                     Accessibility
                   </h3>
                   <p className="text-sm text-gray-700 dark:text-gray-300">
-                    Ensure resize handles are keyboard accessible. Users should be able to resize
+                    Ensure resize handles are <Link href="/blog/free-react-tables-accessibility-keyboard-navigation" className="text-blue-600 dark:text-blue-400 hover:underline">keyboard accessible</Link>. Users should be able to resize
                     columns using arrow keys, not just mouse/touch.
                   </p>
                 </div>

@@ -91,7 +91,7 @@ import "@simple-table/angular/styles.css";`,
       ]}
       relatedLinks={[
         { href: "/comparisons/simple-table-vs-ngx-datatable", label: "Comparison: Simple Table vs ngx-datatable" },
-        { href: "/blog/angular-data-grid-simple-table", label: "Pillar guide: the best free Angular data grid in 2026" },
+        { href: "/blog/best-angular-data-grids-2026", label: "Pillar guide: the best free Angular data grid in 2026" },
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}
     />

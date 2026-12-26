@@ -78,7 +78,7 @@ export default function Page() {
         "Always set the right column type so type-aware predicates work, debounce on large datasets, and consider server-side filtering for 100k+ rows.",
       ]}
       relatedLinks={[
-        { href: "/blog/angular-data-grid-simple-table", label: "Pillar guide: best free Angular data grid in 2026" },
+        { href: "/blog/best-angular-data-grids-2026", label: "Pillar guide: best free Angular data grid in 2026" },
         { href: "/docs/column-filtering", label: "Column filtering documentation" },
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}

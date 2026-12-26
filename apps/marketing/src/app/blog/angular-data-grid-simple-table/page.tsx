@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBolt,
@@ -143,7 +144,7 @@ export default function AngularDataGridPillarPage() {
           ],
         },
       ]}
-      comparisonSummary="Simple Table is the only Angular data grid that ships virtualization, pinning, grouping, and inline editing without a paid tier. ngx-datatable and Angular Material are free but stop at basic table primitives; AG Grid puts everything advanced behind Enterprise; PrimeNG is closest, but you take on the entire PrimeNG surface area."
+      comparisonSummary={<>Simple Table is the only <Link href="/blog/best-angular-data-grids-2026" className="text-blue-600 dark:text-blue-400 hover:underline">Angular data grid</Link> that ships virtualization, pinning, grouping, and inline editing without a paid tier. ngx-datatable and Angular Material are free but stop at basic table primitives; AG Grid puts everything advanced behind Enterprise; PrimeNG is closest, but you take on the entire PrimeNG surface area.</>}
       performance={{
         heading: "Performance built for Angular dashboards",
         intro: "Internal benchmarks rendering 100,000 rows and 30 columns in a standalone Angular 18 app on a mid-range laptop:",

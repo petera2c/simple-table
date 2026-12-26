@@ -114,7 +114,7 @@ export default function Page() {
       ]}
       relatedLinks={[
         { href: "/comparisons/simple-table-vs-primeng-table", label: "Detailed comparison: Simple Table vs PrimeNG Table" },
-        { href: "/blog/angular-data-grid-simple-table", label: "Pillar guide: the best free Angular data grid in 2026" },
+        { href: "/blog/best-angular-data-grids-2026", label: "Pillar guide: the best free Angular data grid in 2026" },
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}
       ctaTitle="Drop the PrimeNG runtime, keep the data grid"

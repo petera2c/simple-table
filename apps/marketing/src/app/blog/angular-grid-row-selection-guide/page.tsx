@@ -78,7 +78,7 @@ export default function Page() {
         "Always key selection by stable identifier and provide proper touch targets. Combine with virtualization and pinning if you're working with large datasets.",
       ]}
       relatedLinks={[
-        { href: "/blog/angular-data-grid-simple-table", label: "Pillar guide: best free Angular data grid in 2026" },
+        { href: "/blog/best-angular-data-grids-2026", label: "Pillar guide: best free Angular data grid in 2026" },
         { href: "/docs/row-selection", label: "Row selection documentation" },
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}

@@ -192,7 +192,7 @@ export default function VueNuxtDataGridPillarPage() {
         "Simple Table for Vue ships as a single component, integrates cleanly with Composition API and <script setup>, supports TypeScript strict mode, and shares its core with five other framework adapters—so a Vue + React team keeps a single grid mental model across both stacks.",
       ]}
       relatedBlogs={[
-        { slug: "angular-data-grid-simple-table", title: "Angular data grid: Simple Table for standalone components" },
+        { slug: "best-angular-data-grids-2026", title: "Best Angular data grids in 2026" },
         { slug: "sveltekit-data-table-simple-table", title: "Svelte & SvelteKit data table: Simple Table" },
         { slug: "vanilla-typescript-data-grid-simple-table-core", title: "Vanilla TypeScript data grid with simple-table-core" },
         { slug: "tanstack-table-vs-simple-table-headless-batteries-included", title: "Headless vs batteries-included: TanStack Table vs Simple Table" },

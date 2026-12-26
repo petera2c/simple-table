@@ -78,7 +78,7 @@ export default function Page() {
         "If you need hierarchical data alongside virtualization and pinning, Simple Table for Angular is the focused MIT-licensed pick.",
       ]}
       relatedLinks={[
-        { href: "/blog/angular-data-grid-simple-table", label: "Pillar guide: best free Angular data grid in 2026" },
+        { href: "/blog/best-angular-data-grids-2026", label: "Pillar guide: best free Angular data grid in 2026" },
         { href: "/docs/nested-tables", label: "Nested / tree data documentation" },
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}

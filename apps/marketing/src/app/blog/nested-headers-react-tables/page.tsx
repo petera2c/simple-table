@@ -133,7 +133,7 @@ export default function NestedHeadersReactTablesPage() {
 
             <div className="prose prose-gray dark:prose-invert max-w-none">
               <p className="mb-4 text-gray-700 dark:text-gray-300">
-                Most React table libraries make implementing nested headers unnecessarily
+                Most <Link href="/blog/best-react-table-libraries-2026" className="text-blue-600 dark:text-blue-400 hover:underline">React table libraries</Link> make implementing nested headers unnecessarily
                 complicated. You often need to:
               </p>
 

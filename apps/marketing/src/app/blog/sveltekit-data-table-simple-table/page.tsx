@@ -193,7 +193,7 @@ export default function SvelteKitDataTablePillarPage() {
       ]}
       relatedBlogs={[
         { slug: "vue-nuxt-data-grid-simple-table", title: "Vue 3 & Nuxt data grid: Simple Table setup" },
-        { slug: "angular-data-grid-simple-table", title: "Angular data grid: Simple Table for standalone components" },
+        { slug: "best-angular-data-grids-2026", title: "Best Angular data grids in 2026" },
         { slug: "solidjs-data-grid-simple-table", title: "Solid.js data grid: Simple Table with signals" },
         { slug: "vanilla-typescript-data-grid-simple-table-core", title: "Vanilla TypeScript data grid with simple-table-core" },
         { slug: "tanstack-table-vs-simple-table-headless-batteries-included", title: "Headless vs batteries-included: TanStack Table vs Simple Table" },

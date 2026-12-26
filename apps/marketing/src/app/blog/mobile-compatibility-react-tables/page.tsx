@@ -126,7 +126,7 @@ export default function MobileCompatibilityReactTablesPage() {
             </h3>
 
             <p className="mb-6 text-gray-700 dark:text-gray-300">
-              Most React table libraries were designed for desktop-first experiences. Here are the
+              Most <Link href="/blog/best-react-table-libraries-2026" className="text-blue-600 dark:text-blue-400 hover:underline">React table libraries</Link> were designed for desktop-first experiences. Here are the
               common pain points that make them frustrating on mobile:
             </p>
 

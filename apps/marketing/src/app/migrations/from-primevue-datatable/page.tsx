@@ -90,6 +90,7 @@ import "@simple-table/vue/styles.css";`,
       ]}
       relatedLinks={[
         { href: "/comparisons/simple-table-vs-primevue-datatable", label: "Comparison: Simple Table vs PrimeVue DataTable" },
+        { href: "/blog/simple-table-vs-primevue-datatable", label: "PrimeVue DataTable alternative: free MIT Vue data grid" },
         { href: "/blog/vue-nuxt-data-grid-simple-table", label: "Pillar guide: the best free Vue / Nuxt data grid in 2026" },
         { href: "/frameworks/vue", label: "Vue integration hub" },
       ]}

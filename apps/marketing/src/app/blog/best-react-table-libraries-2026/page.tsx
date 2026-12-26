@@ -1217,7 +1217,7 @@ function ProductTable() {
                       className="text-green-500 mt-1 shrink-0"
                     />
                     <span>
-                      <strong>Infinite scroll:</strong> Efficient windowing for long feeds.
+                      <strong><Link href="/blog/react-table-infinite-scroll" className="text-blue-600 dark:text-blue-400 hover:underline">Infinite scroll</Link>:</strong> Efficient windowing for long feeds.
                     </span>
                   </li>
                   <li className="flex items-start gap-2">

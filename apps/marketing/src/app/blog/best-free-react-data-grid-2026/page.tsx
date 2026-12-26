@@ -164,7 +164,7 @@ export default function BestFreeReactDataGrid2026Page() {
                   </h4>
                 </div>
                 <p className="text-gray-700 dark:text-gray-300">
-                  Handles 1,000,000+ rows with virtual scrolling, optimized rendering, and minimal
+                  Handles 1,000,000+ rows with <Link href="/blog/virtual-scrolling-implementation" className="text-blue-600 dark:text-blue-400 hover:underline">virtual scrolling</Link>, optimized rendering, and minimal
                   memory footprint. At {SIMPLE_TABLE_INFO.bundleSizeMinGzip} in our React test build, it
                   is about half the size of AG Grid Community while covering most of the same features.
                 </p>

@@ -115,7 +115,7 @@ export default function Page() {
         "The math gets compelling fast: a 10-engineer team saves $6k+/year in licenses while shipping an MIT-licensed grid. Pick the choice that fits your support and budget posture.",
       ]}
       relatedLinks={[
-        { href: "/blog/angular-data-grid-simple-table", label: "Pillar guide: the best free Angular data grid in 2026" },
+        { href: "/blog/best-angular-data-grids-2026", label: "Pillar guide: the best free Angular data grid in 2026" },
         { href: "/blog/ag-grid-alternatives-free-angular-data-grids-2026", label: "Best free Angular data grids in 2026" },
         { href: "/frameworks/angular", label: "Angular integration hub" },
       ]}

@@ -211,7 +211,7 @@ export default function ReactPivotTablePage() {
                 </code>{" "}
                 becomes a West row with a Q1 sales cell. Multiple source rows that share the same
                 dimensions collapse into one aggregated cell—classic spreadsheet-style pivoting
-                inside your React data grid.
+                inside your <Link href="/blog/best-javascript-data-grids" className="text-blue-600 dark:text-blue-400 hover:underline">React data grid</Link>.
               </p>
 
               <div className="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-400 dark:border-blue-700 p-4 rounded-lg">
@@ -320,7 +320,7 @@ export default function ReactPivotTablePage() {
               <p className="mb-4 text-gray-700 dark:text-gray-300">
                 That gives teams a practical{" "}
                 <strong>AG Grid pivot alternative</strong>: matrix pivoting and an in-table Pivot
-                Panel without AG Grid Enterprise pricing.
+                Panel without <Link href="/blog/ag-grid-pricing-license-breakdown-2026" className="text-blue-600 dark:text-blue-400 hover:underline">AG Grid Enterprise pricing</Link>.
               </p>
 
               <CodeBlock

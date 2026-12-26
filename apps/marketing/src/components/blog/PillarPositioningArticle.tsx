@@ -95,12 +95,12 @@ export interface PillarPositioningArticleProps {
 
   /** Headline above the comparison table. */
   comparisonHeading: string;
-  comparisonIntro: string;
+  comparisonIntro: ReactNode;
   /** Display names for the 2-4 stack-native incumbents you compare with. */
   competitors: string[];
   comparisonRows: ComparisonRow[];
   /** Closing summary inside the green/blue callout below the table. */
-  comparisonSummary: string;
+  comparisonSummary: ReactNode;
 
   /** Optional performance section. Omit to skip. */
   performance?: {
