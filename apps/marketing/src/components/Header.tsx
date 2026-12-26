@@ -364,7 +364,7 @@ const Header = () => {
     { href: "/docs/quick-start", label: "Documentation", useActivePath: true },
     { href: getDefaultExampleUrl(theme), label: "Examples", useActivePath: true },
     { href: "/theme-builder", label: "Theme Builder" },
-    { href: "/pricing", label: "Support" },
+    { href: "/pricing", label: "Plans" },
     { href: "/blog", label: "Blog" },
     { href: "/changelog", label: "Changelog" },
   ];
