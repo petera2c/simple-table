@@ -385,9 +385,9 @@ export class AnimationCoordinator {
     return this.inFlight.has(cellId);
   }
 
-  /** True while any sort slide, retained cell, or column-reorder slide is running. */
+  /** True while a sort invert is waiting to slide, a slide is running, or a column-reorder slide is running. */
   hasInFlight(): boolean {
-    return this.inFlight.size > 0 || this.cellSlideAnimator.hasInFlight();
+    return this.inFlight.size > 0 || this.scheduledFlip !== null || this.cellSlideAnimator.hasInFlight();
   }
 
   getDuration(): number {

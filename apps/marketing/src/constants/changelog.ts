@@ -11,6 +11,22 @@ export interface ChangelogEntry {
   }[];
 }
 
+export const v4_3_9: ChangelogEntry = {
+  version: "4.3.9",
+  date: "2026-12-25",
+  title: "Live sort keeps sliding",
+  description:
+    "When a sorted table gets rapid live updates, rows keep sliding into place instead of jumping.",
+  changes: [
+    {
+      type: "bugfix",
+      description:
+        "Fast live updates no longer skip the slide. Rows move to their new place.",
+      link: "/docs/live-updates",
+    },
+  ],
+};
+
 export const v4_3_8: ChangelogEntry = {
   version: "4.3.8",
   date: "2026-12-25",
@@ -3317,6 +3333,7 @@ export const v1_4_4: ChangelogEntry = {
 
 // Array of all changelog entries (newest first)
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
+  v4_3_9,
   v4_3_8,
   v4_3_7,
   v4_3_6,
