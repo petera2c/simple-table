@@ -2,23 +2,17 @@
 
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDownload, faCode } from "@fortawesome/free-solid-svg-icons";
-import { Button } from "antd";
+import { faDownload } from "@fortawesome/free-solid-svg-icons";
 import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useFramework, FRAMEWORK_LABELS } from "@/providers/FrameworkProvider";
 import InstallCommandBox from "@/components/InstallCommandBox";
 import { FRAMEWORK_INSTALL_COMMANDS } from "@/constants/strings/technical";
 
 export default function InstallationSection() {
-  const router = useRouter();
   const { framework } = useFramework();
   const commands = FRAMEWORK_INSTALL_COMMANDS[framework];
   const label = FRAMEWORK_LABELS[framework];
-
-  const handleDocumentationClick = () => {
-    router.push("/docs/installation");
-  };
 
   return (
     <motion.section
@@ -58,14 +52,12 @@ export default function InstallationSection() {
         </div>
 
         <div className="text-center">
-          <Button
-            type="primary"
-            size="large"
-            onClick={handleDocumentationClick}
+          <Link
+            href="/docs/quick-start"
+            className="text-sm font-medium text-accent hover:underline"
           >
-            <FontAwesomeIcon icon={faCode} className="mr-2" />
-            View Installation Guide
-          </Button>
+            Quick Start
+          </Link>
         </div>
       </div>
     </motion.section>

@@ -21,11 +21,11 @@ export default function CaseStudySection() {
       transition={{ duration: 0.6 }}
       viewport={{ once: true }}
     >
-      {/* Mobile/tablet only — desktop hero already has Trusted by + ChartMetric */}
+      {/* Mobile/tablet only. Desktop hero already shows the ChartMetric logo. */}
       <div className="lg:hidden">
         <div className="text-center mb-4">
           <h3 className="text-sm font-semibold text-muted uppercase tracking-wider">
-            Trusted by teams at
+            In production at
           </h3>
         </div>
         <div className="flex justify-center mb-8">
@@ -78,6 +78,9 @@ export default function CaseStudySection() {
             <footer className="text-muted">
               <div className="font-semibold">ChartMetric</div>
               <div className="text-sm">Music Analytics Platform</div>
+              <div className="text-sm mt-2">
+                Chose Simple Table after evaluating AG Grid, TanStack Table, and MUI Data Grid.
+              </div>
             </footer>
           </blockquote>
 

@@ -4,13 +4,9 @@ import { Button, Tooltip } from "antd";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import PageWrapper from "@/components/PageWrapper";
 import {
-  faArrowRight,
-  faBookOpen,
   faBox,
   faCode,
   faStar,
-  faCopy,
-  faCheck,
 } from "@fortawesome/free-solid-svg-icons";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { motion } from "framer-motion";
@@ -31,8 +27,11 @@ import { useFramework, FRAMEWORKS, FRAMEWORK_LABELS } from "@/providers/Framewor
 import { getStackBlitzUrl } from "@/utils/getStackBlitzUrl";
 import FrameworkIcon from "@/components/FrameworkIcon";
 import { mapWebsiteThemeToTableTheme } from "@/utils/themeMapper";
-import { trackCtaClick, trackCopyAiSetupPrompt } from "@/lib/analytics";
-import { getAiSetupPrompt } from "@/constants/aiTablePrompt";
+import { trackCtaClick } from "@/lib/analytics";
+import InstallCommandBox from "@/components/InstallCommandBox";
+import { FRAMEWORK_INSTALL_COMMANDS } from "@/constants/strings/technical";
+import { SIMPLE_TABLE_SIZES } from "@/constants/packageInfo";
+import InstallationSection from "@/components/sections/InstallationSection";
 
 // Dynamically import heavy components that are below the fold or conditional.
 // `loading` is required with `ssr: true` so Next wraps React.lazy in Suspense;
@@ -43,10 +42,6 @@ const FeaturesSection = dynamic(() => import("@/components/sections/FeaturesSect
   loading: () => null,
 });
 const ProductionSection = dynamic(() => import("@/components/sections/ProductionSection"), {
-  ssr: true,
-  loading: () => null,
-});
-const InstallationSection = dynamic(() => import("@/components/sections/InstallationSection"), {
   ssr: true,
   loading: () => null,
 });
@@ -67,22 +62,19 @@ const CaseStudySection = dynamic(() => import("@/components/sections/CaseStudySe
   loading: () => null,
 });
 
-/** Bottom-left proof metrics (social-proof KPIs). Desktop hero only. */
-const HERO_METRICS = [
-  {
-    value: "$19,000 saved",
-    label: "By ChartMetric (~95%)",
-    href: "/case-studies/chartmetric" as const,
-  },
-  {
-    value: "30+",
-    label: "Features included",
-  },
-  {
-    value: "24/7",
-    label: "Real-person support",
-  },
-] as const;
+const HERO_HEADLINE = "Full data grid. MIT license. No license key.";
+const HERO_SUBHEAD =
+  "A data grid for React, Vue, Angular, Svelte, Solid, and vanilla JS. Sorting, pinning, grouping, and editing are included.";
+const HERO_PROOF = "No license key. Commercial use included.";
+
+const FRAMEWORK_BUNDLE_SIZE = {
+  react: SIMPLE_TABLE_SIZES.react,
+  vue: SIMPLE_TABLE_SIZES.vue,
+  angular: SIMPLE_TABLE_SIZES.angular,
+  svelte: SIMPLE_TABLE_SIZES.svelte,
+  solid: SIMPLE_TABLE_SIZES.solid,
+  vanilla: SIMPLE_TABLE_SIZES.core,
+} as const;
 
 export default function HomeContent() {
   const router = useRouter();
@@ -91,8 +83,19 @@ export default function HomeContent() {
   const [iconLibrary, setIconLibrary] = useState<IconLibrary>("default");
   const [selectedTheme, setSelectedTheme] = useState<Theme>();
   const [isCodeVisible, setIsCodeVisible] = useState(false);
-  const [promptCopied, setPromptCopied] = useState(false);
   const { framework, setFramework } = useFramework();
+  const installCommand = FRAMEWORK_INSTALL_COMMANDS[framework].npm;
+  const bundleSize = FRAMEWORK_BUNDLE_SIZE[framework];
+  const heroMetrics = [
+    {
+      value: "$0",
+      label: "Library, MIT license",
+    },
+    {
+      value: bundleSize,
+      label: "Gzipped JS in our test build",
+    },
+  ];
   const tableIcons = getTableIcons(iconLibrary);
   const isDesktopHero = useMinWidth(1024);
   const [heroReady, setHeroReady] = useState(false);
@@ -103,26 +106,23 @@ export default function HomeContent() {
   // Map theme: if user selected a theme, use it; otherwise use modern version of website theme
   const tableTheme = selectedTheme ? selectedTheme : mapWebsiteThemeToTableTheme(theme);
 
-  const handleDocumentationClick = () => {
+  const handleQuickStartClick = () => {
     trackCtaClick({
       cta_id: "homepage_docs",
-      cta_text: "Go to docs",
+      cta_text: "Quick Start",
       destination: "/docs/quick-start",
       location: "homepage_hero",
     });
-    router.push("/docs/quick-start");
   };
 
-  const handleCopyPromptClick = () => {
-    const prompt = getAiSetupPrompt(framework);
-    navigator.clipboard.writeText(prompt).then(() => {
-      trackCopyAiSetupPrompt({
-        framework,
-        location: "homepage_hero",
-      });
-      setPromptCopied(true);
-      setTimeout(() => setPromptCopied(false), 2000);
+  const handleDocumentationClick = () => {
+    trackCtaClick({
+      cta_id: "homepage_docs",
+      cta_text: "View Full Documentation",
+      destination: "/docs/quick-start",
+      location: "homepage_features",
     });
+    router.push("/docs/quick-start");
   };
 
   return (
@@ -163,44 +163,38 @@ export default function HomeContent() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.05 }}
             >
-              A better way to show data
+              {HERO_HEADLINE}
             </motion.h1>
 
-            <motion.ul
-              className="text-lg md:text-xl text-muted mb-8 max-w-3xl mx-auto pl-4"
+            <motion.p
+              className="text-lg md:text-xl text-muted mb-8 max-w-3xl mx-auto"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.4, delay: 0.1 }}
             >
-              <li className="list-disc text-left">Lightweight</li>
-              <li className="list-disc text-left">Free and MIT licensed</li>
-              <li className="list-disc text-left">Real-person support</li>
-              <li className="list-disc text-left">Multi framework support React, Angular, Vue, Svelte, Solid, and vanilla JS.</li>
-            </motion.ul>
+              {HERO_SUBHEAD}
+            </motion.p>
 
             <motion.div
-              className="flex flex-col sm:flex-row justify-center gap-4"
+              className="flex flex-col items-center gap-4"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.15 }}
             >
-              <Button
-                icon={<FontAwesomeIcon icon={faBookOpen} />}
-                onClick={handleDocumentationClick}
-                size="large"
-                type="primary"
+              <InstallCommandBox
+                command={installCommand}
+                framework={framework}
+                analyticsLocation="homepage_hero"
+                className="w-full max-w-xl"
+              />
+              <Link
+                href="/docs/quick-start"
+                onClick={handleQuickStartClick}
+                className="text-sm font-medium text-accent hover:underline"
               >
-                Go to docs
-                <FontAwesomeIcon icon={faArrowRight} className="ml-2" />
-              </Button>
-
-              <Button
-                size="large"
-                icon={<FontAwesomeIcon icon={promptCopied ? faCheck : faCopy} />}
-                onClick={handleCopyPromptClick}
-              >
-                {promptCopied ? "Copied!" : "Copy AI prompt"}
-              </Button>
+                Quick Start
+              </Link>
+              <p className="text-sm text-muted">{HERO_PROOF}</p>
             </motion.div>
           </motion.div>
         </section>
@@ -312,51 +306,42 @@ export default function HomeContent() {
                 transition={{ duration: 0.4 }}
               >
                 <motion.h1
-                  className="text-4xl 2xl:text-6xl font-bold text-ink leading-[1.12] 2xl:leading-[1.1] tracking-tight mb-6 2xl:mb-10"
+                  className="text-3xl xl:text-4xl 2xl:text-5xl font-bold text-ink leading-[1.12] 2xl:leading-[1.1] tracking-tight mb-6"
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.05 }}
                 >
-                  A better way to show data
+                  {HERO_HEADLINE}
                 </motion.h1>
 
-                <div className="flex flex-col gap-3 2xl:gap-4 mb-10 2xl:mb-14 max-w-md 2xl:max-w-lg">
-                  <motion.ul
-                    className="text-base 2xl:text-lg text-muted leading-[1.65] 2xl:leading-[1.7] pl-4"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.4, delay: 0.1 }}
-                  >
-                      <li className="list-disc">Lightweight</li>
-                      <li className="list-disc">Free and MIT licensed</li>
-                      <li className="list-disc">Real-person support</li>
-                      <li className="list-disc">Multi framework support React, Angular, Vue, Svelte, Solid, and vanilla JS.</li>
-                  </motion.ul>
-                </div>
+                <motion.p
+                  className="text-base 2xl:text-lg text-muted leading-[1.65] 2xl:leading-[1.7] mb-8 max-w-md 2xl:max-w-lg"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.4, delay: 0.1 }}
+                >
+                  {HERO_SUBHEAD}
+                </motion.p>
 
                 <motion.div
-                  className="flex flex-row gap-3"
+                  className="flex flex-col gap-3 max-w-md 2xl:max-w-lg"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.15 }}
                 >
-                  <Button
-                    icon={<FontAwesomeIcon icon={faBookOpen} />}
-                    onClick={handleDocumentationClick}
-                    size="large"
-                    type="primary"
+                  <InstallCommandBox
+                    command={installCommand}
+                    framework={framework}
+                    analyticsLocation="homepage_hero"
+                  />
+                  <Link
+                    href="/docs/quick-start"
+                    onClick={handleQuickStartClick}
+                    className="text-sm font-medium text-accent hover:underline"
                   >
-                    Go to docs
-                    <FontAwesomeIcon icon={faArrowRight} className="ml-2" />
-                  </Button>
-
-                  <Button
-                    size="large"
-                    icon={<FontAwesomeIcon icon={promptCopied ? faCheck : faCopy} />}
-                    onClick={handleCopyPromptClick}
-                  >
-                    {promptCopied ? "Copied!" : "Copy AI prompt"}
-                  </Button>
+                    Quick Start
+                  </Link>
+                  <p className="text-sm text-muted">{HERO_PROOF}</p>
                 </motion.div>
               </motion.div>
 
@@ -386,38 +371,22 @@ export default function HomeContent() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.2 }}
             >
-              <div className="grid grid-cols-[250px_1fr_1fr] gap-8">
-                {HERO_METRICS.map((metric) => {
-                  const content = (
-                    <>
-                      <div className="text-3xl xl:text-4xl font-bold text-ink tracking-tight whitespace-nowrap">
-                        {metric.value}
-                      </div>
-                      <div className="mt-1.5 text-xs font-medium text-muted">
-                        {metric.label}
-                      </div>
-                    </>
-                  );
-
-                  if ("href" in metric && metric.href) {
-                    return (
-                      <Link
-                        key={metric.value}
-                        href={metric.href}
-                        className="hover:opacity-80 transition-opacity"
-                      >
-                        {content}
-                      </Link>
-                    );
-                  }
-
-                  return <div key={metric.value}>{content}</div>;
-                })}
+              <div className="grid grid-cols-2 gap-8">
+                {heroMetrics.map((metric) => (
+                  <div key={metric.value}>
+                    <div className="text-3xl xl:text-4xl font-bold text-ink tracking-tight whitespace-nowrap">
+                      {metric.value}
+                    </div>
+                    <div className="mt-1.5 text-xs font-medium text-muted">
+                      {metric.label}
+                    </div>
+                  </div>
+                ))}
               </div>
 
               <div className="justify-self-end">
                 <div className="text-[11px] font-medium text-muted mb-3">
-                  Trusted by
+                  In production at
                 </div>
                 <Link
                   href="/case-studies/chartmetric"
@@ -448,6 +417,8 @@ export default function HomeContent() {
 
       {/* Shared below-hero content (single mount) */}
       <div className="relative site-shell pb-12">
+        <InstallationSection />
+
         <CaseStudySection />
 
         <FeaturesSection />
@@ -472,7 +443,6 @@ export default function HomeContent() {
         </motion.section>
 
         <ProductionSection />
-        <InstallationSection />
         <ComparisonsSection />
         <BookACallSection />
         <FAQSection />
