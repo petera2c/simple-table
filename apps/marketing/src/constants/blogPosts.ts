@@ -1042,7 +1042,18 @@ export const bestJavascriptDataGridsPost: BlogPostMetadata = {
   updatedAt: "2026-12-14",
 };
 
+export const agGridLicenseCostCalculatorPost: BlogPostMetadata = {
+  title: "AG Grid License Cost Calculator (2026)",
+  description:
+    "Estimate AG Grid Enterprise cost by team size. $999 per developer at list price, $1,498 with AG Charts. Customer-facing apps and teams over 10 are quoted by sales.",
+  slug: "ag-grid-license-cost-calculator",
+  tags: ["ag-grid", "pricing", "comparison"],
+  createdAt: "2026-12-28",
+  updatedAt: "2026-12-28",
+};
+
 export const BLOG_POSTS: BlogPostMetadata[] = [
+  agGridLicenseCostCalculatorPost,
   bestJavascriptDataGridsPost,
   simpleTableMitLicensePost,
   // Tier 2 framework-specific competitor comparisons

@@ -149,7 +149,12 @@ export default function AgGridPricingPage() {
           </h2>
           <p className="mb-4">
             For internal apps bought online, the upfront cost is the number of front-end developers
-            times the list price. Renewals for later years are extra and quoted by AG Grid.
+            times the list price. Renewals for later years are extra and quoted by AG Grid. To try
+            other team sizes, use the{" "}
+            <Link href="/blog/ag-grid-license-cost-calculator" className="text-blue-600 dark:text-blue-400 hover:underline">
+              AG Grid license cost calculator
+            </Link>
+            .
           </p>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-sm">
