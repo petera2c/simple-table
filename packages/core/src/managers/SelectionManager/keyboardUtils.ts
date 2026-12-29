@@ -9,18 +9,15 @@ export function findEdgeInDirection(
   startCol: number,
   direction: "up" | "down" | "left" | "right",
 ): { rowIndex: number; colIndex: number } {
-  let targetRow = startRow;
-  let targetCol = startCol;
+  if (direction === "up") return { rowIndex: 0, colIndex: startCol };
+  if (direction === "down") return { rowIndex: tableRowsLength - 1, colIndex: startCol };
 
-  if (direction === "up") {
-    targetRow = 0;
-  } else if (direction === "down") {
-    targetRow = tableRowsLength - 1;
-  } else if (direction === "left") {
-    targetCol = enableRowSelection ? 1 : 0;
-  } else if (direction === "right") {
-    targetCol = enableRowSelection ? leafHeadersLength : leafHeadersLength - 1;
+  let selectionOffset = 0;
+  if (enableRowSelection) selectionOffset = 1;
+  if (direction === "left") return { rowIndex: startRow, colIndex: selectionOffset };
+  if (direction === "right") {
+    return { rowIndex: startRow, colIndex: leafHeadersLength - 1 + selectionOffset };
   }
 
-  return { rowIndex: targetRow, colIndex: targetCol };
+  return { rowIndex: startRow, colIndex: startCol };
 }

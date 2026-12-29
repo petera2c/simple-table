@@ -67,20 +67,17 @@ function applyPagination(
   const startParentIndex = (currentPage - 1) * rowsPerPage;
   const endParentIndex = currentPage * rowsPerPage;
 
-  const startPosition = startParentIndex === 0 ? 0 : parentEndPositions[startParentIndex - 1];
-  const endPosition =
-    endParentIndex <= parentEndPositions.length
-      ? parentEndPositions[endParentIndex - 1]
-      : allRows.length;
+  let startPosition = 0;
+  if (startParentIndex !== 0) startPosition = parentEndPositions[startParentIndex - 1];
 
-  const paginatedRows = allRows.slice(startPosition, endPosition);
+  let endPosition = allRows.length;
+  if (endParentIndex <= parentEndPositions.length) {
+    endPosition = parentEndPositions[endParentIndex - 1];
+  }
 
-  return paginatedRows.map((tableRow, index) => {
-    const absoluteRowIndex = tableRow.nestedTable
-      ? tableRow.absoluteRowIndex
-      : enablePagination && !serverSidePagination
-        ? startPosition + index
-        : index;
+  return allRows.slice(startPosition, endPosition).map((tableRow, index) => {
+    let absoluteRowIndex = startPosition + index;
+    if (tableRow.nestedTable) absoluteRowIndex = tableRow.absoluteRowIndex;
 
     return {
       ...tableRow,
